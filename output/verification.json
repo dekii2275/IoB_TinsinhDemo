@@ -1,0 +1,62 @@
+{
+  "checks": [
+    "1920x1080, 30 fps",
+    "Exactly 9,510 video frames / 317 seconds",
+    "Container duration is 317 seconds",
+    "Stereo audio stream",
+    "Embedded Vietnamese subtitle track",
+    "Full video + audio decode without errors",
+    "Vietnamese subtitles present",
+    "All subtitle cues inside the video",
+    "Subtitle cues do not overlap",
+    "Ten chapters total 317 seconds",
+    "Narration WAV is PCM16",
+    "Audible narration in all ten chapters",
+    "NCBI reference length and SHA-256 match recorded provenance",
+    "overlap: saved contigs reproduce displayed assembly metrics",
+    "debruijn: saved contigs reproduce displayed assembly metrics",
+    "Decoded QA still from each chapter"
+  ],
+  "video": {
+    "duration": 317.0,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "frames": 9510,
+        "fps": 30.0,
+        "duration": 317.0
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2
+      },
+      {
+        "type": "subtitle",
+        "codec": "mov_text"
+      },
+      {
+        "type": "data",
+        "codec": "unknown"
+      }
+    ]
+  },
+  "narration_rms_by_scene": [
+    0.08513891068692714,
+    0.08731036407386286,
+    0.0845070814872775,
+    0.08648173127506595,
+    0.08699224467510297,
+    0.0866027243505576,
+    0.08537325107996196,
+    0.07996616088251138,
+    0.08652491865182806,
+    0.08474534805446253
+  ],
+  "passed": true,
+  "sha256": "fe4d584b3b348d0f69d4c37020a4510bce0030e5eb3e948f64864065b6afd5bf"
+}

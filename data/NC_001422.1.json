@@ -1,0 +1,10 @@
+{
+  "accession": "NC_001422.1",
+  "name": "Escherichia phage phiX174",
+  "length": 5386,
+  "topology": "circular",
+  "molecule": "ssDNA",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001422.1&rettype=fasta&retmode=text",
+  "downloaded_utc": "2026-12-06T15:55:53.883309+00:00",
+  "sequence_sha256": "97038c7e1edea2297667d7f0426ba942b322c74cb30e072ec66ba47f9c0448d0"
+}

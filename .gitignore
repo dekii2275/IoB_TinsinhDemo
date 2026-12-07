@@ -208,6 +208,20 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Local media and rendering caches (regenerate with run.ps1)
+.tools/
+media/
+assets/audio/
+output/*.mp4
+output/*.wav
+output/*.log
+output/stills/
+output/qa/
+output/preview_*.png
+output/preview_*.jpg
+output/video_concat_*.txt
+results/experiments.partial.json
+
 # Ruff stuff:
 .ruff_cache/
 

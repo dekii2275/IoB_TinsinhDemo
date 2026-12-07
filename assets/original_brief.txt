@@ -1,0 +1,462 @@
+Mình đề xuất xây dựng video demo dài **5 phút**, theo phong cách animation khoa học kết hợp mô phỏng thuật toán và kết quả thực nghiệm. Video sẽ được trình chiếu sau khi cả ba thành viên đã trình bày lý thuyết, nên tập trung vào **minh họa, thực thi và kiểm chứng**, không cần giải thích lại quá nhiều khái niệm.
+
+# **1. Tổng quan kịch bản video**
+
+**Tên video:** FROM FRAGMENTS TO GENOME
+
+*Genome Assembly: Overlap Graph vs. De Bruijn Graph*
+
+GENOME ASSEMBLY · ALGORITHM VISUALIZATION
+
+# **FROM FRAGMENTS TO GENOME**
+
+OVERLAP GRAPH VS. DE BRUIJN GRAPH
+
+Concept hình ảnh mở đầu video
+
+## **Timeline tổng thể**
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+00:0001:0002:0003:0004:0005:00
+
+| Phân cảnh | Thời gian     | Nội dung                     |
+| --------- | ------------- | ---------------------------- |
+| 01        | 00:00 – 00:20 | Giới thiệu bộ gen thật       |
+| 02        | 00:20 – 00:50 | Mô phỏng giải trình tự       |
+| 03        | 00:50 – 01:25 | Lắp ráp bằng Overlap Graph   |
+| 04        | 01:25 – 02:05 | Lắp ráp bằng De Bruijn Graph |
+| 05        | 02:05 – 02:40 | So sánh tốc độ và bộ nhớ     |
+| 06        | 02:40 – 03:10 | Ảnh hưởng của k và độ phủ    |
+| 07        | 03:10 – 03:40 | Lỗi đọc làm đồ thị phình to  |
+| 08        | 03:40 – 04:15 | Loại nhánh cụt và bong bóng  |
+| 09        | 04:15 – 04:45 | Đối chiếu bộ gen ban đầu     |
+| 10        | 04:45 – 05:00 | Kết luận                     |
+
+# **2. Kịch bản chi tiết từng phân cảnh**
+
+## **Scene 01 — The Original Genome**
+
+00:00 – 00:20
+
+20 giây · Giới thiệu dữ liệu
+
+[3D CG rendered image of scientifically accurate Enterobacteria Bacteriophage phiX174 Capsid Structure based on PDB : 1CD3 (ribbon style)](https://images.openai.com/static-rsc-4/XMX503vTmkuF1quf_iP0leYhWwzTq28wccs2ZTh3yNgH9jzLTJyvj8b44FZkfkAz_Gq5pKxQmGOnhQEsVCV8bZpBKdHZT3BFpqnRfAnVjV8cj1q9tXUyZcBgAyiWytS-OdbdBMv-doVJ1hfO9OiRB30FfC_gr46obUSGTL8soe7-YkNMoL7Fr8vdtueg0I4E?purpose=inline)
+
+[DNA](https://images.openai.com/static-rsc-4/4CDRR3WA3A2jQAPgeKUQ-1vSP-IZCNgVZzCrJHVD7XxOX2KaqSncBgMQFB11vxcD8I_Py1oi0SwBTXbZer4pwmLC7SpjudIvNajXemPSBpkw2tnRQ2xTTLAyHDVFZwwehjCeC2qTusxVb9ILoszquu-SKcCCPul4dNypMioiQxKPPh6ktMWFsTEC9x6-aV2q?purpose=inline)
+
+[RCSB PDB - 2BPA: ATOMIC STRUCTURE OF SINGLE-STRANDED DNA BACTERIOPHAGE PHIX174 AND ITS FUNCTIONAL IMPLICATIONS](https://images.openai.com/static-rsc-4/p2Ze1EvTLk_A4gLika2nJHPWU7Z3Dy4jcx85fUeofjukHaJhaqkDonfjCliVdmlHSZbUhFVbyPsocOvG9S3vN2T6scKkND2SJD1HTTDXCykOdYHPk2Rh_Dfi182_ddMJByqhsyop2MEM5Bb_HztMZToac_TtQQ8TPbzkQ00TPOs?purpose=inline)
+
+**Hình ảnh và animation:**
+
+- Xuất hiện mô hình thực khuẩn thể PhiX174.
+- Camera zoom vào bộ gen DNA dạng vòng.
+- DNA trải thành chuỗi nucleotide.
+- Hiển thị thông tin dữ liệu lấy từ NCBI.
+
+REFERENCE GENOME
+
+# **Escherichia phage PhiX174**
+
+Genome length
+
+# **5,386**
+
+nucleotides
+
+NCBI Accession
+
+**NC_001422.1**
+
+Circular ssDNA
+
+**Lời thuyết minh:**
+
+> Trong thí nghiệm này, chúng ta sử dụng bộ gen thật của thực khuẩn thể PhiX174, gồm 5.386 nucleotide, được lấy từ cơ sở dữ liệu NCBI. Mục tiêu là mô phỏng quá trình giải trình tự và thử nghiệm hai thuật toán để khôi phục bộ gen ban đầu.
+
+## **Scene 02 — Breaking the Genome**
+
+00:20 – 00:50
+
+30 giây · Mô phỏng giải trình tự
+
+Read length
+
+## **100 bp**
+
+Coverage
+
+## **30x**
+
+Reads
+
+## **1,616**
+
+**Hình ảnh và animation:**
+
+- Lấy mẫu các đoạn DNA ngắn tại những vị trí ngẫu nhiên.
+- Các reads xếp chồng lên nhau.
+- Xáo trộn toàn bộ reads.
+- Bộ gen gốc mờ dần rồi biến mất.
+- Hiện câu hỏi lớn giữa màn hình: **How can we reconstruct the genome?**
+
+**Lời thuyết minh:**
+
+> Thay vì đọc toàn bộ bộ gen một lần, chúng ta mô phỏng quá trình giải trình tự bằng cách tạo ra các đoạn reads dài 100 nucleotide, với độ phủ 30 lần. Sau khi xáo trộn các reads, thông tin về vị trí ban đầu không còn được cung cấp cho thuật toán. Làm thế nào để ghép chúng trở lại thành một bộ gen hoàn chỉnh?
+
+## **Scene 03 — Algorithm 1: Overlap Graph**
+
+00:50 – 01:25
+
+35 giây · Thuật toán thứ nhất
+
+**Input reads**
+
+Bước 1/4
+
+**Hình ảnh và animation:**
+
+- Các reads xuất hiện dưới dạng những khối riêng biệt.
+- Lần lượt so sánh suffix và prefix.
+- Tô sáng những nucleotide chồng lấn.
+- Kết nối các reads thành đồ thị.
+- Duyệt đường đi để ghép thành chuỗi.
+- Zoom out sang đồ thị xây dựng từ bộ dữ liệu thật, bắt đầu xuất hiện nhiều kết nối.
+
+**Lời thuyết minh:**
+
+> Thuật toán đầu tiên là Overlap Graph. Mỗi read được biểu diễn bằng một đỉnh. Hai đỉnh được kết nối nếu phần cuối của read này trùng khớp với phần đầu của read khác. Dựa vào các đoạn chồng lấn, thuật toán tìm đường ghép để tái tạo trình tự. Tuy nhiên, khi số lượng reads tăng lên, việc so sánh từng cặp reads trở nên tốn kém.
+
+## **Scene 04 — Algorithm 2: De Bruijn Graph**
+
+01:25 – 02:05
+
+40 giây · Thuật toán trọng tâm
+
+**Input sequences**
+
+Bước 1/4
+
+**Hình ảnh và animation:**
+
+- Cửa sổ trượt chạy trên từng read.
+- Các k-mer được tách ra.
+- Những k-mer giống nhau được gộp, bộ đếm tần suất tăng lên.
+- Mỗi k-mer biến đổi thành prefix, suffix và cạnh nối.
+- Đồ thị dần hình thành.
+- Một điểm sáng di chuyển dọc theo đường đi và sinh ra chuỗi DNA.
+- Chuyển từ ví dụ nhỏ k = 3 sang thực nghiệm k = 31.
+
+**Lời thuyết minh:**
+
+> Thay vì trực tiếp so sánh các reads, De Bruijn Graph chia chúng thành những chuỗi ngắn có độ dài k, gọi là k-mer. Các k-mer giống nhau được thống kê bằng bảng băm. Mỗi k-mer tạo thành một cạnh nối hai đỉnh có độ dài k trừ một. Bằng cách thay đổi cách biểu diễn dữ liệu, thuật toán tránh được việc phải so sánh toàn bộ các cặp reads, sau đó trích xuất các đường đi phù hợp để khôi phục trình tự DNA.
+
+## **Scene 05 — The Algorithm Race**
+
+02:05 – 02:40
+
+35 giây · So sánh tốc độ và bộ nhớ
+
+Đây nên là một trong những phân cảnh hấp dẫn nhất của video.
+
+## **ALGORITHM BENCHMARK**
+
+Same genome · Same reads · Same hardware
+
+OVERLAP GRAPH
+
+Execution time
+
+# **— ms**
+
+Peak memory
+
+**— MB**
+
+DE BRUIJN GRAPH
+
+Execution time
+
+# **— ms**
+
+Peak memory
+
+**— MB**
+
+1,616 reads · 100 bp · 30x coverage
+
+Mockup phân cảnh benchmark. Thời gian và bộ nhớ sẽ được điền từ kết quả thực nghiệm.
+
+**Hình ảnh và animation:**
+
+- Chia đôi màn hình.
+- Hai thuật toán nhận cùng một tập reads.
+- Bấm nút START, đồng hồ bắt đầu chạy.
+- Hiển thị quá trình xây dựng đồ thị của từng thuật toán.
+- Thuật toán hoàn thành thì đồng hồ dừng.
+- Tăng coverage và thực hiện lại phép đo.
+- Biểu đồ thời gian và bộ nhớ xuất hiện.
+
+**Lời thuyết minh:**
+
+> Để so sánh công bằng, hai thuật toán được thực thi trên cùng một tập reads và cùng môi trường phần cứng. Khi tăng số lượng reads, phương pháp Overlap Graph cơ bản phải xét số cặp tăng theo bậc hai, trong khi De Bruijn Graph chủ yếu xử lý các k-mer. Kết quả thực nghiệm cho phép chúng ta đánh giá sự khác biệt về thời gian tính toán và bộ nhớ sử dụng.
+
+## **Scene 06 — Finding the Right Parameters**
+
+02:40 – 03:10
+
+30 giây · Ảnh hưởng của k và coverage
+
+**Experiment A — Changing k**
+
+### **k = 5**
+
+Nhiều nhánh
+
+### **k = 31**
+
+Ít nhập nhằng hơn
+
+### **k = 81**
+
+Nguy cơ đứt gãy
+
+**Experiment B — Changing coverage**
+
+2x
+
+10x
+
+30x
+
+Minh họa xu hướng lý thuyết, không phải kết quả đo thực tế.
+
+**Hình ảnh và animation:**
+
+- Giữ nguyên tập reads, lần lượt thay đổi k = 5, 31, 81.
+- Quan sát đồ thị thay đổi cấu trúc.
+- Giữ nguyên k, tăng coverage từ 2x lên 10x và 30x.
+- Các vùng thiếu dữ liệu được đánh dấu đỏ.
+- Hiển thị số contigs, số đỉnh phân nhánh và genome fraction thực tế.
+
+**Lời thuyết minh:**
+
+> Chất lượng lắp ráp bằng De Bruijn Graph phụ thuộc vào kích thước k-mer và độ phủ. Khi k quá nhỏ, các vùng lặp dễ bị gộp lại, gây nhập nhằng. Khi k quá lớn, đồ thị có nguy cơ mất liên thông. Trong khi đó, độ phủ cao hơn giúp tăng khả năng quan sát đầy đủ các đoạn trình tự. Vì vậy, cần lựa chọn k phù hợp với đặc điểm dữ liệu.
+
+## **Scene 07 — When Errors Appear**
+
+03:10 – 03:40
+
+30 giây · Lỗi đọc và Graph Inflation
+
+Sequencing error rate
+
+0%1%3%
+
+Correct path
+
+Error branches
+
+Thử thay đổi error rate để xem concept animation.
+
+**Hình ảnh và animation:**
+
+- Zoom vào một read.
+- Một nucleotide bị thay đổi từ A thành G.
+- Các k-mer chứa nucleotide lỗi lần lượt chuyển đỏ.
+- Đưa những k-mer sai vào đồ thị.
+- Đồ thị mọc thêm các nhánh.
+- Error rate tăng từ 0% → 1% → 3%.
+- Bộ đếm số đỉnh và số cạnh thay đổi theo dữ liệu thực.
+
+**Lời thuyết minh:**
+
+> Dữ liệu giải trình tự thực tế không hoàn toàn chính xác. Chỉ một nucleotide bị đọc sai cũng có thể ảnh hưởng đến nhiều k-mer liên tiếp, tối đa k k-mer trong một read. Những k-mer sai tạo thêm đỉnh và cạnh không mong muốn, khiến đồ thị trở nên phức tạp hơn và gây khó khăn cho quá trình lắp ráp.
+
+## **Scene 08 — Cleaning the Graph**
+
+03:40 – 04:15
+
+35 giây · Tip Removal và Bubble Removal
+
+Tips
+
+# **1**
+
+Bubbles
+
+# **1**
+
+Remove TipsVí dụ minh họa với trọng số cạnh giả định.
+
+**Hình ảnh và animation:**
+
+1. Đóng băng đồ thị phức tạp từ phân cảnh trước.
+2. Camera zoom vào một nhánh cụt, làm nổi bật độ dài và tần suất thấp.
+3. Đánh dấu nhánh nghi ngờ, sau đó xóa khỏi đồ thị.
+4. Camera di chuyển tới một bong bóng.
+5. So sánh hai đường đi có cùng điểm đầu và điểm cuối.
+6. Loại đường đi nghi do lỗi dựa trên trọng số và độ tương đồng.
+7. Zoom out để quan sát đồ thị trước và sau tối ưu.
+
+**Lời thuyết minh:**
+
+> Để giảm ảnh hưởng của lỗi đọc, chúng ta áp dụng hai kỹ thuật đơn giản hóa đồ thị. Tip Removal phát hiện các nhánh cụt ngắn có độ hỗ trợ thấp. Bubble Removal phát hiện các đường đi phân tách rồi hội tụ trở lại, từ đó đánh giá và loại bỏ nhánh có khả năng phát sinh do lỗi. Quá trình này giúp giảm độ phức tạp của đồ thị, nhưng cần thận trọng để tránh loại bỏ các trình tự sinh học hợp lệ.
+
+## **Scene 09 — Reconstructing the Genome**
+
+04:15 – 04:45
+
+30 giây · Kiểm chứng kết quả
+
+GENOME ALIGNMENT — CONCEPT
+
+| Metric                | Overlap | De Bruijn |
+| --------------------- | ------- | --------- |
+| Runtime (ms)          | —       | —         |
+| Peak Memory (MB)      | —       | —         |
+| Genome Fraction (%)   | —       | —         |
+| Sequence Identity (%) | —       | —         |
+| N50 (bp)              | —       | —         |
+| Number of Contigs     | —       | —         |
+
+Bố cục dự kiến. Vị trí contigs và kết quả phải được thay thế bằng dữ liệu alignment thực tế.
+
+**Hình ảnh và animation:**
+
+- Duyệt các đường đi trên đồ thị.
+- Các nucleotide được sinh ra lần lượt.
+- Tập hợp những contigs đã lắp ráp.
+- Bộ gen gốc xuất hiện trở lại.
+- Các contigs di chuyển đến vị trí tương ứng trên bộ gen gốc.
+- Tô màu những vùng khớp, sai khác và chưa khôi phục được.
+- Hiển thị bảng kết quả của hai thuật toán.
+
+**Lời thuyết minh:**
+
+> Cuối cùng, các contigs thu được từ hai thuật toán được đối chiếu với bộ gen ban đầu. Thông qua độ chính xác trình tự, tỷ lệ bộ gen được khôi phục, N50 và số lượng contigs, chúng ta có thể đánh giá chất lượng lắp ráp bên cạnh tốc độ và bộ nhớ. Một thuật toán nhanh hơn chưa chắc đã tạo ra kết quả chính xác hơn.
+
+## **Scene 10 — Conclusion**
+
+04:45 – 05:00
+
+15 giây · Kết thúc video
+
+# **FROM FRAGMENTS TO GENOME**
+
+Efficiency · Accuracy · Optimization
+
+Genome Assembly using Graph AlgorithmsBin · Đức · Duyên
+
+**Lời thuyết minh:**
+
+> Từ những đoạn DNA rời rạc, lý thuyết đồ thị cho phép chúng ta tái tạo thông tin di truyền. De Bruijn Graph là một cách tiếp cận hiệu quả cho dữ liệu short reads, với chất lượng lắp ráp phụ thuộc vào tham số và khả năng xử lý lỗi của thuật toán.
+
+# **3. Những thực nghiệm cần chuẩn bị để dựng video**
+
+Không cần thực hiện quá nhiều cấu hình. Mình đề xuất tập trung vào năm thí nghiệm chính:
+
+| Thí nghiệm         | Tham số thay đổi                 | Kết quả cần lấy               |
+| ------------------ | -------------------------------- | ----------------------------- |
+| So sánh thuật toán | Coverage = 5x, 10x, 20x, 30x     | Runtime, Peak Memory          |
+| Ảnh hưởng của k    | k = 5, 11, 21, 31, 51, 81        | N50, contigs, genome fraction |
+| Ảnh hưởng độ phủ   | Coverage = 2x, 5x, 10x, 30x, 50x | Genome fraction, N50          |
+| Lỗi đọc            | Error = 0%, 0.5%, 1%, 2%, 3%     | Nodes, edges, branching nodes |
+| Tối ưu đồ thị      | Before / After cleaning          | Nodes, edges, identity, N50   |
+
+Cấu hình mặc định là bộ gen PhiX174, read length = 100 bp, coverage = 30x, k = 31 và random seed = 42. Khi khảo sát một tham số, giữ cố định các tham số còn lại.
+
+Khi đối chiếu kết quả, cần lưu ý PhiX174 là bộ gen dạng vòng, tránh đánh giá sai khi bộ gen tái tạo có điểm bắt đầu khác reference.
+
+# **4. Phong cách sản xuất video**
+
+[Wissenschaftliche Kommissionen | DFG](https://images.openai.com/static-rsc-4/UYQJTCXtXSwPOaiYDPhhkG2MGJdyFwoc48Ge9X1_fPJiNumnG_ZnCZx1zE4FNtZ4LDV85hUy-dOM7ppHEjc3_rHg2ag4x3rpY0VOIhcw4BpX-PGb_v05QgDvrS5x6uvvaj_Qu7jnKxI7cU-oOj6NTi_i9YYnt7hHsO0xHt72ipk?purpose=inline)
+
+**Scientific Cinematic**
+
+Scene 1, 2 và 10
+
+[LayoutFunction - Manim Community v0.20.1](https://images.openai.com/static-rsc-4/sM0QOYXS-tEID5qfEm1UNVfs1wzTuyphTTGt-0SU00YAbaWdf8TntgHmjgFTg-bdq7KKhVUPODwkFlroUbrTfpLN4NygBRL5x1N3raPTZHPY8gqyxyIvmXNlAsmmfYINses_FjJjgMy5wVVZYrqkCDsyAdORt8jBgMbzVTlkKHo?purpose=inline)
+
+**Algorithm Animation**
+
+Scene 3, 4 và 8
+
+[Screenshots](https://images.openai.com/static-rsc-4/j_lKrFg76DCr2SF55nu7rCvCrE-_DsxRcoxoQn9h1lV0U_w6FOZ9245QuE3ve3orE2Mc7KpWf3J8ohp2TMoHtbE-k0j6-LO-aM9qShUpMYovTZU2vWKZ-GgDkDtqiCurOsKADOuoysYlT8QSOSC_rlNIxQhEMX_B0C-OUDoqXC0?purpose=inline)
+
+**Graph Visualization**
+
+Scene 6 và 7
+
+[Data Pipeline Optimization with Karpathy Autoresearch and IBM Bob](https://images.openai.com/static-rsc-4/yrpxbShTLoIh-XPDLSCJrwlkfvYEk4Tko2mDbETy7VSO3fb5KKRYM1c1iqWvlrElc6LhKBAXrZEyUSTHprtG8j8J14G5t7JOQqZ86QGllH8qY-tnRXbrbLqYSzpxtOWsPdJemxeBuBRuZHNHMh18TkHH9GeiKAl_w2biCdAF0Sg?purpose=inline)
+
+**Data Visualization**
+
+Scene 5 và 9
+
+**Visual Design System**
+
+# **A**
+
+\#4ADE80
+
+# **T**
+
+\#F87171
+
+# **G**
+
+\#60A5FA
+
+# **C**
+
+\#FACC15
+
+Nền video
+
+De Bruijn Graph / đường đi đúng
+
+Overlap Graph
+
+Lỗi đọc và nhánh sai
+
+Đối tượng đang được xử lý
+
+| Thuộc tính    | Thiết lập đề xuất                 |
+| ------------- | --------------------------------- |
+| Độ phân giải  | 1920 × 1080                       |
+| Tỷ lệ         | 16:9                              |
+| FPS           | 30 hoặc 60                        |
+| Thời lượng    | 5 phút                            |
+| Animation     | Manim + Python                    |
+| Xử lý đồ thị  | NetworkX                          |
+| Hậu kỳ        | FFmpeg / CapCut                   |
+| Thuyết minh   | Tiếng Việt                        |
+| Nhãn kỹ thuật | Tiếng Anh                         |
+| Nhạc nền      | Ambient Technology, âm lượng thấp |
+
+# **5. Pipeline xây dựng video**
+
+\#chatgpt-mermaid-\_r_2hb\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_2hb\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2hb\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2hb\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_2hb\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_2hb\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_2hb\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_2hb\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_2hb\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_2hb\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2hb\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2hb\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_2hb\_ p{margin:0;}#chatgpt-mermaid-\_r_2hb\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_2hb\_ .label text,#chatgpt-mermaid-\_r_2hb\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ .node rect,#chatgpt-mermaid-\_r_2hb\_ .node circle,#chatgpt-mermaid-\_r_2hb\_ .node ellipse,#chatgpt-mermaid-\_r_2hb\_ .node polygon,#chatgpt-mermaid-\_r_2hb\_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .rough-node .label text,#chatgpt-mermaid-\_r_2hb\_ .node .label text,#chatgpt-mermaid-\_r_2hb\_ .image-shape .label,#chatgpt-mermaid-\_r_2hb\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_2hb\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .rough-node .label,#chatgpt-mermaid-\_r_2hb\_ .node .label,#chatgpt-mermaid-\_r_2hb\_ .image-shape .label,#chatgpt-mermaid-\_r_2hb\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_2hb\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_2hb\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2hb\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2hb\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_2hb\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2hb\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2hb\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2hb\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_2hb\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_2hb\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2hb\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_2hb\_ .icon-shape,#chatgpt-mermaid-\_r_2hb\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2hb\_ .icon-shape p,#chatgpt-mermaid-\_r_2hb\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_2hb\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_2hb\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2hb\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_2hb\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_2hb\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_2hb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_2hb\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_2hb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_2hb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2hb\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_2hb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2hb\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2hb\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2hb\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_2hb\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_2hb\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .node rect,#chatgpt-mermaid-\_r_2hb\_ .node circle,#chatgpt-mermaid-\_r_2hb\_ .node ellipse,#chatgpt-mermaid-\_r_2hb\_ .node polygon,#chatgpt-mermaid-\_r_2hb\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2hb\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_2hb\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_2hb\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_2hb\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2hb\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}NCBI Genome DatasetRead SimulatorOverlap GraphDe Bruijn GraphTip and Bubble RemovalGenome AssemblyReference AlignmentBenchmarkExperimental ResultsManim Animation Engine10 Video ScenesVoice-over and EditingFinal Video - 5 Minutes
+
+**Nguyên tắc quan trọng:** Video phải được dựng từ kết quả chạy thuật toán thật. Các animation nhỏ có thể sử dụng ví dụ đơn giản để người xem dễ hiểu, nhưng đồ thị lớn, thời gian thực thi, số lượng đỉnh, cạnh và kết quả lắp ráp phải lấy từ thực nghiệm.
+
+Trong 10 phân cảnh trên, mình sẽ ưu tiên đầu tư nhiều nhất vào **Scene 04, Scene 05, Scene 07, Scene 08 và Scene 09**. Đây chính là năm phân cảnh thể hiện rõ nhất kiến thức lý thuyết đồ thị, khả năng triển khai thuật toán và giá trị thực nghiệm của đề tài trước lớp.

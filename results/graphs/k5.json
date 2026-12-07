@@ -1,0 +1,1760 @@
+{
+  "name": "k5",
+  "full": {
+    "nodes": 255,
+    "edges": 967,
+    "branching_nodes": 255,
+    "components": 1
+  },
+  "sample_nodes": 100,
+  "sample_edges": 209,
+  "nodes": [
+    {
+      "id": 0,
+      "label": "AAAA",
+      "x": 0.07540128342186342,
+      "y": -0.0493670476232947,
+      "branch": true
+    },
+    {
+      "id": 1,
+      "label": "AAAC",
+      "x": -0.20672265272187193,
+      "y": -0.15171484702053262,
+      "branch": true
+    },
+    {
+      "id": 2,
+      "label": "AAAG",
+      "x": 0.020204005041908547,
+      "y": 0.0714760685839981,
+      "branch": true
+    },
+    {
+      "id": 3,
+      "label": "AAAT",
+      "x": 0.3066140966533374,
+      "y": -0.023400761174555255,
+      "branch": true
+    },
+    {
+      "id": 4,
+      "label": "CAAA",
+      "x": 0.04761324761764708,
+      "y": -0.06733425258134618,
+      "branch": true
+    },
+    {
+      "id": 5,
+      "label": "GAAA",
+      "x": 0.11497420583468597,
+      "y": -0.019456959346896296,
+      "branch": true
+    },
+    {
+      "id": 6,
+      "label": "TAAA",
+      "x": 0.09297227647104865,
+      "y": -0.006910875835218216,
+      "branch": true
+    },
+    {
+      "id": 7,
+      "label": "AACA",
+      "x": -0.293527533297381,
+      "y": -0.2458312753404992,
+      "branch": true
+    },
+    {
+      "id": 8,
+      "label": "AACC",
+      "x": -0.027623525365524527,
+      "y": 0.19719334340960884,
+      "branch": true
+    },
+    {
+      "id": 9,
+      "label": "AACG",
+      "x": -0.31222505789943455,
+      "y": -0.3222429690201532,
+      "branch": true
+    },
+    {
+      "id": 10,
+      "label": "AACT",
+      "x": -0.18662867868585115,
+      "y": -0.314413728696845,
+      "branch": true
+    },
+    {
+      "id": 11,
+      "label": "AAGA",
+      "x": -0.17783195489543394,
+      "y": 0.3166856053066027,
+      "branch": true
+    },
+    {
+      "id": 12,
+      "label": "AAGC",
+      "x": 0.5257188084505934,
+      "y": 0.11040138342772642,
+      "branch": true
+    },
+    {
+      "id": 13,
+      "label": "AAGG",
+      "x": -0.01165847052500582,
+      "y": -0.33564321890974846,
+      "branch": true
+    },
+    {
+      "id": 14,
+      "label": "AAGT",
+      "x": -0.5813142032140073,
+      "y": 0.3976098387844929,
+      "branch": true
+    },
+    {
+      "id": 15,
+      "label": "AATA",
+      "x": 0.07988048368888831,
+      "y": 0.369439327666739,
+      "branch": true
+    },
+    {
+      "id": 16,
+      "label": "AATC",
+      "x": 0.37455859425748766,
+      "y": 0.1272476484276486,
+      "branch": true
+    },
+    {
+      "id": 17,
+      "label": "AATG",
+      "x": 0.06609137978254187,
+      "y": -0.023988645414777948,
+      "branch": true
+    },
+    {
+      "id": 18,
+      "label": "AATT",
+      "x": 0.554681380494207,
+      "y": -0.27661068556552726,
+      "branch": true
+    },
+    {
+      "id": 19,
+      "label": "ACAA",
+      "x": 0.11125362645146515,
+      "y": -0.02981758470205448,
+      "branch": true
+    },
+    {
+      "id": 20,
+      "label": "CCAA",
+      "x": 0.09471002552661623,
+      "y": -0.018863320275732204,
+      "branch": true
+    },
+    {
+      "id": 21,
+      "label": "GCAA",
+      "x": 0.04601732502978385,
+      "y": -0.03180264118934475,
+      "branch": true
+    },
+    {
+      "id": 22,
+      "label": "TCAA",
+      "x": -0.00028403634281579695,
+      "y": -0.04368949191317186,
+      "branch": true
+    },
+    {
+      "id": 23,
+      "label": "AGAA",
+      "x": 0.045545537052330005,
+      "y": -0.02489223290802878,
+      "branch": true
+    },
+    {
+      "id": 24,
+      "label": "CGAA",
+      "x": 0.0608103891339948,
+      "y": 0.03544483950273229,
+      "branch": true
+    },
+    {
+      "id": 25,
+      "label": "GGAA",
+      "x": 0.0060134897364948715,
+      "y": -0.05569238116610174,
+      "branch": true
+    },
+    {
+      "id": 26,
+      "label": "TGAA",
+      "x": 0.068589370942771,
+      "y": -0.025076055872825888,
+      "branch": true
+    },
+    {
+      "id": 27,
+      "label": "ATAA",
+      "x": 0.028392139951378167,
+      "y": -0.027113887593306577,
+      "branch": true
+    },
+    {
+      "id": 28,
+      "label": "CTAA",
+      "x": 0.10466414762852524,
+      "y": -0.02384486600909454,
+      "branch": true
+    },
+    {
+      "id": 29,
+      "label": "GTAA",
+      "x": 0.07919086369974918,
+      "y": -0.019898197921085287,
+      "branch": true
+    },
+    {
+      "id": 30,
+      "label": "TTAA",
+      "x": 0.07500705174205144,
+      "y": -0.019072450215855498,
+      "branch": true
+    },
+    {
+      "id": 31,
+      "label": "ACAC",
+      "x": -0.9035290413335547,
+      "y": -0.2688260401404311,
+      "branch": true
+    },
+    {
+      "id": 32,
+      "label": "ACAG",
+      "x": -0.18121495942559288,
+      "y": 0.2574603011568945,
+      "branch": true
+    },
+    {
+      "id": 33,
+      "label": "ACAT",
+      "x": -0.22768897998351412,
+      "y": -0.8925779558700287,
+      "branch": true
+    },
+    {
+      "id": 34,
+      "label": "CAAC",
+      "x": -0.17097571963794894,
+      "y": -0.12821278447281836,
+      "branch": true
+    },
+    {
+      "id": 35,
+      "label": "GAAC",
+      "x": -0.22765147200944835,
+      "y": -0.1755408103219147,
+      "branch": true
+    },
+    {
+      "id": 36,
+      "label": "TAAC",
+      "x": -0.18339204074419097,
+      "y": -0.08538923912427741,
+      "branch": true
+    },
+    {
+      "id": 37,
+      "label": "ACCA",
+      "x": 0.09550829847881963,
+      "y": -0.016048477255219858,
+      "branch": true
+    },
+    {
+      "id": 38,
+      "label": "ACCC",
+      "x": 0.8673587161800335,
+      "y": 0.5966779775911819,
+      "branch": true
+    },
+    {
+      "id": 39,
+      "label": "ACCG",
+      "x": 0.06735307014118218,
+      "y": 0.043417924477150927,
+      "branch": true
+    },
+    {
+      "id": 40,
+      "label": "ACCT",
+      "x": -0.868102830232327,
+      "y": -0.08379554238153242,
+      "branch": true
+    },
+    {
+      "id": 41,
+      "label": "ACGA",
+      "x": 0.05960429778246646,
+      "y": 0.04203967793781427,
+      "branch": true
+    },
+    {
+      "id": 42,
+      "label": "ACGC",
+      "x": 0.03825868885253559,
+      "y": -0.03495233494948584,
+      "branch": true
+    },
+    {
+      "id": 43,
+      "label": "ACGG",
+      "x": -0.7849039805870258,
+      "y": -0.5403129451835017,
+      "branch": true
+    },
+    {
+      "id": 44,
+      "label": "ACGT",
+      "x": -0.6226339993382667,
+      "y": -0.6747627894595694,
+      "branch": true
+    },
+    {
+      "id": 45,
+      "label": "ACTA",
+      "x": 0.10973823601527817,
+      "y": -0.025650702989973448,
+      "branch": true
+    },
+    {
+      "id": 46,
+      "label": "ACTC",
+      "x": -0.012706913426830141,
+      "y": -0.03909934468297062,
+      "branch": true
+    },
+    {
+      "id": 47,
+      "label": "ACTG",
+      "x": -0.9435885910325381,
+      "y": 0.19182589551028356,
+      "branch": true
+    },
+    {
+      "id": 48,
+      "label": "ACTT",
+      "x": 0.3635389308151013,
+      "y": -0.8218532024134078,
+      "branch": true
+    },
+    {
+      "id": 49,
+      "label": "AGAC",
+      "x": -0.36937151413187524,
+      "y": -0.27618448390324796,
+      "branch": true
+    },
+    {
+      "id": 50,
+      "label": "AGAG",
+      "x": -0.19759986611198865,
+      "y": 0.4763421653731509,
+      "branch": true
+    },
+    {
+      "id": 51,
+      "label": "AGAT",
+      "x": -0.29694214004788344,
+      "y": 0.9342261084442943,
+      "branch": true
+    },
+    {
+      "id": 52,
+      "label": "CAAG",
+      "x": 0.11271741969124541,
+      "y": 0.06582104594300126,
+      "branch": true
+    },
+    {
+      "id": 53,
+      "label": "GAAG",
+      "x": -0.041438155371023716,
+      "y": 0.06471020277962009,
+      "branch": true
+    },
+    {
+      "id": 54,
+      "label": "TAAG",
+      "x": 0.0020264819664012053,
+      "y": 0.10975625360761958,
+      "branch": true
+    },
+    {
+      "id": 55,
+      "label": "AGCA",
+      "x": 0.04315456988796839,
+      "y": -0.03976198705358537,
+      "branch": true
+    },
+    {
+      "id": 56,
+      "label": "AGCC",
+      "x": 0.11287420489874767,
+      "y": -0.0028920113643870616,
+      "branch": true
+    },
+    {
+      "id": 57,
+      "label": "AGCG",
+      "x": 0.050517065031543074,
+      "y": 0.05238321531671736,
+      "branch": true
+    },
+    {
+      "id": 58,
+      "label": "AGCT",
+      "x": 0.9586343417317816,
+      "y": 0.2069103802566304,
+      "branch": true
+    },
+    {
+      "id": 59,
+      "label": "AGGA",
+      "x": 0.0038434931255555147,
+      "y": -0.061317343391620274,
+      "branch": true
+    },
+    {
+      "id": 60,
+      "label": "AGGC",
+      "x": 0.0511666882674039,
+      "y": -0.04516900844122823,
+      "branch": true
+    },
+    {
+      "id": 61,
+      "label": "AGGG",
+      "x": -0.5831441910294568,
+      "y": 0.8505901264628468,
+      "branch": true
+    },
+    {
+      "id": 62,
+      "label": "AGGT",
+      "x": 0.04501590793229865,
+      "y": -0.8797819389989306,
+      "branch": true
+    },
+    {
+      "id": 63,
+      "label": "AGTC",
+      "x": 0.0019172294822947208,
+      "y": -0.03780371734588874,
+      "branch": true
+    },
+    {
+      "id": 64,
+      "label": "AGTG",
+      "x": -0.6729599944293753,
+      "y": 0.6854249722546448,
+      "branch": true
+    },
+    {
+      "id": 65,
+      "label": "AGTT",
+      "x": -0.8419809117430233,
+      "y": 0.5076472028523143,
+      "branch": true
+    },
+    {
+      "id": 66,
+      "label": "ATAC",
+      "x": -0.30019441328717794,
+      "y": -0.21928050504400728,
+      "branch": true
+    },
+    {
+      "id": 67,
+      "label": "ATAG",
+      "x": 0.2469506725564904,
+      "y": 0.9673816337032858,
+      "branch": true
+    },
+    {
+      "id": 68,
+      "label": "ATAT",
+      "x": 0.4920700576285586,
+      "y": 0.9259286036294739,
+      "branch": true
+    },
+    {
+      "id": 69,
+      "label": "CAAT",
+      "x": 0.272255049132249,
+      "y": 0.03042120196857534,
+      "branch": true
+    },
+    {
+      "id": 70,
+      "label": "GAAT",
+      "x": 0.28214328139581935,
+      "y": 0.015794586702088692,
+      "branch": true
+    },
+    {
+      "id": 71,
+      "label": "TAAT",
+      "x": 0.2749464035067704,
+      "y": -0.021295560272477046,
+      "branch": true
+    },
+    {
+      "id": 72,
+      "label": "ATCA",
+      "x": -0.0064922389895214335,
+      "y": -0.04473335478363825,
+      "branch": true
+    },
+    {
+      "id": 73,
+      "label": "ATCC",
+      "x": 0.10851167155311343,
+      "y": -0.01648902662073166,
+      "branch": true
+    },
+    {
+      "id": 74,
+      "label": "ATCG",
+      "x": 0.5570037841147063,
+      "y": -0.7461796922684085,
+      "branch": true
+    },
+    {
+      "id": 75,
+      "label": "ATCT",
+      "x": 0.707048984881018,
+      "y": 0.7946889436849521,
+      "branch": true
+    },
+    {
+      "id": 76,
+      "label": "ATGA",
+      "x": 0.06768331067553049,
+      "y": -0.020870923880956994,
+      "branch": true
+    },
+    {
+      "id": 77,
+      "label": "ATGC",
+      "x": 0.04484107320445383,
+      "y": -0.027060183255413536,
+      "branch": true
+    },
+    {
+      "id": 78,
+      "label": "ATGG",
+      "x": 0.9110311846027673,
+      "y": -0.37428719144276307,
+      "branch": true
+    },
+    {
+      "id": 79,
+      "label": "ATGT",
+      "x": -0.8543058956785778,
+      "y": 0.3581525077888653,
+      "branch": true
+    },
+    {
+      "id": 80,
+      "label": "ATTA",
+      "x": 0.07548032946280367,
+      "y": -0.015140781219016576,
+      "branch": true
+    },
+    {
+      "id": 81,
+      "label": "ATTC",
+      "x": -0.004631757670546352,
+      "y": -0.0484773068450852,
+      "branch": true
+    },
+    {
+      "id": 82,
+      "label": "ATTG",
+      "x": 1.0,
+      "y": -0.0784810850241098,
+      "branch": true
+    },
+    {
+      "id": 83,
+      "label": "ATTT",
+      "x": 0.798326962625956,
+      "y": -0.5837839898364676,
+      "branch": true
+    },
+    {
+      "id": 84,
+      "label": "CACA",
+      "x": -0.22206193373271227,
+      "y": -0.3577159134111756,
+      "branch": true
+    },
+    {
+      "id": 85,
+      "label": "GACA",
+      "x": -0.3637014405013791,
+      "y": -0.27612510716604216,
+      "branch": true
+    },
+    {
+      "id": 86,
+      "label": "TACA",
+      "x": -0.2934127839314592,
+      "y": -0.21914485046033816,
+      "branch": true
+    },
+    {
+      "id": 87,
+      "label": "CCCA",
+      "x": 0.09563400230226889,
+      "y": -0.02349857747538788,
+      "branch": true
+    },
+    {
+      "id": 88,
+      "label": "GCCA",
+      "x": 0.10139566963967715,
+      "y": -0.011807146302467224,
+      "branch": true
+    },
+    {
+      "id": 89,
+      "label": "TCCA",
+      "x": 0.09984326163102958,
+      "y": -0.01989686027283989,
+      "branch": true
+    },
+    {
+      "id": 90,
+      "label": "CGCA",
+      "x": 0.04258372972008454,
+      "y": -0.03245728811301506,
+      "branch": true
+    },
+    {
+      "id": 91,
+      "label": "GGCA",
+      "x": 0.04855177086395318,
+      "y": -0.0368827482840029,
+      "branch": true
+    },
+    {
+      "id": 92,
+      "label": "TGCA",
+      "x": 0.049376288387900966,
+      "y": -0.029960880257213777,
+      "branch": true
+    },
+    {
+      "id": 93,
+      "label": "CTCA",
+      "x": -0.004734341765562949,
+      "y": -0.04013048038586812,
+      "branch": true
+    },
+    {
+      "id": 94,
+      "label": "GTCA",
+      "x": 0.002809655306195716,
+      "y": -0.04348875535464867,
+      "branch": true
+    },
+    {
+      "id": 95,
+      "label": "TTCA",
+      "x": -0.002408023519203031,
+      "y": -0.04554338333382643,
+      "branch": true
+    },
+    {
+      "id": 96,
+      "label": "CAGA",
+      "x": -0.18133209570265615,
+      "y": 0.2608202650667752,
+      "branch": true
+    },
+    {
+      "id": 97,
+      "label": "GAGA",
+      "x": -0.19876317734779958,
+      "y": 0.4739737583578472,
+      "branch": true
+    },
+    {
+      "id": 98,
+      "label": "CCGA",
+      "x": 0.06535007092541274,
+      "y": 0.0386981811968885,
+      "branch": true
+    },
+    {
+      "id": 99,
+      "label": "GCGA",
+      "x": 0.053710932683001915,
+      "y": 0.042751440177450736,
+      "branch": true
+    }
+  ],
+  "edges": [
+    {
+      "source": 3,
+      "target": 15,
+      "weight": 117
+    },
+    {
+      "source": 3,
+      "target": 16,
+      "weight": 250
+    },
+    {
+      "source": 3,
+      "target": 17,
+      "weight": 298
+    },
+    {
+      "source": 3,
+      "target": 18,
+      "weight": 302
+    },
+    {
+      "source": 95,
+      "target": 22,
+      "weight": 331
+    },
+    {
+      "source": 22,
+      "target": 4,
+      "weight": 356
+    },
+    {
+      "source": 22,
+      "target": 34,
+      "weight": 314
+    },
+    {
+      "source": 22,
+      "target": 52,
+      "weight": 239
+    },
+    {
+      "source": 22,
+      "target": 69,
+      "weight": 66
+    },
+    {
+      "source": 86,
+      "target": 19,
+      "weight": 17
+    },
+    {
+      "source": 86,
+      "target": 31,
+      "weight": 34
+    },
+    {
+      "source": 86,
+      "target": 32,
+      "weight": 123
+    },
+    {
+      "source": 86,
+      "target": 33,
+      "weight": 64
+    },
+    {
+      "source": 27,
+      "target": 6,
+      "weight": 249
+    },
+    {
+      "source": 27,
+      "target": 36,
+      "weight": 182
+    },
+    {
+      "source": 27,
+      "target": 54,
+      "weight": 93
+    },
+    {
+      "source": 27,
+      "target": 71,
+      "weight": 127
+    },
+    {
+      "source": 18,
+      "target": 80,
+      "weight": 184
+    },
+    {
+      "source": 18,
+      "target": 81,
+      "weight": 50
+    },
+    {
+      "source": 18,
+      "target": 82,
+      "weight": 132
+    },
+    {
+      "source": 18,
+      "target": 83,
+      "weight": 382
+    },
+    {
+      "source": 8,
+      "target": 37,
+      "weight": 77
+    },
+    {
+      "source": 8,
+      "target": 38,
+      "weight": 90
+    },
+    {
+      "source": 8,
+      "target": 39,
+      "weight": 120
+    },
+    {
+      "source": 8,
+      "target": 40,
+      "weight": 112
+    },
+    {
+      "source": 49,
+      "target": 85,
+      "weight": 54
+    },
+    {
+      "source": 24,
+      "target": 5,
+      "weight": 76
+    },
+    {
+      "source": 24,
+      "target": 53,
+      "weight": 134
+    },
+    {
+      "source": 24,
+      "target": 70,
+      "weight": 23
+    },
+    {
+      "source": 54,
+      "target": 11,
+      "weight": 96
+    },
+    {
+      "source": 54,
+      "target": 12,
+      "weight": 109
+    },
+    {
+      "source": 54,
+      "target": 13,
+      "weight": 89
+    },
+    {
+      "source": 54,
+      "target": 14,
+      "weight": 65
+    },
+    {
+      "source": 36,
+      "target": 7,
+      "weight": 194
+    },
+    {
+      "source": 36,
+      "target": 8,
+      "weight": 164
+    },
+    {
+      "source": 36,
+      "target": 9,
+      "weight": 118
+    },
+    {
+      "source": 36,
+      "target": 10,
+      "weight": 27
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "weight": 158
+    },
+    {
+      "source": 1,
+      "target": 8,
+      "weight": 77
+    },
+    {
+      "source": 1,
+      "target": 9,
+      "weight": 187
+    },
+    {
+      "source": 1,
+      "target": 10,
+      "weight": 84
+    },
+    {
+      "source": 25,
+      "target": 5,
+      "weight": 224
+    },
+    {
+      "source": 25,
+      "target": 35,
+      "weight": 113
+    },
+    {
+      "source": 25,
+      "target": 53,
+      "weight": 90
+    },
+    {
+      "source": 25,
+      "target": 70,
+      "weight": 59
+    },
+    {
+      "source": 23,
+      "target": 5,
+      "weight": 173
+    },
+    {
+      "source": 23,
+      "target": 35,
+      "weight": 98
+    },
+    {
+      "source": 23,
+      "target": 53,
+      "weight": 245
+    },
+    {
+      "source": 23,
+      "target": 70,
+      "weight": 179
+    },
+    {
+      "source": 37,
+      "target": 20,
+      "weight": 265
+    },
+    {
+      "source": 71,
+      "target": 15,
+      "weight": 105
+    },
+    {
+      "source": 71,
+      "target": 16,
+      "weight": 156
+    },
+    {
+      "source": 71,
+      "target": 17,
+      "weight": 407
+    },
+    {
+      "source": 71,
+      "target": 18,
+      "weight": 226
+    },
+    {
+      "source": 53,
+      "target": 11,
+      "weight": 101
+    },
+    {
+      "source": 53,
+      "target": 12,
+      "weight": 145
+    },
+    {
+      "source": 53,
+      "target": 13,
+      "weight": 245
+    },
+    {
+      "source": 53,
+      "target": 14,
+      "weight": 134
+    },
+    {
+      "source": 34,
+      "target": 7,
+      "weight": 183
+    },
+    {
+      "source": 34,
+      "target": 8,
+      "weight": 130
+    },
+    {
+      "source": 34,
+      "target": 9,
+      "weight": 64
+    },
+    {
+      "source": 34,
+      "target": 10,
+      "weight": 242
+    },
+    {
+      "source": 91,
+      "target": 21,
+      "weight": 112
+    },
+    {
+      "source": 20,
+      "target": 4,
+      "weight": 167
+    },
+    {
+      "source": 20,
+      "target": 34,
+      "weight": 76
+    },
+    {
+      "source": 20,
+      "target": 52,
+      "weight": 168
+    },
+    {
+      "source": 20,
+      "target": 69,
+      "weight": 185
+    },
+    {
+      "source": 52,
+      "target": 11,
+      "weight": 124
+    },
+    {
+      "source": 52,
+      "target": 12,
+      "weight": 257
+    },
+    {
+      "source": 52,
+      "target": 13,
+      "weight": 161
+    },
+    {
+      "source": 52,
+      "target": 14,
+      "weight": 41
+    },
+    {
+      "source": 90,
+      "target": 21,
+      "weight": 243
+    },
+    {
+      "source": 2,
+      "target": 11,
+      "weight": 392
+    },
+    {
+      "source": 2,
+      "target": 12,
+      "weight": 252
+    },
+    {
+      "source": 2,
+      "target": 13,
+      "weight": 329
+    },
+    {
+      "source": 2,
+      "target": 14,
+      "weight": 87
+    },
+    {
+      "source": 96,
+      "target": 23,
+      "weight": 282
+    },
+    {
+      "source": 96,
+      "target": 49,
+      "weight": 116
+    },
+    {
+      "source": 96,
+      "target": 50,
+      "weight": 30
+    },
+    {
+      "source": 96,
+      "target": 51,
+      "weight": 138
+    },
+    {
+      "source": 14,
+      "target": 63,
+      "weight": 41
+    },
+    {
+      "source": 14,
+      "target": 64,
+      "weight": 75
+    },
+    {
+      "source": 14,
+      "target": 65,
+      "weight": 208
+    },
+    {
+      "source": 10,
+      "target": 45,
+      "weight": 71
+    },
+    {
+      "source": 10,
+      "target": 46,
+      "weight": 25
+    },
+    {
+      "source": 10,
+      "target": 47,
+      "weight": 115
+    },
+    {
+      "source": 10,
+      "target": 48,
+      "weight": 168
+    },
+    {
+      "source": 70,
+      "target": 15,
+      "weight": 92
+    },
+    {
+      "source": 70,
+      "target": 16,
+      "weight": 118
+    },
+    {
+      "source": 70,
+      "target": 17,
+      "weight": 146
+    },
+    {
+      "source": 70,
+      "target": 18,
+      "weight": 119
+    },
+    {
+      "source": 73,
+      "target": 89,
+      "weight": 59
+    },
+    {
+      "source": 57,
+      "target": 99,
+      "weight": 34
+    },
+    {
+      "source": 28,
+      "target": 6,
+      "weight": 439
+    },
+    {
+      "source": 28,
+      "target": 36,
+      "weight": 99
+    },
+    {
+      "source": 28,
+      "target": 54,
+      "weight": 66
+    },
+    {
+      "source": 28,
+      "target": 71,
+      "weight": 335
+    },
+    {
+      "source": 55,
+      "target": 21,
+      "weight": 66
+    },
+    {
+      "source": 7,
+      "target": 19,
+      "weight": 232
+    },
+    {
+      "source": 7,
+      "target": 31,
+      "weight": 151
+    },
+    {
+      "source": 7,
+      "target": 32,
+      "weight": 132
+    },
+    {
+      "source": 7,
+      "target": 33,
+      "weight": 131
+    },
+    {
+      "source": 63,
+      "target": 94,
+      "weight": 115
+    },
+    {
+      "source": 84,
+      "target": 19,
+      "weight": 79
+    },
+    {
+      "source": 84,
+      "target": 31,
+      "weight": 26
+    },
+    {
+      "source": 84,
+      "target": 33,
+      "weight": 48
+    },
+    {
+      "source": 94,
+      "target": 22,
+      "weight": 302
+    },
+    {
+      "source": 11,
+      "target": 23,
+      "weight": 245
+    },
+    {
+      "source": 11,
+      "target": 49,
+      "weight": 85
+    },
+    {
+      "source": 11,
+      "target": 50,
+      "weight": 226
+    },
+    {
+      "source": 11,
+      "target": 51,
+      "weight": 154
+    },
+    {
+      "source": 92,
+      "target": 21,
+      "weight": 209
+    },
+    {
+      "source": 97,
+      "target": 23,
+      "weight": 169
+    },
+    {
+      "source": 97,
+      "target": 49,
+      "weight": 51
+    },
+    {
+      "source": 97,
+      "target": 50,
+      "weight": 30
+    },
+    {
+      "source": 97,
+      "target": 51,
+      "weight": 352
+    },
+    {
+      "source": 5,
+      "target": 0,
+      "weight": 244
+    },
+    {
+      "source": 5,
+      "target": 1,
+      "weight": 29
+    },
+    {
+      "source": 5,
+      "target": 2,
+      "weight": 151
+    },
+    {
+      "source": 5,
+      "target": 3,
+      "weight": 152
+    },
+    {
+      "source": 30,
+      "target": 6,
+      "weight": 268
+    },
+    {
+      "source": 30,
+      "target": 36,
+      "weight": 189
+    },
+    {
+      "source": 30,
+      "target": 54,
+      "weight": 178
+    },
+    {
+      "source": 30,
+      "target": 71,
+      "weight": 370
+    },
+    {
+      "source": 46,
+      "target": 93,
+      "weight": 87
+    },
+    {
+      "source": 76,
+      "target": 26,
+      "weight": 177
+    },
+    {
+      "source": 16,
+      "target": 72,
+      "weight": 318
+    },
+    {
+      "source": 16,
+      "target": 73,
+      "weight": 148
+    },
+    {
+      "source": 16,
+      "target": 74,
+      "weight": 87
+    },
+    {
+      "source": 16,
+      "target": 75,
+      "weight": 195
+    },
+    {
+      "source": 89,
+      "target": 20,
+      "weight": 117
+    },
+    {
+      "source": 87,
+      "target": 20,
+      "weight": 163
+    },
+    {
+      "source": 88,
+      "target": 20,
+      "weight": 48
+    },
+    {
+      "source": 0,
+      "target": 0,
+      "weight": 454
+    },
+    {
+      "source": 0,
+      "target": 1,
+      "weight": 217
+    },
+    {
+      "source": 0,
+      "target": 2,
+      "weight": 271
+    },
+    {
+      "source": 0,
+      "target": 3,
+      "weight": 380
+    },
+    {
+      "source": 29,
+      "target": 6,
+      "weight": 187
+    },
+    {
+      "source": 29,
+      "target": 36,
+      "weight": 32
+    },
+    {
+      "source": 29,
+      "target": 54,
+      "weight": 27
+    },
+    {
+      "source": 29,
+      "target": 71,
+      "weight": 66
+    },
+    {
+      "source": 6,
+      "target": 0,
+      "weight": 272
+    },
+    {
+      "source": 6,
+      "target": 1,
+      "weight": 68
+    },
+    {
+      "source": 6,
+      "target": 2,
+      "weight": 550
+    },
+    {
+      "source": 6,
+      "target": 3,
+      "weight": 246
+    },
+    {
+      "source": 9,
+      "target": 41,
+      "weight": 42
+    },
+    {
+      "source": 9,
+      "target": 42,
+      "weight": 211
+    },
+    {
+      "source": 9,
+      "target": 43,
+      "weight": 72
+    },
+    {
+      "source": 9,
+      "target": 44,
+      "weight": 165
+    },
+    {
+      "source": 17,
+      "target": 76,
+      "weight": 303
+    },
+    {
+      "source": 17,
+      "target": 77,
+      "weight": 354
+    },
+    {
+      "source": 17,
+      "target": 78,
+      "weight": 207
+    },
+    {
+      "source": 17,
+      "target": 79,
+      "weight": 174
+    },
+    {
+      "source": 66,
+      "target": 86,
+      "weight": 32
+    },
+    {
+      "source": 98,
+      "target": 24,
+      "weight": 77
+    },
+    {
+      "source": 45,
+      "target": 28,
+      "weight": 192
+    },
+    {
+      "source": 21,
+      "target": 4,
+      "weight": 159
+    },
+    {
+      "source": 21,
+      "target": 34,
+      "weight": 164
+    },
+    {
+      "source": 21,
+      "target": 52,
+      "weight": 175
+    },
+    {
+      "source": 21,
+      "target": 69,
+      "weight": 134
+    },
+    {
+      "source": 72,
+      "target": 22,
+      "weight": 163
+    },
+    {
+      "source": 13,
+      "target": 59,
+      "weight": 370
+    },
+    {
+      "source": 13,
+      "target": 60,
+      "weight": 199
+    },
+    {
+      "source": 13,
+      "target": 61,
+      "weight": 17
+    },
+    {
+      "source": 13,
+      "target": 62,
+      "weight": 241
+    },
+    {
+      "source": 4,
+      "target": 0,
+      "weight": 355
+    },
+    {
+      "source": 4,
+      "target": 1,
+      "weight": 189
+    },
+    {
+      "source": 4,
+      "target": 2,
+      "weight": 94
+    },
+    {
+      "source": 4,
+      "target": 3,
+      "weight": 189
+    },
+    {
+      "source": 56,
+      "target": 88,
+      "weight": 25
+    },
+    {
+      "source": 19,
+      "target": 4,
+      "weight": 149
+    },
+    {
+      "source": 19,
+      "target": 34,
+      "weight": 65
+    },
+    {
+      "source": 19,
+      "target": 69,
+      "weight": 223
+    },
+    {
+      "source": 60,
+      "target": 91,
+      "weight": 56
+    },
+    {
+      "source": 42,
+      "target": 90,
+      "weight": 210
+    },
+    {
+      "source": 35,
+      "target": 7,
+      "weight": 110
+    },
+    {
+      "source": 35,
+      "target": 8,
+      "weight": 28
+    },
+    {
+      "source": 35,
+      "target": 9,
+      "weight": 127
+    },
+    {
+      "source": 35,
+      "target": 10,
+      "weight": 25
+    },
+    {
+      "source": 81,
+      "target": 95,
+      "weight": 421
+    },
+    {
+      "source": 85,
+      "target": 19,
+      "weight": 113
+    },
+    {
+      "source": 85,
+      "target": 31,
+      "weight": 130
+    },
+    {
+      "source": 85,
+      "target": 32,
+      "weight": 34
+    },
+    {
+      "source": 85,
+      "target": 33,
+      "weight": 66
+    },
+    {
+      "source": 93,
+      "target": 22,
+      "weight": 180
+    },
+    {
+      "source": 69,
+      "target": 15,
+      "weight": 89
+    },
+    {
+      "source": 69,
+      "target": 16,
+      "weight": 227
+    },
+    {
+      "source": 69,
+      "target": 17,
+      "weight": 188
+    },
+    {
+      "source": 69,
+      "target": 18,
+      "weight": 99
+    },
+    {
+      "source": 80,
+      "target": 30,
+      "weight": 241
+    },
+    {
+      "source": 50,
+      "target": 97,
+      "weight": 248
+    },
+    {
+      "source": 32,
+      "target": 96,
+      "weight": 102
+    },
+    {
+      "source": 59,
+      "target": 25,
+      "weight": 133
+    },
+    {
+      "source": 77,
+      "target": 92,
+      "weight": 176
+    },
+    {
+      "source": 15,
+      "target": 27,
+      "weight": 105
+    },
+    {
+      "source": 15,
+      "target": 66,
+      "weight": 120
+    },
+    {
+      "source": 15,
+      "target": 67,
+      "weight": 87
+    },
+    {
+      "source": 15,
+      "target": 68,
+      "weight": 88
+    },
+    {
+      "source": 41,
+      "target": 24,
+      "weight": 72
+    },
+    {
+      "source": 99,
+      "target": 24,
+      "weight": 34
+    },
+    {
+      "source": 12,
+      "target": 55,
+      "weight": 146
+    },
+    {
+      "source": 12,
+      "target": 56,
+      "weight": 47
+    },
+    {
+      "source": 12,
+      "target": 57,
+      "weight": 157
+    },
+    {
+      "source": 12,
+      "target": 58,
+      "weight": 416
+    },
+    {
+      "source": 39,
+      "target": 98,
+      "weight": 145
+    },
+    {
+      "source": 26,
+      "target": 5,
+      "weight": 101
+    },
+    {
+      "source": 26,
+      "target": 35,
+      "weight": 78
+    },
+    {
+      "source": 26,
+      "target": 53,
+      "weight": 154
+    },
+    {
+      "source": 26,
+      "target": 70,
+      "weight": 212
+    }
+  ]
+}

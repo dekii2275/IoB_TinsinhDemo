@@ -1,0 +1,8 @@
+manim==0.22.1
+numpy==2.5.5
+networkx==3.7
+biopython==1.88
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
+edge-tts==7.4.2
+psutil==7.2.2
