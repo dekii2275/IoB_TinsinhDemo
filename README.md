@@ -1,6 +1,6 @@
 # From Fragments to Genome
 
-Video animation khoa học **5 phút 17 giây**, so sánh **Overlap Graph** và **De Bruijn Graph** trên genome thật **PhiX174 / NC_001422.1**. Gồm 10 cảnh Manim, lời đọc tiếng Việt, phụ đề và chữ trên màn hình bằng tiếng Việt, hiệu ứng zoom chuyển cảnh và nhạc ambient tự tổng hợp.
+Video animation khoa học **5 phút**, so sánh **Overlap Graph** và **De Bruijn Graph** trên genome thật **PhiX174 / NC_001422.1**. Gồm 10 cảnh Manim, lời đọc tiếng Việt, phụ đề và chữ trên màn hình bằng tiếng Việt, hiệu ứng zoom chuyển cảnh, hiệu ứng âm thanh và nhạc nền tự tổng hợp.
 
 Mở video hoàn chỉnh tại **`output/From_Fragments_to_Genome_1080p.mp4`**. Video dùng H.264, 1920×1080, 30 fps, âm thanh AAC; phụ đề được hiển thị trực tiếp trong hình. File SRT riêng và một track phụ đề cũng được cung cấp để biên tập.
 
@@ -37,7 +37,7 @@ Lần tải thư viện, tải genome và tạo giọng đọc cần Internet. S
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `output/From_Fragments_to_Genome_1080p.mp4` | Video hoàn chỉnh, 5:17 |
+| `output/From_Fragments_to_Genome_1080p.mp4` | Video hoàn chỉnh, 5:00 |
 | `output/storyboard.jpg` | 10 ảnh chụp từ video đã ghép |
 | `output/poster.jpg`, `output/stills/` | Poster và khung hình kiểm tra |
 | `output/subtitles.vi.srt`, `output/subtitles.vi.ass` | Phụ đề để biên tập / render |

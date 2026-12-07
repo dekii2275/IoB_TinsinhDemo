@@ -1,0 +1,98 @@
+[
+ {
+  "t": 0.0,
+  "name": "whoosh_soft",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 0.8,
+  "name": "chord_soft",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 4.0,
+  "name": "whoosh",
+  "gain": 0.8,
+  "pan": 0.0
+ },
+ {
+  "t": 5.3,
+  "name": "pop",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 6.3,
+  "name": "pop",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 7.3,
+  "name": "pop",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 8.3,
+  "name": "pop",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 12.0,
+  "name": "whoosh",
+  "gain": 0.55,
+  "pan": 0.0
+ },
+ {
+  "t": 14.333,
+  "name": "tick",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 15.083,
+  "name": "tick",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 15.833,
+  "name": "tick",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 16.583,
+  "name": "tick",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 17.333,
+  "name": "tick",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 19.233,
+  "name": "whoosh",
+  "gain": 0.55,
+  "pan": 0.0
+ },
+ {
+  "t": 21.567,
+  "name": "ding",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 32.2,
+  "name": "whoosh",
+  "gain": 0.7,
+  "pan": 0.0
+ }
+]

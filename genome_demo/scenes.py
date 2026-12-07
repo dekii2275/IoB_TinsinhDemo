@@ -76,14 +76,6 @@ def arrow_between(a,b,color=TEAL,width=2,tip=.12,buff=.12):
     return Arrow(a,b,buff=buff,color=color,stroke_width=width,max_tip_length_to_length_ratio=tip)
 
 
-def genome_ring(center, radius, count=120, dot=.045):
-    """Circular genome glyph; dot colors sample the real reference sequence."""
-    step = len(REF)//count
-    return VGroup(*(Dot(np.array(center)+radius*np.array([math.cos(a),math.sin(a),0]),radius=dot,
-                        color=BASE[REF[i*step]])
-                    for i,a in enumerate(np.linspace(PI/2,PI/2-TAU,count,endpoint=False))))
-
-
 def graph_view(name, center=ORIGIN, width=5.2, height=3.2, color=TEAL):
     payload = json.loads((ROOT/"results"/"graphs"/f"{name}.json").read_text(encoding="utf-8"))
     positions = {n["id"]:np.array([n["x"]*width/2,n["y"]*height/2,0])+center for n in payload["nodes"]}
@@ -139,6 +131,11 @@ class FilmScene(Scene):
         # Subtitle band is intentionally reserved below y=-3.1.
         self.chrome = list(self.mobjects)
         self.finished = False
+        self.events = []
+
+    def sfx(self, name, delay=0., gain=1., pan=0.):
+        """Log a sound-effect cue (seconds from scene start) for build_audio.py."""
+        self.events.append({"t":round(self.time+delay,3),"name":name,"gain":gain,"pan":pan})
 
     @staticmethod
     def _frames(seconds):
@@ -162,10 +159,14 @@ class FilmScene(Scene):
         self.chapter = txt(self.title or TITLES[self.number-1],30,width=12.6).move_to([0,2.76,0])
         progress = Line([-6.65+13.3*(self.number-1)/10,-2.97,0],[-6.65+13.3*self.number/10,-2.97,0],
                         color=TEAL,stroke_width=3)
+        self.sfx("whoosh_soft",gain=.6)
         self.play(FadeIn(self.chapter,scale=1.25),Create(progress),run_time=self.INTRO)
         self.chrome += [self.chapter,progress]
         self.body()
         self.finish()
+        folder = ROOT/"output"/"sfx"
+        folder.mkdir(parents=True,exist_ok=True)
+        (folder/f"scene{self.number:02d}.json").write_text(json.dumps(self.events,indent=1),encoding="utf-8")
 
     def body(self):
         raise NotImplementedError
@@ -183,6 +184,7 @@ class FilmScene(Scene):
         animations = self.push_out(old,factor,center)
         if new is not None:
             animations.append(FadeIn(new,scale=new_scale or (.7 if factor >= 1 else 1.5)))
+        self.sfx("whoosh",gain=.8 if run_time >= .8 else .55)
         self.play(*animations,*extra,run_time=run_time)
         self.remove(*old)
 
@@ -213,6 +215,7 @@ class FilmScene(Scene):
             raise ValueError(f"Scene {self.number} is {-remaining:.2f}s too long")
         self.drift(remaining,1.035)
         old = self.content()
+        self.sfx("whoosh",gain=.7)
         self.play(*self.push_out(old,1.4),FadeOut(self.chapter,scale=.85),run_time=self.OUTRO,rate_func=rush_into)
         self.remove(*old)
 
@@ -383,6 +386,7 @@ class Scene01(FilmScene):
         self.chrome = chrome
         hero = txt("TỪ MẢNH GHÉP\nĐẾN BỘ GEN",34,line_spacing=.85,width=1.95).move_to([0,.15,0])
         sub = label("Đồ thị chồng lấp  ·  Đồ thị De Bruijn",[0,-2.55,0],20,MUTED)
+        self.sfx("chord_soft")
         self.play(FadeIn(hero,scale=1.3),FadeIn(sub,shift=UP*.15),run_time=1.0)
 
 
@@ -403,8 +407,10 @@ class Scene02(FilmScene):
         self.play(ring.animate.scale(.62).move_to([-3.6,.25,0]),FadeIn(machine,shift=LEFT*.4),
                   FadeIn(tag,shift=DOWN*.1),FadeIn(sample,shift=UP*.1),run_time=1.1)
         running = txt("ĐANG GIẢI TRÌNH TỰ",14,"#5EEAD4").move_to(machine.status)
+        self.sfx("pop",delay=1.0)
         self.play(ring.animate(path_arc=-PI/3).scale(.06).move_to(slot),FadeOut(sample),run_time=1.1,rate_func=rush_into)
         self.remove(ring)
+        self.sfx("beep")
         self.play(Transform(machine.status,running),*(d.animate.set_color(TEAL) for d in machine.leds),
                   Indicate(machine[6],color=TEAL,scale_factor=1.06),run_time=.8)
 
@@ -470,6 +476,7 @@ class Scene02(FilmScene):
             letters = [txt(sequences[i][step],24,BASE[sequences[i][step]],font="Consolas")
                        .move_to([1.95+step*.42,y,0]) for i,y in zip(picks,rows_y)]
             new_cycle = label(f"chu kỳ {step+1}",[-3.2,-1.95,0],18,MUTED)
+            self.sfx("tick",gain=.8)
             self.play(*(g.animate.set_color(BASE[sequences[i][step]]) for i,g in enumerate(grid)),
                       *(FadeIn(l,scale=1.6) for l in letters),Transform(cycle,new_cycle),run_time=.38)
             self.play(*(g.animate.set_color("#94A3B8") for g in grid),run_time=.18)
@@ -561,6 +568,7 @@ class Scene02(FilmScene):
 
         # The question.
         question = label("Làm sao ghép lại thành bộ gen?",[0,.3,0],46,FG,12)
+        self.sfx("ding",gain=.5)
         self.play(jumble.animate.set_opacity(.22),FadeIn(question,scale=1.3),run_time=1.2)
         self.play(Circumscribe(question,color=TEAL,buff=.2,time_width=.6),run_time=1.6)
         self.add(self.note("Thuật toán chỉ nhận các chuỗi ký tự  ·  vị trí gốc được giữ riêng để kiểm chứng"))
@@ -570,52 +578,137 @@ class Scene03(FilmScene):
     number,title = 3,"THUẬT TOÁN 1  /  ĐỒ THỊ CHỒNG LẤP"
 
     def body(self):
-        tag=pill("VÍ DỤ NHỎ",PURPLE).move_to([0,2.1,0])
+        # 1. The natural idea, on three reads.
+        tag=pill("CÁCH TỰ NHIÊN NHẤT  ·  VÍ DỤ NHỎ",PURPLE).move_to([0,2.1,0])
         strings=["ATGCGTA","CGTACGA","ACGATTC"]
         groups=VGroup(*(VGroup(box(3.6,1.15,[x,.6,0],color=PURPLE),
                             dna(s,27).move_to([x,.55,0]),
                             label(f"ĐOẠN ĐỌC {i+1}",[x,1.02,0],14,MUTED))
                         for i,(x,s) in enumerate(zip((-4.35,0,4.35),strings))))
-        self.play(FadeIn(tag),LaggedStart(*(FadeIn(g,scale=.8) for g in groups),lag_ratio=.3),run_time=2)
-        self.play(Indicate(groups[0][1][3:],color=GOLD),Indicate(groups[1][1][:4],color=GOLD),run_time=2)
+        self.play(FadeIn(tag),LaggedStart(*(FadeIn(g,scale=.8) for g in groups),lag_ratio=.3),run_time=1.2)
         arrows=VGroup(arrow_between([-2.55,.6,0],[-1.8,.6,0],PURPLE),
                       arrow_between([1.8,.6,0],[2.55,.6,0],PURPLE))
-        self.play(Create(arrows[0]),run_time=1)
-        self.play(Indicate(groups[1][1][3:],color=GOLD),Indicate(groups[2][1][:4],color=GOLD),run_time=2)
-        self.play(Create(arrows[1]),run_time=1)
+        self.play(Indicate(groups[0][1][3:],color=GOLD),Indicate(groups[1][1][:4],color=GOLD),run_time=1.0)
+        self.sfx("pop")
+        self.play(Create(arrows[0]),run_time=.5)
+        self.play(Indicate(groups[1][1][3:],color=GOLD),Indicate(groups[2][1][:4],color=GOLD),run_time=1.0)
+        self.sfx("pop")
+        self.play(Create(arrows[1]),run_time=.5)
         merged=dna("ATGCGTACGATTC",36).move_to([0,-1.05,0])
-        self.play(Write(merged),run_time=2)
-        tip=label("hậu tố = tiền tố   →   độ dài chồng lấp = 4",[0,-1.85,0],23,PURPLE)
-        self.play(FadeIn(tip),run_time=1)
-        self.drift(3,1.05,[0,-1.05,0])
-        graph,meta=graph_view("overlap",np.array([-3.3,.15,0]),5.6,3.7,PURPLE)
+        tip=label("đuôi đoạn này = đầu đoạn kia   →   nối lại",[0,-1.85,0],23,PURPLE)
+        self.play(Write(merged),FadeIn(tip),run_time=1.2)
+        self.drift(1.2,1.03,[0,-1.05,0])
+
+        # 2. Scale it up: every ordered pair of distinct reads must be compared.
         row=DATA["baseline"]["overlap"]
-        stats=VGroup(metric("Số đỉnh (đoạn đọc)",vn(row['nodes']),"đã gộp các đoạn trùng nhau",PURPLE),
-                     metric("Số cạnh chồng lấp",vn(row['edges']),"chồng lấp tối thiểu 31 bp",PURPLE),
-                     label("Xét mọi cặp đoạn đọc\n+ ghép tham lam theo chồng lấp dài nhất",[0,0,0],22,MUTED,5.2)).arrange(DOWN,buff=.28).move_to([3.55,.1,0])
+        n=row["nodes"]
+        pairs=n*(n-1)
+        side,size,cx,cy=28,.118,-3.3,-.05
+        cells=VGroup()
+        for r in range(side):
+            for c in range(side):
+                cells.add(Square(size*.84,stroke_width=0,fill_color=BORDER if r!=c else BG,fill_opacity=.7)
+                          .move_to([cx+(c-side/2+.5)*size,cy-(r-side/2+.5)*size,0]))
+        axes=VGroup(label("đoạn đọc  →",[cx,cy+side*size/2+.25,0],15,MUTED),
+                    label("đoạn đọc  →",[cx-side*size/2-.28,cy,0],15,MUTED).rotate(PI/2))
+        tracker=ValueTracker(0)
+        counter=label("0",[3.3,.35,0],60,PURPLE)
+        counter.add_updater(lambda m: m.become(label(vn(tracker.get_value()),[3.3,.35,0],60,PURPLE)))
+        side_text=VGroup(label("SỐ CẶP CẦN SO SÁNH",[3.3,1.25,0],20,MUTED),
+                         label(f"{vn(n)} đoạn khác nhau  ×  {vn(n-1)}",[3.3,-.45,0],22,FG),
+                         label("gấp đôi số đoạn đọc  →  gấp bốn số cặp",[3.3,-1.0,0],18,GOLD))
+        self.zoom_swap(VGroup(cells,axes,side_text[0]),run_time=.9)
+        self.add(counter)
+        order=sorted((c for i,c in enumerate(cells) if i//side!=i%side),key=lambda c:c.get_center()[0]-c.get_center()[1])
+        for i in range(20):
+            self.sfx("tick",delay=i*.14,gain=.45+.025*i)
+        def fill(_,alpha):
+            for c in order[:int(alpha*len(order))]:
+                c.set_fill(PURPLE,.85)
+        self.play(UpdateFromAlphaFunc(cells,fill),tracker.animate.set_value(pairs),run_time=2.8,rate_func=rush_into)
+        counter.clear_updaters()
+        self.remove(tracker)
+        self.play(FadeIn(side_text[1],shift=UP*.1),FadeIn(side_text[2],shift=UP*.1),Flash(counter,color=PURPLE,line_length=.25),run_time=.8)
+        per=pairs/(side*side-side)
+        self.add(self.note(f"Mỗi ô ≈ {vn(per)} cặp  ·  đã gộp các đoạn đọc trùng nhau  ·  chồng lấp tối thiểu 31 bp"))
+        self.drift(2.4,1.03,[cx,cy,0])
+
+        # 3. The real overlap graph as an arc diagram: reads in layout order, one arc per overlap.
+        payload=json.loads((ROOT/"results"/"graphs"/"overlap.json").read_text(encoding="utf-8"))
+        ids=[nd["id"] for nd in sorted(payload["nodes"],key=lambda nd:nd["x"])]
+        gx0,gx1,gy=-6.0,.9,-.35
+        pos={k:np.array([gx0+(gx1-gx0)*i/(len(ids)-1),gy,0]) for i,k in enumerate(ids)}
+        heaviest=max(e["weight"] for e in payload["edges"])
+        arcs=VGroup()
+        lookup={}
+        for e in payload["edges"]:
+            a_,b_=pos[e["source"]],pos[e["target"]]
+            arc=ArcBetweenPoints(a_,b_,angle=-PI*.8 if a_[0]<b_[0] else PI*.8,color=PURPLE,
+                                 stroke_width=.6+1.4*e["weight"]/heaviest,stroke_opacity=.28)
+            arcs.add(arc)
+            lookup[(e["source"],e["target"])]=(arc,e["weight"])
+        dots=VGroup(*(Dot(pos[k],radius=.035,color=FG) for k in ids))
+        caption=label(f"100 đoạn đọc mẫu  ·  {vn(payload['sample_edges'])} cung = {vn(payload['sample_edges'])} chồng lấp",[-2.55,-2.2,0],16,MUTED)
+        stats=VGroup(metric("Số cạnh chồng lấp",vn(row['edges']),"trên toàn bộ 1.415 đỉnh",PURPLE,width=3.9),
+                     metric("Đỉnh rẽ nhánh",f"{vn(row['branching_nodes'])} / {vn(row['nodes'])}","đỉnh nào cũng có nhiều lối đi",RED,width=3.9)
+                     ).arrange(DOWN,buff=.25).move_to([4.5,.45,0])
+        greedy=label("→ chọn tham lam: chồng lấp dài nhất trước",[4.5,-1.35,0],18,GOLD,4.2)
         self.zoom_swap(None,run_time=.8)
-        self.play(FadeIn(graph,scale=.6),FadeIn(stats,shift=LEFT*.3),run_time=2)
-        self.add(self.note(f"ĐỒ THỊ THẬT  ·  hiển thị {meta['sample_nodes']} đỉnh  ·  ghép theo heuristic, không giải tối ưu đường Hamilton"))
-        self.play(Indicate(graph[1],color=PURPLE,scale_factor=1.04),run_time=2)
+        self.sfx("glitch",gain=.5,delay=.6)
+        self.play(FadeIn(dots),Create(arcs,lag_ratio=.002),FadeIn(caption),FadeIn(stats,shift=LEFT*.3),run_time=2.0)
+        self.add(self.note("ĐỒ THỊ THẬT, sơ đồ cung  ·  độ dày cung = độ dài chồng lấp  ·  ghép theo heuristic, không giải tối ưu đường Hamilton"))
+        self.play(Indicate(stats[1],color=RED,scale_factor=1.05),run_time=1.0)
+        self.drift(1.2,1.02)
+        # Greedy walk: from each read take the longest overlap to a read not yet used.
+        out={}
+        for (u,v),(arc,w) in lookup.items():
+            out.setdefault(u,[]).append((w,v,arc))
+        node,seen,path=ids[0],{ids[0]},[]
+        while len(path)<40:
+            options=[o for o in out.get(node,[]) if o[1] not in seen]
+            if not options:
+                break
+            w,node,arc=max(options)
+            seen.add(node)
+            path.append(arc)
+        marker=Dot(pos[ids[0]],radius=.09,color=GOLD)
+        self.play(FadeIn(greedy,shift=UP*.1),FadeIn(marker,scale=2),arcs.animate.set_stroke(opacity=.12),run_time=.6)
+        steps=max(1,len(path))
+        for i in range(0,steps,3):
+            self.sfx("tick",delay=i*3.4/steps,gain=.5)
+        self.play(Succession(*(AnimationGroup(arc.animate.set_stroke(GOLD,width=3,opacity=1),
+                                              marker.animate.move_to(arc.get_end()))
+                               for arc in path)),run_time=3.4,rate_func=linear)
 
 
 class Scene04(FilmScene):
     number,title = 4,"THUẬT TOÁN 2  /  ĐỒ THỊ DE BRUIJN"
 
     def body(self):
+        # 0. The twist.
+        year=label("2001",[0,.95,0],80,GOLD)
+        who=label("Pevzner, Tang & Waterman",[0,.05,0],26)
+        idea=label("Đừng so từng cặp đoạn đọc  ·  hãy cắt chúng thành k-mer",[0,-.65,0],22,TEAL,12)
+        self.sfx("chord_soft",gain=.7)
+        self.play(FadeIn(year,scale=1.5),FadeIn(who,shift=UP*.1),run_time=1.0)
+        self.play(FadeIn(idea,shift=UP*.1),run_time=.6)
+        self.wait(1.6)
+
+        # 1. Toy example: sliding window, k = 3.
         tag=pill("VÍ DỤ NHỎ  ·  k = 3",TEAL).move_to([0,2.12,0])
         read=dna("ATGACG",40,spacing=.12).move_to([-3.4,1.15,0])
         subtitle=label("CỬA SỔ TRƯỢT",[-3.4,1.8,0],16,MUTED)
-        self.play(FadeIn(tag),Write(read),FadeIn(subtitle),run_time=1.5)
+        self.zoom_swap(VGroup(tag,read,subtitle),run_time=.8)
         window=SurroundingRectangle(read[:3],buff=.1,color=TEAL,corner_radius=.06)
-        self.play(Create(window),run_time=.6)
+        self.play(Create(window),run_time=.5)
         mers=VGroup()
         for i,mer in enumerate(("ATG","TGA","GAC","ACG")):
             card=VGroup(box(1.35,.75,[-5.5+1.48*i,-.05,0],color=TEAL),
                         dna(mer,24).move_to([-5.5+1.48*i,-.05,0]))
             if i:
-                self.play(window.animate.move_to(VGroup(*read[i:i+3]).get_center()),run_time=.6)
-            self.play(FadeIn(card,shift=DOWN*.2),run_time=.6)
+                self.play(window.animate.move_to(VGroup(*read[i:i+3]).get_center()),run_time=.5)
+            self.sfx("pop",gain=.7)
+            self.play(FadeIn(card,shift=DOWN*.2),run_time=.5)
             mers.add(card)
         mapping=VGroup(label("ATG",[3.4,1.5,0],40,TEAL),
                        label("AT",[1.8,.35,0],32),label("TG",[5,.35,0],32),
@@ -623,29 +716,40 @@ class Scene04(FilmScene):
                        label("tiền tố (k − 1)",[1.8,-.25,0],17,MUTED),
                        label("hậu tố (k − 1)",[5,-.25,0],17,MUTED))
         self.play(FadeIn(mapping,scale=.8),run_time=1)
-        counts=label("Gặp lại cùng một k-mer  →  trọng số hỗ trợ +1",[0,-1.45,0],24,GOLD)
+        counts=label("k-mer giống nhau tự gộp lại  ·  không cần so cặp nào",[0,-1.45,0],24,GOLD)
         self.play(FadeIn(counts),Indicate(mers[0],color=GOLD),run_time=1.2)
-        self.drift(2.4,1.04)
+        self.drift(1.0,1.04)
+
+        # 2. Walk the toy graph.
         nodes=VGroup(*(VGroup(Circle(radius=.36,color=TEAL,fill_color=PANEL,fill_opacity=1).move_to([x,.6+(i%2)*.5,0]),
                             label(s,[x,.6+(i%2)*.5,0],24))
                         for i,(x,s) in enumerate(zip((-5.2,-2.6,0,2.6,5.2),("AT","TG","GA","AC","CG")))))
         edges=VGroup(*(arrow_between(a.get_right(),b.get_left(),TEAL,buff=.13) for a,b in zip(nodes,nodes[1:])))
         self.zoom_swap(None,run_time=.75)
-        self.play(LaggedStart(*(FadeIn(n,scale=.5) for n in nodes),lag_ratio=.1),Create(edges),run_time=1.8)
+        self.play(LaggedStart(*(FadeIn(n,scale=.5) for n in nodes),lag_ratio=.1),Create(edges),run_time=1.6)
         output=dna("ATGACG",44).move_to([0,-1.2,0])
         marker=Dot(nodes[0].get_center(),radius=.1,color=GOLD)
         self.add(marker)
+        for i in range(5):
+            self.sfx("tick",delay=i*.75,gain=.6)
         self.play(LaggedStart(*(FadeIn(base) for base in output),lag_ratio=.18),
-                  Succession(*(marker.animate.move_to(n.get_center()) for n in nodes[1:])),run_time=4)
+                  Succession(*(marker.animate.move_to(n.get_center()) for n in nodes[1:])),run_time=3.6)
         self.play(FadeOut(marker),run_time=.3)
         self.add(self.note("Mỗi k-mer phân biệt là một cạnh  ·  số lần quan sát là trọng số hỗ trợ, không phải số bản sao"))
-        self.drift(2.7,1.04)
+        self.drift(1.0,1.04)
+
+        # 3. The real graph: no branching at all.
         graph,meta=graph_view("debruijn",np.array([-3.5,.0,0]),5.4,3.6)
-        stats=VGroup(metric("k thực nghiệm","31","mỗi đỉnh dài 30 base",TEAL),
-                     metric("Cạnh k-mer phân biệt",vn(meta['full']['edges']),"từ 113.120 lần quan sát",TEAL),
-                     label("Trích các đường đi không phân nhánh\n→ contig",[0,0,0],25,MUTED,5.3)).arrange(DOWN,buff=.25).move_to([3.6,.1,0])
+        overlap=DATA["baseline"]["overlap"]
+        observations=DATA["config"]["reads"]*(DATA["config"]["read_length"]-DATA["config"]["k"]+1)
+        stats=VGroup(metric("Cạnh k-mer phân biệt",vn(meta['full']['edges']),f"gộp từ {vn(observations)} lần quan sát (k = 31)",TEAL),
+                     metric("Đỉnh rẽ nhánh",vn(meta['full'].get('branching_nodes',0)),
+                            f"đồ thị chồng lấp: {vn(overlap['branching_nodes'])}",TEAL),
+                     label("Đi theo đường không rẽ nhánh  →  contig",[0,0,0],22,MUTED,5.3)).arrange(DOWN,buff=.25).move_to([3.6,.1,0])
         self.zoom_swap(None,run_time=.75)
-        self.play(FadeIn(graph,scale=.6),FadeIn(stats,shift=LEFT*.3),run_time=2)
+        self.play(FadeIn(graph,scale=.6),FadeIn(stats,shift=LEFT*.3),run_time=1.6)
+        self.sfx("ding",gain=.6)
+        self.play(Indicate(stats[1],color=TEAL,scale_factor=1.06),run_time=1.0)
         self.add(self.note(f"ĐỒ THỊ THẬT  ·  hiển thị {meta['sample_nodes']} / {vn(meta['full']['nodes'])} đỉnh  ·  đoạn đọc dài 100 bp"))
 
 
@@ -654,39 +758,58 @@ class Scene05(FilmScene):
 
     def body(self):
         a,b=DATA["baseline"]["overlap"],DATA["baseline"]["debruijn"]
-        common=label("CÙNG BỘ GEN  ·  CÙNG ĐOẠN ĐỌC  ·  CÙNG MÁY TÍNH",[0,2.1,0],18,MUTED)
-        self.play(FadeIn(common),run_time=.5)
-        cards=VGroup()
-        clocks=[]
-        trackers=[ValueTracker(0),ValueTracker(0)]
-        for (x,name,row,color),tracker in zip(((-3.4,"ĐỒ THỊ CHỒNG LẤP",a,PURPLE),(3.4,"ĐỒ THỊ DE BRUIJN",b,TEAL)),trackers):
-            clock=label(vn(0,1),[x,.5,0],50,color)
-            clock.add_updater(lambda m,tr=tracker,c=color,p=[x,.5,0]:m.become(label(vn(tr.get_value(),1),p,50,c)))
-            panel=VGroup(box(6.1,3.65,[x,.1,0],color=color),label(name,[x,1.5,0],27,color),
-                         label("mili giây",[x,-.15,0],18,MUTED),
-                         label(f"{vn(row['peak_python_mib'],2)} MiB",[x,-.9,0],30),
-                         label("bộ nhớ Python cao nhất",[x,-1.4,0],17,MUTED))
-            cards.add(panel)
-            clocks.append(clock)
-        self.play(FadeIn(cards,scale=.8),run_time=1)
-        self.add(*clocks)
-        self.play(trackers[0].animate.set_value(a["runtime_ms"]),
-                  trackers[1].animate.set_value(b["runtime_ms"]),run_time=4,rate_func=linear)
-        for clock in clocks:
-            clock.clear_updaters()
-        self.remove(*trackers)
-        self.play(Circumscribe(cards[1],color=TEAL,buff=.05),run_time=1.2)
-        self.add(self.note("Trung vị 3 lần chạy  ·  dựng đồ thị + lắp ráp  ·  bộ đếm là bản phát lại theo tỉ lệ"))
-        self.drift(2.8,1.04)
-        runtime_axes,runtime_lines=chart(DATA["benchmark"],"runtime_ms","Thời gian chạy","ms",[-3.4,.25,0],5.3,2.8)
-        memory_axes,memory_lines=chart(DATA["benchmark"],"peak_python_mib","Bộ nhớ cao nhất","MiB",[3.6,.25,0],5.3,2.8)
-        legend=VGroup(pill("CHỒNG LẤP",PURPLE),pill("DE BRUIJN",TEAL)).arrange(RIGHT,buff=.4).move_to([0,2.1,0])
-        self.zoom_swap(VGroup(runtime_axes,memory_axes,legend),run_time=1.5)
-        self.play(Create(runtime_lines),Create(memory_lines),run_time=3)
+        common=label("CÙNG BỘ GEN  ·  CÙNG ĐOẠN ĐỌC  ·  CÙNG MÁY TÍNH  ·  độ phủ 30x",[0,2.1,0],18,MUTED)
+        x0,x1=-4.2,5.3
+        tracker=ValueTracker(0)
+        lanes=VGroup()
+        runners=VGroup()
+        flags=VGroup()
+        for y,name,row,color in ((1.05,"DE BRUIJN",b,TEAL),(-.45,"CHỒNG LẤP",a,PURPLE)):
+            lanes.add(label(name,[-5.55,y,0],19,color,width=2.0),
+                      Line([x0,y,0],[x1,y,0],color=BORDER,stroke_width=18))
+            runner=VGroup(Circle(radius=.3,stroke_width=0,fill_color=color,fill_opacity=.2),Dot(radius=.16,color=color)).move_to([x0,y,0])
+            runner.add_updater(lambda m,ms=row["runtime_ms"],y=y: m.move_to([x0+(x1-x0)*min(1,tracker.get_value()/ms),y,0]))
+            runners.add(runner)
+            flag=label(f"{vn(row['runtime_ms'])} ms",[x1-.6,y+.45,0],22,color)
+            flag.set_opacity(0)
+            flag.add_updater(lambda m,ms=row["runtime_ms"]: m.set_opacity(1 if tracker.get_value()>=ms else 0))
+            flags.add(flag)
+        finish=DashedLine([x1,1.6,0],[x1,-1.0,0],color=FG,stroke_width=3,dash_length=.1)
+        clock=label("0 ms",[0,-1.55,0],40,FG)
+        clock.add_updater(lambda m: m.become(label(f"{vn(tracker.get_value())} ms",[0,-1.55,0],40,FG)))
+        self.play(FadeIn(common),FadeIn(lanes),Create(finish),FadeIn(runners),run_time=1.0)
+        self.add(clock,flags)
+        self.wait(.6)
+        T=4.2
+        self.sfx("beep")
+        self.sfx("ding",delay=T*b["runtime_ms"]/a["runtime_ms"],pan=-.3)
+        self.sfx("ding",delay=T,gain=.8,pan=.3)
+        self.play(tracker.animate.set_value(a["runtime_ms"]),run_time=T,rate_func=linear)
+        for m in (*runners,*flags,clock):
+            m.clear_updaters()
+        self.remove(tracker)
         ratio=a['runtime_ms']/b['runtime_ms']
-        verdict=label(f"Độ phủ 30x: De Bruijn nhanh hơn {vn(ratio,1)} lần trong cài đặt này",[0,-2,0],25,TEAL,12)
-        self.play(FadeIn(verdict,scale=1.2),run_time=1)
-        self.add(self.note("Không tính I/O và bước đối chiếu  ·  đo đỉnh tracemalloc riêng  ·  không phải toàn bộ RSS"))
+        verdict=label(f"chậm gấp {vn(ratio,1)} lần",[2.4,-1.55,0],30,PURPLE)
+        self.play(clock.animate.move_to([-2.4,-1.55,0]),FadeIn(verdict,scale=1.3),run_time=.7)
+        self.add(self.note("Trung vị 3 lần chạy  ·  dựng đồ thị + lắp ráp, không tính I/O  ·  bộ đếm là bản phát lại theo tỉ lệ"))
+        self.drift(1.6,1.03)
+
+        # The gap grows with coverage: pairs grow with the square of the read count.
+        axes,lines=chart(DATA["benchmark"],"runtime_ms","Thời gian chạy theo độ phủ","ms",[-.6,.2,0],8.4,2.7)
+        legend=VGroup(pill("CHỒNG LẤP",PURPLE),pill("DE BRUIJN",TEAL)).arrange(DOWN,buff=.2).move_to([5.3,.9,0])
+        self.zoom_swap(VGroup(axes,legend),run_time=.9)
+        self.play(Create(lines),run_time=2.2)
+        low=[r for r in DATA["benchmark"] if r["coverage"]==5]
+        lo_o=next(r for r in low if r["algorithm"]=="overlap")["runtime_ms"]
+        lo_d=next(r for r in low if r["algorithm"]=="debruijn")["runtime_ms"]
+        mem=label(f"Bộ nhớ Python cao nhất ở 30x: {vn(a['peak_python_mib'],1)} MiB  so với  {vn(b['peak_python_mib'],1)} MiB",
+                  [-.6,-1.85,0],17,MUTED,9)
+        note5=label(f"5x: chồng lấp nhanh hơn\n{vn(lo_o)} ms  so với  {vn(lo_d)} ms",[-2.8,1.15,0],16,PURPLE)
+        self.play(FadeIn(note5,shift=DOWN*.1),FadeIn(mem),run_time=.8)
+        self.wait(2.2)
+        gap=label(f"× {vn(ratio,1)}",[2.85,1.45,0],30,PURPLE)
+        self.sfx("pop")
+        self.play(FadeIn(gap,scale=1.6),Indicate(lines[0],color=PURPLE,scale_factor=1.02),run_time=.8)
 
 
 class Scene06(FilmScene):
@@ -698,27 +821,19 @@ class Scene06(FilmScene):
             row=next(r for r in DATA["k_sweep"] if r["k"]==k)
             graph,_=graph_view(f"k{k}",np.array([x,.75,0]),3.3,2.0,color=GOLD if k==5 else TEAL)
             panel=VGroup(box(4.1,4.25,[x,.05,0]),label(f"k = {k}",[x,1.83,0],30,TEAL),graph,
-                         label(f"{vn(row['branching_nodes'])} đỉnh phân nhánh",[x,-.65,0],18,MUTED,3.65),
+                         label(f"{vn(row['branching_nodes'])} đỉnh rẽ nhánh",[x,-.65,0],18,MUTED,3.65),
                          label(f"{row['contigs']} contig   ·   N50 {vn(row['n50'])}",[x,-1.2,0],20,FG,3.65),
                          label(f"Tỷ lệ bộ gen {vn(row['genome_fraction'],1)}%",[x,-1.68,0],18,TEAL,3.65))
             panels.add(panel)
-        self.play(LaggedStart(*(FadeIn(p,scale=.75) for p in panels),lag_ratio=.25),run_time=2.5)
+        self.play(LaggedStart(*(FadeIn(p,scale=.75) for p in panels),lag_ratio=.25),run_time=2.0)
         self.add(self.note("ĐO THỰC TẾ  ·  cùng bộ đoạn đọc 30x  ·  contig ≥100 bp  ·  mỗi hình hiển thị 100 đỉnh"))
-        for panel in panels:
-            self.play(Indicate(panel[1],color=GOLD,scale_factor=1.15),run_time=1.2)
-        self.drift(12.4,1.05)
-        title=label("CỐ ĐỊNH k = 31  /  TĂNG ĐỘ PHỦ",[0,1.95,0],25,TEAL)
-        self.zoom_swap(title,run_time=.8)
-        bars=VGroup()
-        for i,row in enumerate(DATA["coverage_sweep"]):
-            x=-5+i*2.5
-            h=2.3*row["genome_fraction"]/100
-            bar=Rectangle(width=1.3,height=h,color=TEAL,fill_color=TEAL,fill_opacity=.8).move_to([x,-1.05+h/2,0])
-            bars.add(VGroup(bar,label(f"{vn(row['genome_fraction'],1)}%",[x,-1.05+h+.25,0],22,TEAL),
-                            label(f"{row['coverage']}x",[x,-1.4,0],24),
-                            label(f"{row['contigs']} contig",[x,-1.88,0],17,MUTED)))
-        self.play(LaggedStart(*(GrowFromEdge(g,DOWN) for g in bars),lag_ratio=.2),run_time=2.8)
-        self.add(self.note("Tỷ lệ bộ gen = hợp các vị trí được căn chỉnh  ·  contig tối thiểu 100 bp"))
+        stamps=[("QUÁ NGẮN  ·  rối thành búi",RED,"glitch"),("VỪA ĐỦ  ·  gỡ rối",TEAL,"ding"),("QUÁ DÀI  ·  đứt 5 mảnh",GOLD,"drop")]
+        waits=[1.2,3.6,1.8]
+        for panel,(text,color,sound),pause in zip(panels,stamps,waits):
+            self.wait(pause)
+            stamp=pill(text,color,width=3.5).move_to(panel[2].get_center()).rotate(.05)
+            self.sfx(sound,gain=.7)
+            self.play(FadeIn(stamp,scale=1.5),Indicate(panel[1],color=color,scale_factor=1.15),run_time=.5)
 
 
 class Scene07(FilmScene):
@@ -726,14 +841,16 @@ class Scene07(FilmScene):
 
     def body(self):
         clean=dna("ACGTACGATGCTAGCTACGA",36).move_to([0,1.05,0])
-        self.play(FadeIn(clean,scale=.7),run_time=1.5)
+        self.play(FadeIn(clean,scale=.7),run_time=1.2)
         error=txt("G",36,RED,font="Consolas").move_to(clean[7])
-        self.play(ReplacementTransform(clean[7],error),Flash(clean[7].get_center(),color=RED),run_time=1)
+        self.sfx("glitch")
+        self.play(ReplacementTransform(clean[7],error),Flash(clean[7].get_center(),color=RED),run_time=.6)
+        self.play(Wiggle(VGroup(*clean[:7],error,*clean[8:]),scale_value=1.04),run_time=.4)
         affected=SurroundingRectangle(VGroup(*clean[2:7],error,*clean[8:14]),buff=.15,color=RED)
-        self.play(Create(affected),run_time=1)
-        statement=label("1 base bị thay thế  →  tối đa k k-mer bị sai",[0,-.2,0],32,RED,12)
-        self.play(FadeIn(statement,scale=1.2),run_time=1)
-        self.drift(2,1.05,[0,1.05,0])
+        self.play(Create(affected),run_time=.8)
+        statement=label("1 base đọc sai  →  tới k = 31 k-mer giả",[0,-.2,0],32,RED,12)
+        self.play(FadeIn(statement,scale=1.2),run_time=.8)
+        self.drift(2.2,1.05,[0,1.05,0])
         panels=VGroup()
         for x,rate,color in zip((-4.5,0,4.5),(0,1,3),(TEAL,GOLD,RED)):
             row=next(r for r in DATA["error_sweep"] if math.isclose(r["error"],rate/100))
@@ -741,11 +858,21 @@ class Scene07(FilmScene):
             panel=VGroup(box(4.1,4.3,[x,.05,0]),label(f"LỖI {rate}%",[x,1.83,0],29,color),graph,
                          label(f"{vn(row['nodes'])} đỉnh",[x,-.7,0],24,color,3.7),
                          label(f"{vn(row['edges'])} cạnh",[x,-1.19,0],22,FG,3.7),
-                         label(f"{vn(row['branching_nodes'])} đỉnh phân nhánh",[x,-1.7,0],19,MUTED,3.7))
+                         label(f"{vn(row['branching_nodes'])} đỉnh rẽ nhánh",[x,-1.7,0],19,MUTED,3.7))
             panels.add(panel)
         self.zoom_swap(None,run_time=.75)
-        self.play(LaggedStart(*(FadeIn(p,scale=.75) for p in panels),lag_ratio=.35),run_time=3)
+        for i in range(3):
+            self.sfx("pop",delay=.9*i,gain=.6+.2*i)
+        self.play(LaggedStart(*(FadeIn(p,scale=.75) for p in panels),lag_ratio=.35),run_time=2.6)
         self.add(self.note("Số liệu trên toàn đồ thị  ·  hình hiển thị 100 đỉnh liên thông  ·  cùng vị trí đọc, seed 42, k = 31, độ phủ 30x"))
+        self.wait(1.0)
+        fraction=DATA["cleaning"]["before"]["genome_fraction"]
+        stamp=pill(f"chỉ ráp được {vn(fraction,2)}% bộ gen",RED,width=3.6).move_to(panels[1][2].get_center()).rotate(-.05)
+        self.sfx("drop")
+        self.play(FadeIn(stamp,scale=1.6),run_time=.6)
+        self.wait(2.6)
+        self.sfx("glitch",gain=.7)
+        self.play(Wiggle(panels[2],scale_value=1.05,rotation_angle=.03),panels[0].animate.set_opacity(.35),run_time=1.4)
 
 
 class Scene08(FilmScene):
@@ -796,6 +923,7 @@ class Scene08(FilmScene):
         dropped = bars[:threshold-1]
         gone = label(f"bỏ {vn(abundance['removed_kmers'])} k-mer hiếm",[0,1.2,0],20,RED)
         gone.move_to([cut_x+.18+gone.width/2,1.2,0])
+        self.sfx("drop")
         self.play(*(b.animate.stretch_to_fit_height(.001,about_edge=DOWN).set_opacity(.15) for b in dropped),
                   FadeIn(gone,shift=UP*.1),FadeOut(error_note),FadeOut(error_arrow),run_time=1.4)
         self.add(self.note(f"Ngưỡng là chỗ trũng đầu tiên của biểu đồ  ·  chọn từ dữ liệu, không dùng bộ gen tham chiếu"))
@@ -814,8 +942,10 @@ class Scene08(FilmScene):
                      label("GỘP BONG BÓNG",[4.6,-.35,0],23,TEAL),label("cùng điểm đầu và cuối\nnhánh yếu bị bỏ",[4.6,-1.0,0],18,MUTED))
         sketch = VGroup(tag,good,weak,tip,*nodes.values(),rules)
         self.zoom_swap(sketch,run_time=.8)
+        self.sfx("pop",delay=.5)
         self.play(Indicate(tip,color=RED),run_time=.5)
         self.play(FadeOut(tip),FadeOut(nodes["TIP"]),run_time=.5)
+        self.sfx("pop",delay=.5)
         self.play(Indicate(weak,color=RED),run_time=.5)
         self.play(FadeOut(weak),FadeOut(nodes["B"]),run_time=.5)
         self.drift(.5,1.03)
@@ -838,6 +968,7 @@ class Scene08(FilmScene):
         self.zoom_swap(None,run_time=.6)
         self.play(LaggedStart(*(FadeIn(p,scale=.8) for p in panels),lag_ratio=.3),run_time=1.6)
         self.add(self.note(f"ĐO THỰC TẾ, lỗi 1%  ·  contig dài {vn(abundance['final']['n50'])} nt do hai đầu chồng lên nhau ở chỗ nối vòng",GOLD))
+        self.sfx("ding")
         self.play(Circumscribe(panels[2],color=TEAL,buff=.06,time_width=.5),Indicate(panels[2][4],color=TEAL),run_time=1.6)
 
 
@@ -846,53 +977,87 @@ class Scene09(FilmScene):
 
     def body(self):
         a,b=DATA["baseline"]["overlap"],DATA["baseline"]["debruijn"]
-        tracks=VGroup()
-        for y,name,row,color in ((1.8,"BỘ GEN GỐC",None,BLUE),(1.28,"CHỒNG LẤP",a,PURPLE),(.76,"DE BRUIJN",b,TEAL)):
-            tracks.add(label(name,[-5.9,y,0],16,color,width=1.7))
-            baseline=Line([-4.7,y,0],[6.2,y,0],color=BORDER,stroke_width=12)
-            tracks.add(baseline)
-            if row is None:
-                tracks.add(Line([-4.7,y,0],[6.2,y,0],color=color,stroke_width=10))
-            else:
-                covered=row["covered"]
-                start=None
-                for i,match in enumerate(covered+[0]):
-                    if match and start is None:
-                        start=i
-                    if not match and start is not None:
-                        tracks.add(Line([-4.7+10.9*start/len(covered),y,0],[-4.7+10.9*i/len(covered),y,0],color=color,stroke_width=10))
-                        start=None
-        self.play(Create(tracks),run_time=3)
-        columns=(-3.9,1.05,4.65)
-        headers=VGroup(*(label(text,[x,.14,0],20,color) for x,text,color in zip(columns,("CHỈ SỐ","CHỒNG LẤP","DE BRUIJN"),(MUTED,PURPLE,TEAL))))
-        rows=VGroup()
-        metrics=[("Thời gian chạy (ms)",vn(a['runtime_ms'],1),vn(b['runtime_ms'],1)),
-                 ("Bộ nhớ Python cao nhất (MiB)",vn(a['peak_python_mib'],2),vn(b['peak_python_mib'],2)),
-                 ("Tỷ lệ bộ gen",f"{vn(a['genome_fraction'],2)}%",f"{vn(b['genome_fraction'],2)}%"),
-                 ("Độ đồng nhất trình tự",f"{vn(a['identity'],2)}%",f"{vn(b['identity'],2)}%"),
-                 ("N50 (bp)",vn(a['n50']),vn(b['n50'])),
-                 ("Số contig ≥100 bp",str(a['contigs']),str(b['contigs']))]
-        for i,values in enumerate(metrics):
-            y=-.35-i*.39
-            if i%2==0:
-                rows.add(box(12.6,.36,[0,y,0],color="#E2EBF5",fill="#F1F6FC",radius=.02,shadow=False))
-            rows.add(*(label(value,[x,y,0],18,MUTED if j==0 else FG,width=4.8 if j==0 else 3)
-                       for j,(x,value) in enumerate(zip(columns,values))))
-        self.play(FadeIn(headers),LaggedStart(*(FadeIn(row,shift=UP*.1) for row in rows),lag_ratio=.06),run_time=3)
-        self.add(self.note("CHUẨN: 0% lỗi  ·  đối chiếu trên bộ gen vòng, cả hai chiều  ·  cho phép xoay điểm bắt đầu"))
-        self.wait(4)
-        self.play(Indicate(tracks,color=TEAL,scale_factor=1.01),run_time=2)
+        ring=art.dna_ring(REF,[0,.05,0],1.45)
+        halo,geo,labels=ring
+        sticks,tips,backbone,shine,beads,arcs,anchors=geo
+        L=len(REF)
+
+        # 1. Walk the single path: the contig grows base by base.
+        xs=np.linspace(-5.6,5.6,len(tips))
+        walk=VGroup(*(t.copy().scale(1.35).move_to([x,.95,0]) for t,x in zip(tips,xs)))
+        head=label("CONTIG DE BRUIJN  ·  đi theo con đường duy nhất",[-2.6,1.55,0],18,TEAL)
+        tracker=ValueTracker(0)
+        count=label("0 nt",[4.6,1.55,0],24,TEAL)
+        count.add_updater(lambda m: m.become(label(f"{vn(tracker.get_value())} nt",[4.6,1.55,0],24,TEAL)))
+        self.play(FadeIn(head,shift=DOWN*.1),run_time=.5)
+        self.add(count)
+        self.sfx("riser",delay=1.3)
+        self.play(LaggedStart(*(FadeIn(d,scale=2.2) for d in walk),lag_ratio=.02),
+                  tracker.animate.set_value(L),run_time=4.4,rate_func=linear)
+        count.clear_updaters()
+        self.remove(tracker)
+        self.drift(2.6,1.02,[0,.95,0])
+
+        # 2. Lay it beside the reference genome: identical base for base.
+        ref=Line([-5.6,.35,0],[5.6,.35,0],color=BLUE,stroke_width=9)
+        ref_label=label("BỘ GEN GỐC  ·  NC_001422.1",[-3.9,-.05,0],17,BLUE)
+        scan=Line([-5.6,1.2,0],[-5.6,.15,0],color=GOLD,stroke_width=4)
+        match=label(f"khớp {vn(L)} / {vn(L)}  ·  100%",[3.6,-.05,0],20,GOLD)
+        self.play(Create(ref),FadeIn(ref_label),run_time=.7)
+        self.play(scan.animate.shift(RIGHT*11.2),run_time=1.6,rate_func=smooth)
+        self.sfx("ding",gain=.7)
+        self.play(FadeIn(match,scale=1.3),FadeOut(scan),run_time=.6)
+        self.drift(1.2,1.02,[0,.6,0])
+
+        # 3. Curl it shut: the genome closes into its ring and every gene returns.
+        self.play(*(FadeOut(m) for m in (ref,ref_label,match,head,count)),
+                  *(d.animate(path_arc=-PI*.55).move_to(t.get_center()).scale(1/1.35) for d,t in zip(walk,tips)),
+                  run_time=2.0)
+        self.remove(walk)
+        self.add(tips)
+        centre=VGroup(label(f"{vn(L)} / {vn(L)}",[0,.3,0],24,GOLD,1.9),label("nt  ·  khớp 100%",[0,-.18,0],18,TEAL,1.9))
+        self.sfx("chord")
+        self.play(FadeIn(halo,scale=.6),FadeIn(sticks),Create(backbone),FadeIn(shine),FadeIn(beads),
+                  FadeIn(centre,scale=1.3),run_time=1.1)
+        self.add(anchors)
+        for i in range(len(arcs)):
+            self.sfx("sparkle",delay=.22*i,gain=.8)
+        self.play(LaggedStart(*(AnimationGroup(Create(arc),FadeIn(tag,scale=1.6)) for arc,tag in zip(arcs,labels)),
+                  lag_ratio=.22),run_time=2.8)
+        self.drift(.8,1.02,[0,.05,0])
+
+        # 4. Both algorithms reach the same genome; one is slower.
+        cards=VGroup()
+        for x,name,row,color in ((-4.75,"DE BRUIJN",b,TEAL),(4.75,"CHỒNG LẤP",a,PURPLE)):
+            cards.add(VGroup(box(2.9,2.0,[x,.05,0],color=color),label(name,[x,.72,0],20,color),
+                             label(f"{row['contigs']} contig  ·  {vn(row['genome_fraction'],0)}%",[x,.2,0],20,FG),
+                             label(f"{vn(row['runtime_ms'])} ms",[x,-.3,0],30,color),
+                             label(f"độ đồng nhất {vn(row['identity'],0)}%",[x,-.72,0],15,MUTED)))
+        self.play(LaggedStart(*(FadeIn(c,shift=UP*.2) for c in cards),lag_ratio=.4),run_time=1.2)
+        self.add(self.note("CHUẨN: 0% lỗi  ·  đối chiếu trên bộ gen vòng, cả hai chiều, cho phép xoay điểm bắt đầu  ·  vòng gen: tọa độ NCBI"))
 
 
 class Scene10(FilmScene):
-    number = 10
+    number,title = 10,"TỪ 1977 ĐẾN HÔM NAY"
 
     def body(self):
-        hero=label("TỪ NHỮNG MẢNH GHÉP\nĐẾN MỘT BỘ GEN",[0,1.2,0],52,FG,12)
-        self.play(FadeIn(hero,scale=1.3),run_time=1.5)
-        pillars=VGroup(*(pill(text,color,width=3.55) for text,color in
-                         (("HIỆU NĂNG",PURPLE),("ĐỘ CHÍNH XÁC",TEAL),("TỐI ƯU",GOLD)))).arrange(RIGHT,buff=.45).move_to([0,-.45,0])
-        self.play(LaggedStart(*(FadeIn(p,shift=UP*.2) for p in pillars),lag_ratio=.3),run_time=2)
-        credits=label("Bin  ·  Đức  ·  Duyên",[0,-1.45,0],30)
-        self.play(FadeIn(credits),run_time=1)
+        b=DATA["baseline"]["debruijn"]
+        ring=art.dna_ring(REF,[0,.2,0],1.0)
+        self.play(FadeIn(ring,scale=.6),run_time=1.0)
+        then=VGroup(box(3.3,2.6,[-4.6,.15,0],color=GOLD),label("1977",[-4.6,.95,0],48,GOLD),
+                    label("nhóm của Sanger",[-4.6,.25,0],20),
+                    label("nhiều năm làm việc\nđọc trình tự trên gel",[-4.6,-.45,0],16,MUTED))
+        now=VGroup(box(3.3,2.6,[4.6,.15,0],color=TEAL),label("HÔM NAY",[4.6,.95,0],38,TEAL),
+                   label(f"{vn(DATA['config']['reads'])} mảnh ghép",[4.6,.25,0],20),
+                   label(f"lắp ráp De Bruijn: {vn(b['runtime_ms'])} ms\n(đo trên máy tính của dự án)",[4.6,-.45,0],16,MUTED))
+        self.play(FadeIn(then,shift=RIGHT*.3),run_time=.8)
+        self.wait(1.6)
+        self.sfx("ding",gain=.6)
+        self.play(FadeIn(now,shift=LEFT*.3),run_time=.8)
+        self.drift(4.4,1.03,[0,.2,0])
+        hero=label("TỪ NHỮNG MẢNH GHÉP\nĐẾN MỘT BỘ GEN",[0,.75,0],52,FG,12)
+        self.sfx("chord_soft")
+        self.zoom_swap(hero,run_time=1.0)
+        credits=label("Bin  ·  Đức  ·  Duyên",[0,-.95,0],30)
+        self.play(FadeIn(credits,shift=UP*.15),run_time=1.0)
         self.add(self.note("Lắp ráp bộ gen bằng thuật toán đồ thị  ·  φX174 / NC_001422.1  ·  thí nghiệm tái lập được, seed 42"))

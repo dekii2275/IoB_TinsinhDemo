@@ -101,3 +101,30 @@ Tài liệu này giải thích từng hình trong chuỗi zoom mở đầu video
 | Vòng ADN | 5.386 nt | Đơn vị chuyển từ độ dài sang số nucleotide |
 
 Các giá trị này là ước lượng bậc độ lớn để người xem cảm nhận mức phóng đại, không phải số đo chính xác.
+
+## 9. Mạch câu chuyện cảnh 3–10: con số và cách nói
+
+- **"Hai triệu cặp cần so sánh" (cảnh 3).** Sau khi gộp các đoạn đọc giống hệt nhau còn 1.415 đoạn khác nhau. Chương trình xét mọi cặp có thứ tự: 1.415 × 1.414 = 2.000.810 cặp. Ma trận ô vuông trên màn hình là sơ đồ: mỗi ô đại diện cho khoảng 2.600 cặp, đường chéo (so một đoạn với chính nó) được bỏ trống.
+- **"Đỉnh nào cũng rẽ nhánh".** Trong đồ thị chồng lấp thật, cả 1.415 / 1.415 đỉnh đều có nhiều hơn một cạnh vào hoặc ra (chồng lấp tối thiểu 31 bp).
+- **"Năm 2001, Pevzner và cộng sự" (cảnh 4).** Pevzner, Tang và Waterman, *An Eulerian path approach to DNA fragment assembly*, PNAS 98(17), 2001. Ý tưởng dùng đồ thị De Bruijn đã có từ trước trong bài toán giải trình tự bằng lai (Pevzner, 1989). Năm 2001 là lúc nó được đưa vào lắp ráp các đoạn đọc.
+- **"Hơn một trăm mười ba nghìn lần quan sát".** 1.616 đoạn đọc × (100 − 31 + 1) = 113.120 k-mer. Chúng gộp lại thành 5.386 cạnh phân biệt, với 0 đỉnh rẽ nhánh.
+- **Cuộc đua (cảnh 5).**
+  - Vạch đích dùng thời gian đo thật ở độ phủ 30x, trung vị 3 lần chạy, gồm dựng đồ thị và lắp ráp, không tính I/O: De Bruijn 74,3 ms, chồng lấp 1.044,6 ms, tức chậm gấp khoảng 14,1 lần.
+  - Chuyển động trên màn hình là bản phát lại theo tỉ lệ thời gian.
+  - Ở độ phủ 5x, đồ thị chồng lấp thực sự nhanh hơn (27,7 ms so với 34,6 ms). Video nói rõ điều này thay vì giấu đi.
+  - "Gấp đôi số đoạn đọc thì gấp bốn số cặp" là tính chất của phép đếm cặp (n²), không phải số đo thời gian.
+- **Núm vặn k (cảnh 6).** k = 5: 0 contig. k = 31: 1 contig, 100%. k = 81: đồ thị tách thành 5 thành phần, 5 contig (vẫn phủ 100% bộ gen nhưng bị đứt).
+- **"Chỉ chín phần trăm bộ gen còn ráp được" (cảnh 7).** Con số 9,28% đo ở mức lỗi 1%, trước khi làm sạch.
+- **Cao trào (cảnh 9).**
+  - Dùng dữ liệu chuẩn 0% lỗi.
+  - Contig De Bruijn dài 5.386 nt, khớp 100% với NC_001422.1 khi cho phép xoay điểm bắt đầu trên bộ gen vòng.
+  - Hình contig "uốn thành vòng" là minh họa việc bộ gen dạng vòng. Thuật toán không tự uốn chuỗi.
+  - Vòng gen hiện ra dùng đúng tọa độ ở mục 6.
+- **"Sanger mất nhiều năm" (cảnh 10).** Nhóm của Sanger làm việc với φX174 trong nhiều năm trước công bố năm 1977. Video không đưa ra con số năm cụ thể.
+  - "Chưa đến một phần mười giây" là thời gian lắp ráp De Bruijn đo được (74,3 ms) trên máy tính của dự án, với 1.616 đoạn đọc mô phỏng.
+  - Không bao gồm thời gian giải trình tự trong phòng thí nghiệm.
+
+## 10. Âm thanh
+
+- Mọi hiệu ứng âm thanh (tiếng vút khi zoom, tiếng tách mỗi chu kỳ, tiếng chuông khi về đích, hợp âm khi vòng gen khép lại) và nhạc nền đều được tổng hợp bằng code trong `scripts/build_audio.py`. Không dùng mẫu âm thanh có bản quyền.
+- Nhạc nền dùng giọng La thứ cho phần đặt vấn đề và chuyển dần sang Đô trưởng ở cao trào.

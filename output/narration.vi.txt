@@ -5,25 +5,25 @@ Dưới kính hiển vi quang học, nhà khoa học quan sát vi khuẩn E coli
 Nhưng máy giải trình tự không đọc một mạch từ đầu đến cuối. Mẫu ADN được nạp vào máy, cắt thành những mảnh ngắn, rồi gắn lên một tấm kính gọi là flow cell. Mỗi mảnh được nhân bản tại chỗ thành một cụm. Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang và chụp ảnh; màu sắc cho biết base tiếp theo. Kết quả là hàng nghìn đoạn đọc ngắn, không kèm vị trí. Ta mô phỏng điều đó trên máy tính: một nghìn sáu trăm mười sáu đoạn đọc dài một trăm nuclêôtit, độ phủ ba mươi lần. Rồi xáo trộn tất cả, chỉ còn lại những chuỗi ký tự rời rạc. Vậy, làm sao ghép chúng lại thành bộ gen ban đầu?
 
 03. ĐỒ THỊ CHỒNG LẤP
-Thuật toán đầu tiên là đồ thị chồng lấp, hay Overlap Graph. Trong ví dụ nhỏ, phần cuối của đoạn này trùng với phần đầu của đoạn tiếp theo. Mỗi đoạn đọc tạo thành một đỉnh, còn vùng chồng lấp tạo thành cạnh có hướng. Chương trình thực nghiệm gộp các đoạn giống hệt nhau, xét mọi cặp đoạn khác nhau, rồi ưu tiên những cạnh có vùng chồng lấp dài nhất để ghép chuỗi. Đây là một chiến lược tham lam. Khi số đoạn đọc tăng lên, số cặp cần so sánh tăng theo bậc hai.
+Cách tự nhiên nhất là so từng cặp đoạn đọc: nếu đuôi đoạn này trùng với đầu đoạn kia, hãy nối chúng lại. Với ba đoạn, việc đó thật dễ. Nhưng ở đây có một nghìn bốn trăm mười lăm đoạn khác nhau, tức là hai triệu cặp cần so sánh. Đồ thị thu được có hơn hai mươi lăm nghìn cạnh, và đỉnh nào cũng rẽ nhánh. Thuật toán phải chọn tham lam từng bước để tìm đường đi.
 
 04. ĐỒ THỊ DE BRUIJN
-Thuật toán thứ hai là đồ thị Đờ Brâu, hay De Bruijn Graph. Trước hết, một cửa sổ trượt tách mỗi đoạn đọc thành các chuỗi con có độ dài k. Những chuỗi giống nhau được gộp và đếm tần suất. Mỗi k mer trở thành một cạnh nối tiền tố và hậu tố, đều có độ dài k trừ một. Trong ví dụ nhỏ, k bằng ba. Còn với dữ liệu thật, k bằng ba mươi mốt. Chương trình trích xuất các đường đi không phân nhánh để tạo contig. Số lần quan sát là trọng số hỗ trợ; không có nghĩa là phải lặp lại đoạn gen nhiều lần trong kết quả.
+Năm 2001, Pevzner và cộng sự đề xuất một cách nhìn khác. Đừng so các đoạn đọc với nhau. Hãy cắt mỗi đoạn thành những chuỗi con dài k, gọi là k mer. Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó. Những k mer giống nhau tự gộp lại, không cần so cặp nào. Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn lần quan sát gộp lại thành năm nghìn ba trăm tám mươi sáu cạnh, không còn một chỗ rẽ nhánh nào.
 
 05. CUỘC ĐUA THUẬT TOÁN
-Bây giờ, hai thuật toán nhận cùng bộ dữ liệu và chạy trên cùng máy tính. Các con số trên màn hình được đo trực tiếp, không phải số liệu minh họa. Thời gian bao gồm xây dựng đồ thị và lắp ráp, lấy trung vị của ba lần chạy. Bộ nhớ được đo ở một lượt riêng bằng lượng cấp phát Python cao nhất, không phải toàn bộ bộ nhớ tiến trình. Khi tăng độ phủ từ năm lên ba mươi lần, đồ thị chồng lấp tăng chi phí rõ rệt. Ở cấu hình này, De Bruijn chạy nhanh hơn, nhưng kết quả chỉ phản ánh hai cách cài đặt đang được thử nghiệm.
+Giờ là cuộc đua. Cùng bộ gen, cùng đoạn đọc, cùng một máy tính. De Bruijn về đích sau khoảng bảy mươi tư mili giây. Đồ thị chồng lấp mất hơn một giây, chậm gấp mười bốn lần. Điều thú vị là ở độ phủ thấp, đồ thị chồng lấp lại nhanh hơn. Nhưng mỗi khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng gấp bốn, và khoảng cách cứ thế doãng ra.
 
-06. TÌM THAM SỐ PHÙ HỢP
-Ta giữ nguyên các đoạn đọc và thay đổi kích thước k. Với k bằng năm, nhiều trình tự bị gộp lại, tạo các điểm phân nhánh. K lớn hơn giúp phân biệt những vùng giống nhau. Tuy nhiên, k quá lớn có thể làm đứt đồ thị khi dữ liệu không đủ phủ. Bảng này cho thấy kết quả thực tế, với các contig dài ít nhất một trăm nuclêôtit. Tiếp theo, giữ k bằng ba mươi mốt và tăng độ phủ. Các khoảng trống dần được lấp đầy; tỷ lệ bộ gen khôi phục được thay đổi theo số đoạn đọc.
+06. NÚM VẶN k
+De Bruijn còn có một núm vặn: độ dài k. K bằng năm thì quá ngắn, mọi thứ rối thành một búi, không ráp được contig nào. K bằng ba mươi mốt gỡ rối hoàn toàn. Còn k bằng tám mươi mốt thì quá dài, đồ thị đứt làm năm mảnh.
 
 07. KHI LỖI XUẤT HIỆN
-Dữ liệu thực tế còn chứa lỗi giải trình tự. Chỉ một nuclêôtit bị thay thế cũng có thể làm sai nhiều k mer liên tiếp, tối đa k chuỗi trong một đoạn đọc. Các chuỗi sai tạo thêm đỉnh và cạnh, khiến đồ thị phình to. Ở đây, chương trình giữ nguyên các vị trí lấy mẫu và chỉ tăng tỷ lệ lỗi thay thế từ không, lên một, rồi ba phần trăm. Hình vẽ chỉ hiển thị một phần đồ thị thật; bộ đếm bên dưới được tính trên toàn bộ đồ thị.
+Nhưng máy giải trình tự không hoàn hảo. Chỉ một base đọc sai cũng sinh ra tới ba mươi mốt k mer giả. Với một phần trăm lỗi, đồ thị phình từ năm nghìn lên gần ba mươi lăm nghìn đỉnh, và chỉ chín phần trăm bộ gen còn ráp được. Ba phần trăm lỗi: hơn bảy mươi hai nghìn đỉnh, chằng chịt nhánh rẽ. Bộ gen bị chôn vùi.
 
 08. LÀM SẠCH ĐỒ THỊ
-Để làm sạch, hãy đếm xem mỗi k mer xuất hiện bao nhiêu lần. K mer đúng được đọc lại khoảng mười lăm lần trở lên; k mer do lỗi thường chỉ xuất hiện một, hai lần. Ta đặt ngưỡng ở chỗ trũng giữa hai đỉnh, là năm lần, và bỏ các k mer hiếm hơn. Rồi cắt nốt nhánh cụt và bong bóng còn sót. Với một phần trăm lỗi, tỷ lệ khôi phục tăng từ chín lên một trăm phần trăm, trong một contig duy nhất.
+May thay, lỗi để lại dấu vết. Hãy đếm xem mỗi k mer xuất hiện bao nhiêu lần. K mer đúng được đọc lại khoảng mười lăm lần trở lên; k mer do lỗi thường chỉ xuất hiện một, hai lần. Ta đặt ngưỡng ở chỗ trũng giữa hai đỉnh, là năm lần, và bỏ các k mer hiếm hơn. Rồi cắt nốt nhánh cụt và bong bóng còn sót. Với một phần trăm lỗi, tỷ lệ khôi phục tăng từ chín lên một trăm phần trăm, trong một contig duy nhất.
 
-09. TÁI TẠO BỘ GEN
-Cuối cùng, ta kiểm chứng hai kết quả lắp ráp ở cấu hình chuẩn không có lỗi đọc. Các contig được đối chiếu với bộ gen gốc theo cả hai chiều, đồng thời cho phép điểm bắt đầu khác nhau trên ADN dạng vòng. Tỷ lệ khôi phục là hợp của các vị trí được căn chỉnh; độ đồng nhất được tính trên các base đã căn chỉnh. Trong thí nghiệm này, cả hai thuật toán đều thu được một contig dài năm nghìn ba trăm tám mươi sáu nuclêôtit, khớp hoàn toàn với bộ gen gốc. Tốc độ chỉ có ý nghĩa khi đi kèm kiểm chứng chất lượng.
+09. GHÉP LẠI BỘ GEN
+Giờ là lúc ghép lại. Đi theo con đường duy nhất qua đồ thị, De Bruijn thu được một contig dài năm nghìn ba trăm tám mươi sáu nuclêôtit. Đặt nó cạnh bộ gen gốc: khớp từng base, một trăm phần trăm. Uốn lại, vòng gen khép kín, và từng gen của Phi X trở về đúng chỗ. Đồ thị chồng lấp cũng tới đích với cùng kết quả, chỉ là chậm hơn.
 
-10. TỪ MẢNH GHÉP ĐẾN BỘ GEN
-Từ những mảnh ADN rời rạc, thuật toán đồ thị giúp tái tạo thông tin di truyền. Hiệu năng, độ chính xác, và khả năng xử lý lỗi cần được đánh giá cùng nhau. Từ những mảnh ghép, đến một bộ gen.
+10. TỪ 1977 ĐẾN HÔM NAY
+Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này. Hôm nay, từ một nghìn sáu trăm mảnh ghép, máy tính dựng lại nó trong chưa đến một phần mười giây. Từ những mảnh ghép, đến một bộ gen.

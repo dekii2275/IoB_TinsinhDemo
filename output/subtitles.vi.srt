@@ -73,230 +73,193 @@ rạc.
 Vậy, làm sao ghép chúng lại thành bộ gen ban đầu?
 
 17
-00:01:22,199 --> 00:01:26,415
-Thuật toán đầu tiên là đồ thị chồng lấp, hay Overlap
-Graph.
+00:01:22,200 --> 00:01:28,460
+Cách tự nhiên nhất là so từng cặp đoạn đọc: nếu đuôi đoạn
+này trùng với đầu đoạn kia, hãy nối chúng lại.
 
 18
-00:01:26,430 --> 00:01:31,339
-Trong ví dụ nhỏ, phần cuối của đoạn này trùng với phần đầu
-của đoạn tiếp theo.
+00:01:28,475 --> 00:01:31,422
+Với ba đoạn, việc đó thật dễ.
 
 19
-00:01:31,354 --> 00:01:36,003
-Mỗi đoạn đọc tạo thành một đỉnh, còn vùng chồng lấp tạo
-thành cạnh có hướng.
+00:01:31,438 --> 00:01:36,947
+Nhưng ở đây có một nghìn bốn trăm mười lăm đoạn khác nhau,
+tức là hai triệu cặp cần so sánh.
 
 20
-00:01:36,018 --> 00:01:41,629
-Chương trình thực nghiệm gộp các đoạn giống hệt nhau, xét
-mọi cặp đoạn khác nhau, rồi ưu tiên những cạnh có
+00:01:36,962 --> 00:01:41,760
+Đồ thị thu được có hơn hai mươi lăm nghìn cạnh, và đỉnh
+nào cũng rẽ nhánh.
 
 21
-00:01:41,644 --> 00:01:43,674
-vùng chồng lấp dài nhất để ghép chuỗi.
+00:01:41,775 --> 00:01:45,412
+Thuật toán phải chọn tham lam từng bước để tìm đường đi.
 
 22
-00:01:43,689 --> 00:01:46,210
-Đây là một chiến lược tham lam.
+00:01:52,200 --> 00:01:57,072
+Năm 2001, Pevzner và cộng sự đề xuất một cách nhìn khác.
 
 23
-00:01:46,225 --> 00:01:50,630
-Khi số đoạn đọc tăng lên, số cặp cần so sánh tăng theo bậc
-hai.
+00:01:57,087 --> 00:01:59,648
+Đừng so các đoạn đọc với nhau.
 
 24
-00:01:53,196 --> 00:01:57,743
-Thuật toán thứ hai là đồ thị Đờ Brâu, hay De Bruijn Graph.
+00:01:59,662 --> 00:02:04,085
+Hãy cắt mỗi đoạn thành những chuỗi con dài k, gọi là k
+mer.
 
 25
-00:01:57,758 --> 00:02:03,603
-Trước hết, một cửa sổ trượt tách mỗi đoạn đọc thành các
-chuỗi con có độ dài k. Những chuỗi giống nhau được gộp
+00:02:04,100 --> 00:02:08,485
+Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó.
 
 26
-00:02:03,618 --> 00:02:04,580
-và đếm tần suất.
+00:02:08,500 --> 00:02:12,685
+Những k mer giống nhau tự gộp lại, không cần so cặp nào.
 
 27
-00:02:04,595 --> 00:02:09,813
-Mỗi k mer trở thành một cạnh nối tiền tố và hậu tố, đều có
-độ dài k trừ một.
+00:02:12,700 --> 00:02:18,679
+Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn lần
+quan sát gộp lại thành năm nghìn ba trăm tám mươi sáu
 
 28
-00:02:09,828 --> 00:02:12,675
-Trong ví dụ nhỏ, k bằng ba.
+00:02:18,694 --> 00:02:20,612
+cạnh, không còn một chỗ rẽ nhánh nào.
 
 29
-00:02:12,690 --> 00:02:15,919
-Còn với dữ liệu thật, k bằng ba mươi mốt.
+00:02:25,200 --> 00:02:27,019
+Giờ là cuộc đua.
 
 30
-00:02:15,934 --> 00:02:19,619
-Chương trình trích xuất các đường đi không phân nhánh để
-tạo contig.
+00:02:27,034 --> 00:02:30,592
+Cùng bộ gen, cùng đoạn đọc, cùng một máy tính.
 
 31
-00:02:19,634 --> 00:02:25,645
-Số lần quan sát là trọng số hỗ trợ; không có nghĩa là phải
-lặp lại đoạn gen nhiều lần trong kết quả.
+00:02:30,607 --> 00:02:34,094
+De Bruijn về đích sau khoảng bảy mươi tư mili giây.
 
 32
-00:02:28,200 --> 00:02:32,960
-Bây giờ, hai thuật toán nhận cùng bộ dữ liệu và chạy trên
-cùng máy tính.
+00:02:34,109 --> 00:02:37,998
+Đồ thị chồng lấp mất hơn một giây, chậm gấp mười bốn lần.
 
 33
-00:02:32,975 --> 00:02:37,498
-Các con số trên màn hình được đo trực tiếp, không phải số
-liệu minh họa.
+00:02:38,013 --> 00:02:42,290
+Điều thú vị là ở độ phủ thấp, đồ thị chồng lấp lại nhanh
+hơn.
 
 34
-00:02:37,512 --> 00:02:42,722
-Thời gian bao gồm xây dựng đồ thị và lắp ráp, lấy trung vị
-của ba lần chạy.
+00:02:42,305 --> 00:02:48,367
+Nhưng mỗi khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng
+gấp bốn, và khoảng cách cứ thế doãng ra.
 
 35
-00:02:42,737 --> 00:02:48,885
-Bộ nhớ được đo ở một lượt riêng bằng lượng cấp phát Python
-cao nhất, không phải toàn bộ bộ nhớ tiến trình.
+00:02:53,200 --> 00:03:00,697
+De Bruijn còn có một núm vặn: độ dài k. K bằng năm thì quá
+ngắn, mọi thứ rối thành một búi, không ráp được
 
 36
-00:02:48,900 --> 00:02:54,098
-Khi tăng độ phủ từ năm lên ba mươi lần, đồ thị chồng lấp
-tăng chi phí rõ rệt.
+00:03:00,712 --> 00:03:01,248
+contig nào.
 
 37
-00:02:54,112 --> 00:03:00,575
-Ở cấu hình này, De Bruijn chạy nhanh hơn, nhưng kết quả
-chỉ phản ánh hai cách cài đặt đang được thử nghiệm.
+00:03:01,262 --> 00:03:04,248
+K bằng ba mươi mốt gỡ rối hoàn toàn.
 
 38
-00:03:03,192 --> 00:03:09,220
-Ta giữ nguyên các đoạn đọc và thay đổi kích thước k. Với k
-bằng năm, nhiều trình tự bị gộp lại, tạo các điểm
+00:03:04,262 --> 00:03:08,775
+Còn k bằng tám mươi mốt thì quá dài, đồ thị đứt làm năm
+mảnh.
 
 39
-00:03:09,235 --> 00:03:09,658
-phân nhánh.
+00:03:13,200 --> 00:03:16,035
+Nhưng máy giải trình tự không hoàn hảo.
 
 40
-00:03:09,673 --> 00:03:12,634
-K lớn hơn giúp phân biệt những vùng giống nhau.
+00:03:16,050 --> 00:03:20,110
+Chỉ một base đọc sai cũng sinh ra tới ba mươi mốt k mer
+giả.
 
 41
-00:03:12,649 --> 00:03:17,253
-Tuy nhiên, k quá lớn có thể làm đứt đồ thị khi dữ liệu
-không đủ phủ.
+00:03:20,125 --> 00:03:26,527
+Với một phần trăm lỗi, đồ thị phình từ năm nghìn lên gần
+ba mươi lăm nghìn đỉnh, và chỉ chín phần trăm bộ gen
 
 42
-00:03:17,268 --> 00:03:22,091
-Bảng này cho thấy kết quả thực tế, với các contig dài ít
-nhất một trăm nuclêôtit.
+00:03:26,542 --> 00:03:27,298
+còn ráp được.
 
 43
-00:03:22,106 --> 00:03:25,733
-Tiếp theo, giữ k bằng ba mươi mốt và tăng độ phủ.
+00:03:27,312 --> 00:03:31,960
+Ba phần trăm lỗi: hơn bảy mươi hai nghìn đỉnh, chằng chịt
+nhánh rẽ.
 
 44
-00:03:25,748 --> 00:03:30,655
-Các khoảng trống dần được lấp đầy; tỷ lệ bộ gen khôi phục
-được thay đổi theo số đoạn đọc.
+00:03:31,975 --> 00:03:34,262
+Bộ gen bị chôn vùi.
 
 45
-00:03:33,200 --> 00:03:36,472
-Dữ liệu thực tế còn chứa lỗi giải trình tự.
+00:03:41,200 --> 00:03:44,010
+May thay, lỗi để lại dấu vết.
 
 46
-00:03:36,487 --> 00:03:42,698
-Chỉ một nuclêôtit bị thay thế cũng có thể làm sai nhiều k
-mer liên tiếp, tối đa k chuỗi trong một đoạn đọc.
+00:03:44,025 --> 00:03:47,385
+Hãy đếm xem mỗi k mer xuất hiện bao nhiêu lần.
 
 47
-00:03:42,712 --> 00:03:46,960
-Các chuỗi sai tạo thêm đỉnh và cạnh, khiến đồ thị phình
-to.
-
-48
-00:03:46,975 --> 00:03:53,985
-Ở đây, chương trình giữ nguyên các vị trí lấy mẫu và chỉ
-tăng tỷ lệ lỗi thay thế từ không, lên một, rồi ba
-
-49
-00:03:54,000 --> 00:03:54,548
-phần trăm.
-
-50
-00:03:54,562 --> 00:04:00,088
-Hình vẽ chỉ hiển thị một phần đồ thị thật; bộ đếm bên dưới
-được tính trên toàn bộ đồ thị.
-
-51
-00:04:03,200 --> 00:04:07,360
-Để làm sạch, hãy đếm xem mỗi k mer xuất hiện bao nhiêu
-lần.
-
-52
-00:04:07,375 --> 00:04:13,598
+00:03:47,400 --> 00:03:53,610
 K mer đúng được đọc lại khoảng mười lăm lần trở lên; k mer
 do lỗi thường chỉ xuất hiện một, hai lần.
 
-53
-00:04:13,612 --> 00:04:19,198
+48
+00:03:53,625 --> 00:03:59,210
 Ta đặt ngưỡng ở chỗ trũng giữa hai đỉnh, là năm lần, và bỏ
 các k mer hiếm hơn.
 
-54
-00:04:19,212 --> 00:04:22,448
+49
+00:03:59,225 --> 00:04:02,460
 Rồi cắt nốt nhánh cụt và bong bóng còn sót.
 
-55
-00:04:22,462 --> 00:04:28,588
+50
+00:04:02,475 --> 00:04:08,600
 Với một phần trăm lỗi, tỷ lệ khôi phục tăng từ chín lên
 một trăm phần trăm, trong một contig duy nhất.
 
+51
+00:04:11,200 --> 00:04:13,401
+Giờ là lúc ghép lại.
+
+52
+00:04:13,416 --> 00:04:20,235
+Đi theo con đường duy nhất qua đồ thị, De Bruijn thu được
+một contig dài năm nghìn ba trăm tám mươi sáu
+
+53
+00:04:20,250 --> 00:04:20,532
+nuclêôtit.
+
+54
+00:04:20,547 --> 00:04:25,151
+Đặt nó cạnh bộ gen gốc: khớp từng base, một trăm phần
+trăm.
+
+55
+00:04:25,166 --> 00:04:30,611
+Uốn lại, vòng gen khép kín, và từng gen của Phi X trở về
+đúng chỗ.
+
 56
-00:04:33,192 --> 00:04:37,650
-Cuối cùng, ta kiểm chứng hai kết quả lắp ráp ở cấu hình
-chuẩn không có lỗi đọc.
+00:04:30,626 --> 00:04:35,429
+Đồ thị chồng lấp cũng tới đích với cùng kết quả, chỉ là
+chậm hơn.
 
 57
-00:04:37,665 --> 00:04:43,822
-Các contig được đối chiếu với bộ gen gốc theo cả hai
-chiều, đồng thời cho phép điểm bắt đầu khác nhau trên ADN
+00:04:43,200 --> 00:04:48,782
+Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này.
 
 58
-00:04:43,837 --> 00:04:44,336
-dạng vòng.
+00:04:48,797 --> 00:04:54,874
+Hôm nay, từ một nghìn sáu trăm mảnh ghép, máy tính dựng
+lại nó trong chưa đến một phần mười giây.
 
 59
-00:04:44,351 --> 00:04:50,054
-Tỷ lệ khôi phục là hợp của các vị trí được căn chỉnh; độ
-đồng nhất được tính trên các base đã căn chỉnh.
-
-60
-00:04:50,069 --> 00:04:55,476
-Trong thí nghiệm này, cả hai thuật toán đều thu được một
-contig dài năm nghìn ba trăm tám mươi sáu nuclêôtit,
-
-61
-00:04:55,491 --> 00:04:57,201
-khớp hoàn toàn với bộ gen gốc.
-
-62
-00:04:57,216 --> 00:05:00,640
-Tốc độ chỉ có ý nghĩa khi đi kèm kiểm chứng chất lượng.
-
-63
-00:05:03,192 --> 00:05:07,917
-Từ những mảnh ADN rời rạc, thuật toán đồ thị giúp tái tạo
-thông tin di truyền.
-
-64
-00:05:07,932 --> 00:05:12,808
-Hiệu năng, độ chính xác, và khả năng xử lý lỗi cần được
-đánh giá cùng nhau.
-
-65
-00:05:12,823 --> 00:05:15,648
+00:04:54,889 --> 00:04:58,113
 Từ những mảnh ghép, đến một bộ gen.
