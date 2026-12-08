@@ -1,0 +1,27 @@
+{
+  "duration": 300.0,
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frames": 9000,
+      "fps": 30.0,
+      "duration": 300.0
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "type": "data",
+      "codec": "unknown"
+    }
+  ],
+  "file": "From_Fragments_to_Genome_1080p.mp4",
+  "bytes": 60849920,
+  "sha256": "a575b1c3f043f9d9be36674b15213faa45cd31fe23de5625cca7894d6a715bb6"
+}

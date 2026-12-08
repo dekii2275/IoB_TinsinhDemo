@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI Semibold,38,&H00FFFFFF,&H000000FF,&H00100804,&H00100804,0,0,0,0,100,100,0,0,1,2.4,0,2,80,80,22,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.20,0:00:05.85,Default,,0,0,0,,Một nghìn sáu trăm mười sáu mảnh ADN ngắn, bị xáo trộn\Nhoàn toàn.
+Dialogue: 0,0:00:05.86,0:00:08.71,Default,,0,0,0,,Không mảnh nào cho biết nó nằm ở đâu.
+Dialogue: 0,0:00:08.72,0:00:11.72,Default,,0,0,0,,Làm sao ghép chúng lại thành một bộ gen?
+Dialogue: 0,0:00:11.74,0:00:17.09,Default,,0,0,0,,Các mảnh này đến từ Phi X một bảy bốn, một virus nhỏ bám\Ntrên vi khuẩn E coli,
+Dialogue: 0,0:00:17.11,0:00:19.07,Default,,0,0,0,,rộng chỉ khoảng hai mươi lăm nanômét.
+Dialogue: 0,0:00:19.09,0:00:24.40,Default,,0,0,0,,Bên trong vỏ là một vòng ADN mạch đơn dài năm nghìn ba\Ntrăm tám mươi sáu nuclêôtit.
+Dialogue: 0,0:00:24.41,0:00:32.24,Default,,0,0,0,,Năm 1977, nhóm của Frederick Sanger đọc trọn bộ gen này,\Nbộ gen ADN đầu tiên được giải trình tự.
+Dialogue: 0,0:00:40.20,0:00:42.70,Default,,0,0,0,,Vì sao lại là những mảnh vụn?
+Dialogue: 0,0:00:42.71,0:00:46.88,Default,,0,0,0,,Vì máy giải trình tự không đọc bộ gen một mạch từ đầu đến\Ncuối.
+Dialogue: 0,0:00:46.90,0:00:52.30,Default,,0,0,0,,Mẫu ADN được cắt thành mảnh ngắn, rồi gắn lên một tấm kính\Ngọi là flow cell.
+Dialogue: 0,0:00:52.31,0:00:55.51,Default,,0,0,0,,Mỗi mảnh được nhân bản tại chỗ thành một cụm.
+Dialogue: 0,0:00:55.53,0:00:59.90,Default,,0,0,0,,Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang\Nrồi chụp ảnh;
+Dialogue: 0,0:00:59.91,0:01:02.24,Default,,0,0,0,,màu của cụm cho biết base tiếp theo.
+Dialogue: 0,0:01:02.25,0:01:06.98,Default,,0,0,0,,Chúng tôi mô phỏng quá trình này: một nghìn sáu trăm mười\Nsáu đoạn đọc dài một
+Dialogue: 0,0:01:07.00,0:01:08.94,Default,,0,0,0,,trăm nuclêôtit, độ phủ ba mươi lần.
+Dialogue: 0,0:01:08.95,0:01:12.42,Default,,0,0,0,,Xáo trộn lên, ta có đúng câu đố ban đầu.
+Dialogue: 0,0:01:12.44,0:01:17.95,Default,,0,0,0,,Có hai cách để giải: so từng cặp mảnh, hoặc cắt mỗi mảnh\Nthành những đoạn ngắn hơn.
+Dialogue: 0,0:01:22.20,0:01:26.72,Default,,0,0,0,,Cách trực tiếp nhất là so từng cặp đoạn đọc: nếu phần cuối\Nđoạn này trùng với
+Dialogue: 0,0:01:26.73,0:01:28.80,Default,,0,0,0,,phần đầu đoạn kia, ta nối chúng lại.
+Dialogue: 0,0:01:28.81,0:01:32.02,Default,,0,0,0,,Với ba đoạn, việc này rất đơn giản.
+Dialogue: 0,0:01:32.04,0:01:37.60,Default,,0,0,0,,Nhưng dữ liệu có một nghìn bốn trăm mười lăm đoạn khác\Nnhau, tức khoảng hai triệu cặp phải so sánh.
+Dialogue: 0,0:01:37.61,0:01:43.28,Default,,0,0,0,,Đồ thị chồng lấp thu được có hơn hai mươi lăm nghìn cạnh,\Nvà đỉnh nào cũng có nhiều hướng đi tiếp.
+Dialogue: 0,0:01:43.30,0:01:47.99,Default,,0,0,0,,Chương trình dùng chiến lược tham lam: ở mỗi bước, chọn\Nchồng lấp dài nhất.
+Dialogue: 0,0:01:52.20,0:01:58.36,Default,,0,0,0,,Năm 2001, Pevzner, Tang và Waterman đề xuất dùng đồ thị De\NBruijn.
+Dialogue: 0,0:01:58.38,0:02:04.55,Default,,0,0,0,,Thay vì so các đoạn đọc với nhau, ta cắt mỗi đoạn thành\Ncác chuỗi con dài k, gọi là k mer.
+Dialogue: 0,0:02:04.56,0:02:08.96,Default,,0,0,0,,Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó.
+Dialogue: 0,0:02:08.98,0:02:13.62,Default,,0,0,0,,Các k mer giống nhau rơi vào cùng một cạnh, nên không phải\Nso từng cặp.
+Dialogue: 0,0:02:13.64,0:02:19.40,Default,,0,0,0,,Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn k mer\Nđược thu gọn còn năm nghìn ba trăm tám mươi
+Dialogue: 0,0:02:19.41,0:02:21.34,Default,,0,0,0,,sáu cạnh, không có đỉnh rẽ nhánh nào.
+Dialogue: 0,0:02:25.20,0:02:29.54,Default,,0,0,0,,Bây giờ đo thời gian chạy, trên cùng bộ đoạn đọc và cùng\Nmột máy tính.
+Dialogue: 0,0:02:29.56,0:02:33.07,Default,,0,0,0,,De Bruijn chạy xong trong khoảng bảy mươi tư mili giây.
+Dialogue: 0,0:02:33.08,0:02:37.11,Default,,0,0,0,,Đồ thị chồng lấp mất hơn một giây, chậm hơn khoảng mười\Nbốn lần.
+Dialogue: 0,0:02:37.13,0:02:41.19,Default,,0,0,0,,Ở độ phủ thấp thì ngược lại, đồ thị chồng lấp nhanh hơn\Nmột chút.
+Dialogue: 0,0:02:41.21,0:02:46.87,Default,,0,0,0,,Nhưng khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng gấp\Nbốn, nên chênh lệch ngày càng lớn.
+Dialogue: 0,0:02:53.20,0:02:57.51,Default,,0,0,0,,Với De Bruijn, độ dài k ảnh hưởng mạnh đến kết quả.
+Dialogue: 0,0:02:57.52,0:03:02.26,Default,,0,0,0,,K bằng năm thì quá ngắn, đồ thị rối và không tạo được\Ncontig nào.
+Dialogue: 0,0:03:02.28,0:03:05.24,Default,,0,0,0,,K bằng ba mươi mốt cho đúng một contig.
+Dialogue: 0,0:03:05.25,0:03:09.69,Default,,0,0,0,,K bằng tám mươi mốt thì quá dài, đồ thị bị đứt thành năm\Nmảnh.
+Dialogue: 0,0:03:13.20,0:03:16.66,Default,,0,0,0,,Trên thực tế, máy giải trình tự có đọc sai.
+Dialogue: 0,0:03:16.68,0:03:21.41,Default,,0,0,0,,Một base sai có thể tạo ra tới ba mươi mốt k mer không có\Ntrong bộ gen.
+Dialogue: 0,0:03:21.42,0:03:26.34,Default,,0,0,0,,Với một phần trăm lỗi, số đỉnh tăng từ khoảng năm nghìn\Nlên gần ba mươi lăm nghìn, và
+Dialogue: 0,0:03:26.36,0:03:28.42,Default,,0,0,0,,chỉ ráp được chín phần trăm bộ gen.
+Dialogue: 0,0:03:28.44,0:03:33.88,Default,,0,0,0,,Với ba phần trăm lỗi, đồ thị có hơn bảy mươi hai nghìn\Nđỉnh và rất nhiều nhánh rẽ.
+Dialogue: 0,0:03:41.20,0:03:45.44,Default,,0,0,0,,Để tách k mer lỗi, ta đếm số lần mỗi k mer xuất hiện.
+Dialogue: 0,0:03:45.45,0:03:51.40,Default,,0,0,0,,K mer đúng thường xuất hiện từ khoảng mười lăm lần trở\Nlên; k mer lỗi phần lớn chỉ một hoặc hai lần.
+Dialogue: 0,0:03:51.41,0:03:57.11,Default,,0,0,0,,Ngưỡng được đặt ở chỗ trũng của biểu đồ, là năm lần, và\Ncác k mer hiếm hơn bị loại.
+Dialogue: 0,0:03:57.12,0:04:00.34,Default,,0,0,0,,Sau đó cắt nhánh cụt và gộp các bong bóng.
+Dialogue: 0,0:04:00.35,0:04:04.78,Default,,0,0,0,,Với một phần trăm lỗi, phần bộ gen ráp được tăng từ chín\Nlên một trăm
+Dialogue: 0,0:04:04.79,0:04:06.74,Default,,0,0,0,,phần trăm, trong một contig duy nhất.
+Dialogue: 0,0:04:11.20,0:04:13.85,Default,,0,0,0,,Đây là lời giải của câu đố.
+Dialogue: 0,0:04:13.86,0:04:19.58,Default,,0,0,0,,Trên dữ liệu không lỗi, con đường duy nhất qua đồ thị De\NBruijn cho ra một contig dài năm
+Dialogue: 0,0:04:19.59,0:04:21.59,Default,,0,0,0,,nghìn ba trăm tám mươi sáu nuclêôtit.
+Dialogue: 0,0:04:21.60,0:04:25.62,Default,,0,0,0,,So với bộ gen tham chiếu, contig khớp hoàn toàn.
+Dialogue: 0,0:04:25.64,0:04:31.49,Default,,0,0,0,,Nối hai đầu lại, ta được bộ gen vòng, với các gen của Phi\NX ở đúng vị trí.
+Dialogue: 0,0:04:31.51,0:04:35.78,Default,,0,0,0,,Đồ thị chồng lấp cũng cho kết quả giống hệt, nhưng chậm\Nhơn.
+Dialogue: 0,0:04:43.20,0:04:48.80,Default,,0,0,0,,Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này.
+Dialogue: 0,0:04:48.81,0:04:53.49,Default,,0,0,0,,Ngày nay, máy tính giải câu đố này trong chưa đến một phần\Nmười giây.
+Dialogue: 0,0:04:53.51,0:04:56.90,Default,,0,0,0,,Và bây giờ, đến lượt các bạn thử.

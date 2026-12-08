@@ -1,76 +1,74 @@
 """Five-minute narration. Vietnamese voice, subtitles and on-screen text.
 
-Arc: hook (1977) -> problem (fragments) -> naive attempt (overlap) ->
-twist (De Bruijn) -> race -> villain (errors) -> rescue -> climax -> callback.
-Method caveats live in on-screen notes and output/ghi_chu_do_chinh_xac_khoa_hoc.md."""
+Order: the puzzle (1,616 shuffled pieces) and φX174 -> sequencing produces short reads -> overlap graph
+-> De Bruijn graph -> runtime -> choice of k -> sequencing errors -> cleaning
+-> the puzzle solved -> summary and hand-off to the live web demo. The narration is written as a plain lecture
+voice; method caveats live in output/ghi_chu_do_chinh_xac_khoa_hoc.md."""
 DURATIONS = [39, 42, 30, 33, 28, 20, 28, 30, 32, 18]
-TITLES = ["BỘ GEN ĐẦU TIÊN", "ĐẬP VỠ BỘ GEN", "ĐỒ THỊ CHỒNG LẤP", "ĐỒ THỊ DE BRUIJN",
-          "CUỘC ĐUA THUẬT TOÁN", "NÚM VẶN k", "KHI LỖI XUẤT HIỆN",
-          "LÀM SẠCH ĐỒ THỊ", "GHÉP LẠI BỘ GEN", "TỪ 1977 ĐẾN HÔM NAY"]
+TITLES = ["φX174: BỘ GEN ADN ĐẦU TIÊN", "GIẢI TRÌNH TỰ: TỪ ADN ĐẾN ĐOẠN ĐỌC", "THUẬT TOÁN 1: ĐỒ THỊ CHỒNG LẤP",
+          "THUẬT TOÁN 2: ĐỒ THỊ DE BRUIJN", "SO SÁNH THỜI GIAN CHẠY", "ẢNH HƯỞNG CỦA ĐỘ DÀI k",
+          "ẢNH HƯỞNG CỦA LỖI ĐỌC", "LỌC LỖI VÀ LÀM SẠCH ĐỒ THỊ", "KẾT QUẢ LẮP RÁP", "TỪ 1977 ĐẾN NAY"]
 
 NARRATION = [
-    "Dưới kính hiển vi quang học, nhà khoa học quan sát vi khuẩn E coli. "
-    "Muốn thấy những gì nhỏ hơn khoảng hai trăm nanômét, phải chuyển sang kính hiển vi điện tử. "
-    "Bám trên vi khuẩn là thực khuẩn thể Phi X một bảy bốn, rộng chỉ khoảng hai mươi lăm nanômét. "
-    "Vỏ của nó gồm sáu mươi protein F và mười hai gai protein G. "
-    "Bên trong là một vòng ADN mạch đơn, dài năm nghìn ba trăm tám mươi sáu nuclêôtit. "
-    "Năm 1977, Frederick Sanger đọc trọn vẹn bộ gen này, bộ gen ADN đầu tiên trong lịch sử. "
-    "Hôm nay, ta đọc lại nó bằng thuật toán đồ thị.",
+    "Một nghìn sáu trăm mười sáu mảnh ADN ngắn, bị xáo trộn hoàn toàn. "
+    "Không mảnh nào cho biết nó nằm ở đâu. "
+    "Làm sao ghép chúng lại thành một bộ gen? "
+    "Các mảnh này đến từ Phi X một bảy bốn, một virus nhỏ bám trên vi khuẩn E coli, rộng chỉ khoảng hai mươi lăm nanômét. "
+    "Bên trong vỏ là một vòng ADN mạch đơn dài năm nghìn ba trăm tám mươi sáu nuclêôtit. "
+    "Năm 1977, nhóm của Frederick Sanger đọc trọn bộ gen này, bộ gen ADN đầu tiên được giải trình tự.",
 
-    "Nhưng máy giải trình tự không đọc một mạch từ đầu đến cuối. "
-    "Mẫu ADN được nạp vào máy, cắt thành những mảnh ngắn, rồi gắn lên một tấm kính gọi là flow cell. "
+    "Vì sao lại là những mảnh vụn? "
+    "Vì máy giải trình tự không đọc bộ gen một mạch từ đầu đến cuối. "
+    "Mẫu ADN được cắt thành mảnh ngắn, rồi gắn lên một tấm kính gọi là flow cell. "
     "Mỗi mảnh được nhân bản tại chỗ thành một cụm. "
-    "Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang và chụp ảnh; màu sắc cho biết base tiếp theo. "
-    "Kết quả là hàng nghìn đoạn đọc ngắn, không kèm vị trí. "
-    "Ta mô phỏng điều đó trên máy tính: một nghìn sáu trăm mười sáu đoạn đọc dài một trăm nuclêôtit, độ phủ ba mươi lần. "
-    "Rồi xáo trộn tất cả, chỉ còn lại những chuỗi ký tự rời rạc. "
-    "Vậy, làm sao ghép chúng lại thành bộ gen ban đầu?",
+    "Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang rồi chụp ảnh; màu của cụm cho biết base tiếp theo. "
+    "Chúng tôi mô phỏng quá trình này: một nghìn sáu trăm mười sáu đoạn đọc dài một trăm nuclêôtit, độ phủ ba mươi lần. "
+    "Xáo trộn lên, ta có đúng câu đố ban đầu. "
+    "Có hai cách để giải: so từng cặp mảnh, hoặc cắt mỗi mảnh thành những đoạn ngắn hơn.",
 
-    "Cách tự nhiên nhất là so từng cặp đoạn đọc: nếu đuôi đoạn này trùng với đầu đoạn kia, hãy nối chúng lại. "
-    "Với ba đoạn, việc đó thật dễ. "
-    "Nhưng ở đây có một nghìn bốn trăm mười lăm đoạn khác nhau, tức là hai triệu cặp cần so sánh. "
-    "Đồ thị thu được có hơn hai mươi lăm nghìn cạnh, và đỉnh nào cũng rẽ nhánh. "
-    "Thuật toán phải chọn tham lam từng bước để tìm đường đi.",
+    "Cách trực tiếp nhất là so từng cặp đoạn đọc: nếu phần cuối đoạn này trùng với phần đầu đoạn kia, ta nối chúng lại. "
+    "Với ba đoạn, việc này rất đơn giản. "
+    "Nhưng dữ liệu có một nghìn bốn trăm mười lăm đoạn khác nhau, tức khoảng hai triệu cặp phải so sánh. "
+    "Đồ thị chồng lấp thu được có hơn hai mươi lăm nghìn cạnh, và đỉnh nào cũng có nhiều hướng đi tiếp. "
+    "Chương trình dùng chiến lược tham lam: ở mỗi bước, chọn chồng lấp dài nhất.",
 
-    "Năm 2001, Pevzner và cộng sự đề xuất một cách nhìn khác. "
-    "Đừng so các đoạn đọc với nhau. "
-    "Hãy cắt mỗi đoạn thành những chuỗi con dài k, gọi là k mer. "
+    "Năm 2001, Pevzner, Tang và Waterman đề xuất dùng đồ thị De Bruijn. "
+    "Thay vì so các đoạn đọc với nhau, ta cắt mỗi đoạn thành các chuỗi con dài k, gọi là k mer. "
     "Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó. "
-    "Những k mer giống nhau tự gộp lại, không cần so cặp nào. "
-    "Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn lần quan sát gộp lại thành năm nghìn ba trăm tám mươi sáu cạnh, không còn một chỗ rẽ nhánh nào.",
+    "Các k mer giống nhau rơi vào cùng một cạnh, nên không phải so từng cặp. "
+    "Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn k mer được thu gọn còn năm nghìn ba trăm tám mươi sáu cạnh, không có đỉnh rẽ nhánh nào.",
 
-    "Giờ là cuộc đua. Cùng bộ gen, cùng đoạn đọc, cùng một máy tính. "
-    "De Bruijn về đích sau khoảng bảy mươi tư mili giây. "
-    "Đồ thị chồng lấp mất hơn một giây, chậm gấp mười bốn lần. "
-    "Điều thú vị là ở độ phủ thấp, đồ thị chồng lấp lại nhanh hơn. "
-    "Nhưng mỗi khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng gấp bốn, và khoảng cách cứ thế doãng ra.",
+    "Bây giờ đo thời gian chạy, trên cùng bộ đoạn đọc và cùng một máy tính. "
+    "De Bruijn chạy xong trong khoảng bảy mươi tư mili giây. "
+    "Đồ thị chồng lấp mất hơn một giây, chậm hơn khoảng mười bốn lần. "
+    "Ở độ phủ thấp thì ngược lại, đồ thị chồng lấp nhanh hơn một chút. "
+    "Nhưng khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng gấp bốn, nên chênh lệch ngày càng lớn.",
 
-    "De Bruijn còn có một núm vặn: độ dài k. "
-    "K bằng năm thì quá ngắn, mọi thứ rối thành một búi, không ráp được contig nào. "
-    "K bằng ba mươi mốt gỡ rối hoàn toàn. "
-    "Còn k bằng tám mươi mốt thì quá dài, đồ thị đứt làm năm mảnh.",
+    "Với De Bruijn, độ dài k ảnh hưởng mạnh đến kết quả. "
+    "K bằng năm thì quá ngắn, đồ thị rối và không tạo được contig nào. "
+    "K bằng ba mươi mốt cho đúng một contig. "
+    "K bằng tám mươi mốt thì quá dài, đồ thị bị đứt thành năm mảnh.",
 
-    "Nhưng máy giải trình tự không hoàn hảo. "
-    "Chỉ một base đọc sai cũng sinh ra tới ba mươi mốt k mer giả. "
-    "Với một phần trăm lỗi, đồ thị phình từ năm nghìn lên gần ba mươi lăm nghìn đỉnh, và chỉ chín phần trăm bộ gen còn ráp được. "
-    "Ba phần trăm lỗi: hơn bảy mươi hai nghìn đỉnh, chằng chịt nhánh rẽ. "
-    "Bộ gen bị chôn vùi.",
+    "Trên thực tế, máy giải trình tự có đọc sai. "
+    "Một base sai có thể tạo ra tới ba mươi mốt k mer không có trong bộ gen. "
+    "Với một phần trăm lỗi, số đỉnh tăng từ khoảng năm nghìn lên gần ba mươi lăm nghìn, và chỉ ráp được chín phần trăm bộ gen. "
+    "Với ba phần trăm lỗi, đồ thị có hơn bảy mươi hai nghìn đỉnh và rất nhiều nhánh rẽ.",
 
-    "May thay, lỗi để lại dấu vết. Hãy đếm xem mỗi k mer xuất hiện bao nhiêu lần. "
-    "K mer đúng được đọc lại khoảng mười lăm lần trở lên; k mer do lỗi thường chỉ xuất hiện một, hai lần. "
-    "Ta đặt ngưỡng ở chỗ trũng giữa hai đỉnh, là năm lần, và bỏ các k mer hiếm hơn. "
-    "Rồi cắt nốt nhánh cụt và bong bóng còn sót. "
-    "Với một phần trăm lỗi, tỷ lệ khôi phục tăng từ chín lên một trăm phần trăm, trong một contig duy nhất.",
+    "Để tách k mer lỗi, ta đếm số lần mỗi k mer xuất hiện. "
+    "K mer đúng thường xuất hiện từ khoảng mười lăm lần trở lên; k mer lỗi phần lớn chỉ một hoặc hai lần. "
+    "Ngưỡng được đặt ở chỗ trũng của biểu đồ, là năm lần, và các k mer hiếm hơn bị loại. "
+    "Sau đó cắt nhánh cụt và gộp các bong bóng. "
+    "Với một phần trăm lỗi, phần bộ gen ráp được tăng từ chín lên một trăm phần trăm, trong một contig duy nhất.",
 
-    "Giờ là lúc ghép lại. "
-    "Đi theo con đường duy nhất qua đồ thị, De Bruijn thu được một contig dài năm nghìn ba trăm tám mươi sáu nuclêôtit. "
-    "Đặt nó cạnh bộ gen gốc: khớp từng base, một trăm phần trăm. "
-    "Uốn lại, vòng gen khép kín, và từng gen của Phi X trở về đúng chỗ. "
-    "Đồ thị chồng lấp cũng tới đích với cùng kết quả, chỉ là chậm hơn.",
+    "Đây là lời giải của câu đố. "
+    "Trên dữ liệu không lỗi, con đường duy nhất qua đồ thị De Bruijn cho ra một contig dài năm nghìn ba trăm tám mươi sáu nuclêôtit. "
+    "So với bộ gen tham chiếu, contig khớp hoàn toàn. "
+    "Nối hai đầu lại, ta được bộ gen vòng, với các gen của Phi X ở đúng vị trí. "
+    "Đồ thị chồng lấp cũng cho kết quả giống hệt, nhưng chậm hơn.",
 
     "Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này. "
-    "Hôm nay, từ một nghìn sáu trăm mảnh ghép, máy tính dựng lại nó trong chưa đến một phần mười giây. "
-    "Từ những mảnh ghép, đến một bộ gen."
+    "Ngày nay, máy tính giải câu đố này trong chưa đến một phần mười giây. "
+    "Và bây giờ, đến lượt các bạn thử."
 ]
 
 # edge-tts speaking rate per scene: slower for story beats, faster for the race.

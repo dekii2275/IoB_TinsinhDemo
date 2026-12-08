@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng lắp ráp bộ gen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Mô phỏng lắp ráp bộ gen</h1>
+    <div class="strip mono" id="strip" aria-hidden="true"></div>
+    <button class="mobile-params" id="openParameters" type="button" aria-expanded="false" aria-controls="ctl">Tham số</button>
+  </div>
+</header>
+<main class="app-main">
+<div class="wrap main" id="appShell">
+  <form class="ctl" id="ctl" autocomplete="off" aria-label="Tham số mô phỏng">
+    <div class="control-heading"><h2>Tham số</h2><button class="close-params" id="closeParameters" type="button">Đóng</button></div>
+    <div class="settings-tabs" id="parameterTabs" role="tablist" aria-label="Nhóm tham số">
+      <button id="basicTab" type="button" role="tab" aria-selected="true" aria-controls="basicParameters">Cơ bản</button>
+      <button id="advancedTab" type="button" role="tab" aria-selected="false" aria-controls="advancedParameters" tabindex="-1">Nâng cao</button>
+    </div>
+    <div class="control-scroll">
+      <div id="basicParameters" role="tabpanel" aria-labelledby="basicTab">
+        <div class="f"><label for="genome">Bộ gen</label>
+          <select id="genome"><option value="phix">φX174 đầy đủ (5.386 nt)</option><option value="phix1000">φX174, 1.000 nt đầu</option><option value="human_mt">Ty thể người đầy đủ (16.569 nt)</option><option value="lambda">Phage Lambda đầy đủ (48.502 nt)</option><option value="ecoli_50000">E. coli · đoạn 50.000 nt</option><option value="ecoli_100000">E. coli · đoạn 100.000 nt</option><option value="human_chr21_50000">Người · NST 21 · đoạn 50.000 nt</option><option value="human_chr21_100000">Người · NST 21 · đoạn 100.000 nt</option><option value="repeat">Ngẫu nhiên 2.000 nt có đoạn lặp 60 nt</option><option value="custom">Tự nhập trình tự</option></select><small id="genomeNote"></small></div>
+        <div class="f" id="customBox" hidden><label for="custom">Trình tự (200–20.000 nt)</label><textarea id="custom" spellcheck="false" placeholder="A, C, G, T"></textarea></div>
+        <div class="f"><label for="len">Độ dài đoạn đọc <output id="lenO"></output></label><input type="range" id="len" min="40" max="250" step="5"></div>
+        <div class="f"><label for="cov">Độ phủ <output id="covO"></output></label><input type="range" id="cov" min="1" max="60" step="1"><small id="readsNote"></small></div>
+        <div class="f"><label for="err">Tỷ lệ lỗi đọc <output id="errO"></output></label><input type="range" id="err" min="0" max="5" step="0.25"></div>
+        <div class="f"><label for="k">k (De Bruijn) <output id="kO"></output></label><input type="range" id="k" min="3" max="121" step="2"></div>
+      </div>
+      <div id="advancedParameters" role="tabpanel" aria-labelledby="advancedTab" hidden>
+        <div class="f"><label for="minOv">Chồng lấp tối thiểu <output id="minOvO"></output></label><input type="range" id="minOv" min="10" max="120" step="1"></div>
+        <div class="f"><label for="seed">Seed ngẫu nhiên</label><input type="number" id="seed" min="0" max="999999" step="1"></div>
+        <div class="f"><label for="filter">Lọc k-mer hiếm</label><select id="filter"><option value="off">Tắt</option><option value="auto">Tự chọn ngưỡng (chỗ trũng)</option><option value="2">Bỏ k-mer gặp dưới 2 lần</option><option value="3">Bỏ k-mer gặp dưới 3 lần</option><option value="5">Bỏ k-mer gặp dưới 5 lần</option><option value="8">Bỏ k-mer gặp dưới 8 lần</option></select></div>
+        <label class="chk"><input type="checkbox" id="clean"><span>Cắt nhánh cụt và gộp bong bóng</span></label>
+        <label class="chk"><input type="checkbox" id="overlap"><span>Chạy cả đồ thị chồng lấp<small class="mute">So mọi cặp đoạn đọc; chậm hơn ở độ phủ cao.</small></span></label>
+      </div>
+    </div>
+    <div class="control-footer">
+      <button class="run" id="run" type="submit">Chạy mô phỏng</button>
+      <div class="prog"><i id="bar"></i></div>
+      <div id="status" aria-live="polite"></div>
+      <div id="formError" role="alert"></div>
+    </div>
+  </form>
+  <div class="res" id="workspace">
+    <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Kết quả mô phỏng">
+      <button id="overviewTab" type="button" role="tab" aria-selected="true" aria-controls="overviewPanel">Tổng quan</button>
+      <button id="graphTab" type="button" role="tab" aria-selected="false" aria-controls="graphPanel" tabindex="-1">Đồ thị</button>
+      <button id="kmersTab" type="button" role="tab" aria-selected="false" aria-controls="kmersPanel" tabindex="-1">K-mer</button>
+      <button id="sweepTab" type="button" role="tab" aria-selected="false" aria-controls="sweepPanel" tabindex="-1">Quét tham số</button>
+    </nav>
+    <section class="view-panel top" id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" tabindex="0">
+      <div class="genome-visual">
+        <div class="ringbox" id="ringbox"><svg id="ring" role="img" aria-label="Vòng bộ gen với độ sâu đọc và contig của hai thuật toán"></svg></div>
+        <div class="keys" id="keys"></div>
+      </div>
+      <div class="assembly-summary">
+        <div class="find" id="find">Đang chạy lượt đầu…</div>
+        <div class="scroll"><table id="tbl" aria-label="So sánh kết quả lắp ráp"></table></div>
+        <div class="small" id="readInfo"></div>
+        <details class="method-note"><summary>Cách đọc số liệu</summary><p>Thời gian đo trên máy của bạn, mỗi thuật toán chạy một lần, gồm dựng đồ thị và lắp ráp. Bộ sinh số ngẫu nhiên khác bản Python nên số liệu có thể lệch nhẹ so với video. Contig ngắn hơn <span id="minLenStat">100</span> nt không được tính; contig được căn chỉnh không gap theo dạng vòng hoặc thẳng của mẫu, cần khớp ít nhất 95%. Mẫu trích chỉ được đánh giá trong đoạn đã chọn. Không sinh đoạn đọc đi qua base chưa xác định N. Sơ đồ vòng là cách trình bày tọa độ, không có nghĩa mọi mẫu đều là ADN vòng.</p></details>
+      </div>
+    </section>
+    <section class="view-panel card" id="graphPanel" role="tabpanel" aria-labelledby="graphTab" tabindex="0" hidden>
+      <h2 id="gh">Nhìn vào đồ thị</h2>
+      <p id="gdesc">Contig dài nhất và các nhánh lân cận · Tối đa 140 đỉnh · Đỉnh đỏ: rẽ nhánh.</p>
+      <div class="tabs" id="gtabs" role="group" aria-label="Thuật toán đồ thị"></div>
+      <div class="fig" id="gfig"><canvas id="gcv" role="img" aria-label="Đồ thị lắp ráp và đường đi của contig dài nhất"></canvas><div class="tip" id="gtip"></div></div>
+      <div class="row walk-row"><button class="btn" id="walkBtn" type="button">Đi theo contig dài nhất</button><span id="gnote" aria-live="polite"></span></div>
+    </section>
+    <section class="view-panel card" id="kmersPanel" role="tabpanel" aria-labelledby="kmersTab" tabindex="0" hidden>
+      <h2 id="hh">Mỗi k-mer xuất hiện bao nhiêu lần?</h2>
+      <p>K-mer hiếm thường do lỗi đọc. Đường đứt nét đánh dấu ngưỡng lọc tự chọn; trục tung dùng thang log.</p>
+      <div class="fig" id="hfig"><svg id="hsv" role="img" aria-label="Biểu đồ tần suất k-mer theo số lần xuất hiện"></svg><div class="tip" id="htip"></div></div>
+    </section>
+    <section class="view-panel card" id="sweepPanel" role="tabpanel" aria-labelledby="sweepTab" tabindex="0" hidden>
+      <h2 id="sh">Quét một tham số</h2>
+      <p>Thay đổi một tham số, giữ nguyên các giá trị khác và so sánh kết quả.</p>
+      <div class="row sweep-controls">
+        <label for="sweepP">Tham số</label>
+        <select id="sweepP"><option value="k">k</option><option value="cov">Độ phủ</option><option value="err">Tỷ lệ lỗi</option><option value="len">Độ dài đoạn đọc</option></select>
+        <button class="btn" id="sweepBtn" type="button">Chạy quét</button>
+        <span id="sweepStatus" aria-live="polite"></span>
+      </div>
+      <div class="small" id="sweepDesc"></div>
+      <div id="multi"></div>
+      <div class="row"><span><i class="dot" style="background:var(--dbg)"></i>De Bruijn</span><span><i class="dot" style="background:var(--ov)"></i>Chồng lấp</span></div>
+    </section>
+  </div>
+</div>
+</main>
+<script src="tabs.js"></script>
+<script src="genomes.js"></script>
+
+<script id="engine" type="text/plain">
+let PHIX = "GAGTTTTATCGCTTCCATGACGCAGAAGTTAACACTTTCGGATATTTCTGATGAGTCGAAAAATTATCTTGATAAAGCAGGAATTACTACTGCTTGTTTACGAATTAAATCGAAGTGGACTGCTGGCGGAAAATGAGAAAATTCGACCTATCCTTGCGCAGCTCGAGAAGCTCTTACTTTGCGACCTTTCGCCATCAACTAACGATTCTGTCAAAAACTGACGCGTTGGATGAGGAGAAGTGGCTTAATATGCTTGGCACGTTCGTCAAGGACTGGTTTAGATATGAGTCACATTTTGTTCATGGTAGAGATTCTCTTGTTGACATTTTAAAAGAGCGTGGATTACTATCTGAGTCCGATGCTGTTCAACCACTAATAGGTAAGAAATCATGAGTCAAGTTACTGAACAATCCGTACGTTTCCAGACCGCTTTGGCCTCTATTAAGCTCATTCAGGCTTCTGCCGTTTTGGATTTAACCGAAGATGATTTCGATTTTCTGACGAGTAACAAAGTTTGGATTGCTACTGACCGCTCTCGTGCTCGTCGCTGCGTTGAGGCTTGCGTTTATGGTACGCTGGACTTTGTGGGATACCCTCGCTTTCCTGCTCCTGTTGAGTTTATTGCTGCCGTCATTGCTTATTATGTTCATCCCGTCAACATTCAAACGGCCTGTCTCATCATGGAAGGCGCTGAATTTACGGAAAACATTATTAATGGCGTCGAGCGTCCGGTTAAAGCCGCTGAATTGTTCGCGTTTACCTTGCGTGTACGCGCAGGAAACACTGACGTTCTTACTGACGCAGAAGAAAACGTGCGTCAAAAATTACGTGCGGAAGGAGTGATGTAATGTCTAAAGGTAAAAAACGTTCTGGCGCTCGCCCTGGTCGTCCGCAGCCGTTGCGAGGTACTAAAGGCAAGCGTAAAGGCGCTCGTCTTTGGTATGTAGGTGGTCAACAATTTTAATTGCAGGGGCTTCGGCCCCTTACTTGAGGATAAATTATGTCTAATATTCAAACTGGCGCCGAGCGTATGCCGCATGACCTTTCCCATCTTGGCTTCCTTGCTGGTCAGATTGGTCGTCTTATTACCATTTCAACTACTCCGGTTATCGCTGGCGACTCCTTCGAGATGGACGCCGTTGGCGCTCTCCGTCTTTCTCCATTGCGTCGTGGCCTTGCTATTGACTCTACTGTAGACATTTTTACTTTTTATGTCCCTCATCGTCACGTTTATGGTGAACAGTGGATTAAGTTCATGAAGGATGGTGTTAATGCCACTCCTCTCCCGACTGTTAACACTACTGGTTATATTGACCATGCCGCTTTTCTTGGCACGATTAACCCTGATACCAATAAAATCCCTAAGCATTTGTTTCAGGGTTATTTGAATATCTATAACAACTATTTTAAAGCGCCGTGGATGCCTGACCGTACCGAGGCTAACCCTAATGAGCTTAATCAAGATGATGCTCGTTATGGTTTCCGTTGCTGCCATCTCAAAAACATTTGGACTGCTCCGCTTCCTCCTGAGACTGAGCTTTCTCGCCAAATGACGACTTCTACCACATCTATTGACATTATGGGTCTGCAAGCTGCTTATGCTAATTTGCATACTGACCAAGAACGTGATTACTTCATGCAGCGTTACCATGATGTTATTTCTTCATTTGGAGGTAAAACCTCTTATGACGCTGACAACCGTCCTTTACTTGTCATGCGCTCTAATCTCTGGGCATCTGGCTATGATGTTGATGGAACTGACCAAACGTCGTTAGGCCAGTTTTCTGGTCGTGTTCAACAGACCTATAAACATTCTGTGCCGCGTTTCTTTGTTCCTGAGCATGGCACTATGTTTACTCTTGCGCTTGTTCGTTTTCCGCCTACTGCGACTAAAGAGATTCAGTACCTTAACGCTAAAGGTGCTTTGACTTATACCGATATTGCTGGCGACCCTGTTTTGTATGGCAACTTGCCGCCGCGTGAAATTTCTATGAAGGATGTTTTCCGTTCTGGTGATTCGTCTAAGAAGTTTAAGATTGCTGAGGGTCAGTGGTATCGTTATGCGCCTTCGTATGTTTCTCCTGCTTATCACCTTCTTGAAGGCTTCCCATTCATTCAGGAACCGCCTTCTGGTGATTTGCAAGAACGCGTACTTATTCGCCACCATGATTATGACCAGTGTTTCCAGTCCGTTCAGTTGTTGCAGTGGAATAGTCAGGTTAAATTTAATGTGACCGTTTATCGCAATCTGCCGACCACTCGCGATTCAATCATGACTTCGTGATAAAAGATTGAGTGTGAGGTTATAACGCCGAAGCGGTAAAAATTTTAATTTTTGCCGCTGAGGGGTTGACCAAGCGAAGCGCGGTAGGTTTTCTGCTTAGGAGTTTAATCATGTTTCAGACTTTTATTTCTCGCCATAATTCAAACTTTTTTTCTGATAAGCTGGTTCTCACTTCTGTTACTCCAGCTTCTTCGGCACCTGTTTTACAGACACCTAAAGCTACATCGTCAACGTTATATTTTGATAGTTTGACGGTTAATGCTGGTAATGGTGGTTTTCTTCATTGCATTCAGATGGATACATCTGTCAACGCCGCTAATCAGGTTGTTTCTGTTGGTGCTGATATTGCTTTTGATGCCGACCCTAAATTTTTTGCCTGTTTGGTTCGCTTTGAGTCTTCTTCGGTTCCGACTACCCTCCCGACTGCCTATGATGTTTATCCTTTGAATGGTCGCCATGATGGTGGTTATTATACCGTCAAGGACTGTGTGACTATTGACGTCCTTCCCCGTACGCCGGGCAATAACGTTTATGTTGGTTTCATGGTTTGGTCTAACTTTACCGCTACTAAATGCCGCGGATTGGTTTCGCTGAATCAGGTTATTAAAGAGATTATTTGTCTCCAGCCACTTAAGTGAGGTGATTTATGTTTGGTGCTATTGCTGGCGGTATTGCTTCTGCTCTTGCTGGTGGCGCCATGTCTAAATTGTTTGGAGGCGGTCAAAAAGCCGCCTCCGGTGGCATTCAAGGTGATGTGCTTGCTACCGATAACAATACTGTAGGCATGGGTGATGCTGGTATTAAATCTGCCATTCAAGGCTCTAATGTTCCTAACCCTGATGAGGCCGCCCCTAGTTTTGTTTCTGGTGCTATGGCTAAAGCTGGTAAAGGACTTCTTGAAGGTACGTTGCAGGCTGGCACTTCTGCCGTTTCTGATAAGTTGCTTGATTTGGTTGGACTTGGTGGCAAGTCTGCCGCTGATAAAGGAAAGGATACTCGTGATTATCTTGCTGCTGCATTTCCTGAGCTTAATGCTTGGGAGCGTGCTGGTGCTGATGCTTCCTCTGCTGGTATGGTTGACGCCGGATTTGAGAATCAAAAAGAGCTTACTAAAATGCAACTGGACAATCAGAAAGAGATTGCCGAGATGCAAAATGAGACTCAAAAAGAGATTGCTGGCATTCAGTCGGCGACTTCACGCCAGAATACGAAAGACCAGGTATATGCACAAAATGAGATGCTTGCTTATCAACAGAAGGAGTCTACTGCTCGCGTTGCGTCTATTATGGAAAACACCAATCTTTCCAAGCAACAGCAGGTTTCCGAGATTATGCGCCAAATGCTTACTCAAGCTCAAACGGCTGGTCAGTATTTTACCAATGACCAAATCAAAGAAATGACTCGCAAGGTTAGTGCTGAGGTTGACTTAGTTCATCAGCAAACGCAGAATCAGCGGTATGGCTCTTCTCATATTGGCGCTACTGCAAAGGATATTTCTAATGTCGTCACTGATGCTGCTTCTGGTGTGGTTGATATTTTTCATGGTATTGATAAAGCTGTTGCCGATACTTGGAACAATTTCTGGAAAGACGGTAAAGCTGATGGTATTGGCTCTAATTTGTCTAGGAAATAACCGTCAGGATTGACACCCTCCCAATTGTATGTTTTCATGCCTCCAAATCTTGGAGGCTTTTTTATGGTTCGTTCTTATTACCCTTCTGAATGTCACGCTGATTATTTTGACTTTGAGCGTATCGAGGCTCTTAAACCTGCTATTGAGGCTTGTGGCATTTCTACTCTTTCTCAATCCCCAATGCTTGGCTTCCATAAGCAGATGGATAACCGCATCAAGCTCTTGGAAGAGATTCTGTCTTTTCGTATGCAGGGCGTTGAGTTCGATAATGGTGATATGTATGTTGACGGCCATAAGGCTGCTTCTGACGTTCGTGATGAGTTTGTATCTGTTACTGAGAAGTTAATGGATGAATTGGCACAATGCTACAATGTGCTCCCCCAACTTGATATTAATAACACTATAGACCACCGCCCCGAAGGGGACGAAAAATGGTTTTTAGAGAACGAGAAGACGGTTACGCAGTTTTGCCGCAAGCTGGCTGCTGAACGCCCTCTTAAGGATATTCGCGATGAGTATAATTACCCCAAAAAGAAAGGTATTAAGGATGAGTGTTCAAGATTGCTGGAGGCCTCCACTATGAAATCGCGTAGAGGCTTTGCTATTCAGCGTTTGATGAATGCAATGCGACAGGCTCATGCTGATGGTTGGTTTATCGTTTTTGACACTCTCACGTTGGCTGACGACCGATTAGAGGCGTTTTATGATAATCCCAATGCTTTGCGTGACTATTTTCGTGATATTGGTCGTATGGTTCTTGCTGCCGAGGGTCGCAAGGCTAATGATTCACACGCCGACTGCTATCAGTATTTTTGTGTGCCTGAGTATGGTACAGCTAATGGCCGTCTTCATTTCCATGCGGTGCACTTTATGCGGACACTTCCTACAGGTAGCGTTGACCCTAATTTTGGTCGTCGGGTACGCAATCGCCGCCAGTTAAATAGCTTGCAAAATACGTGGCCTTATGGTTACAGTATGCCCATCGCAGTTCGCTACACGCAGGACGCTTTTTCACGTTCTGGTTGGTTGTGGCCTGTTGATGCTAAAGGTGAGCCGCTTAAAGCTACCAGTTATATGGCTGTTGGTTTCTATGTGGCTAAATACGTTAACAAAAAGTCAGATATGGACCTTGCTGCTAAAGGTCTAGGAGCTAAAGAATGGAACAACTCACTAAAAACCAAGCTGTCGCTACTTCCCAAGAAGCTGTTCAGAATCAGAATGAGCCGCAACTTCGGGATGAAAATGCTCACAATGACAAATCTGTCCACGGAGTGCTTAATCCAACTTACCAAGCTGGGTTACGACGCGACGCCGTTCAACCAGATATTGAAGCAGAACGCAAAAAGAGAGATGAGATTGAGGCTGGGAAAAGTTACTGTAGCCGACGTTTTGGCGGCGCAACCTGTGACGACAAATCTGCTCAAATTTATGCGCGCTTCGATAAAAATGATTGGCGTATCCAACCTGCA";
+// Lắp ráp bộ gen trong trình duyệt: cùng cách làm với genome_demo/assembly.py
+// và genome_demo/evaluation.py (đọc một mạch, lỗi thay thế, bộ gen vòng).
+const BASES = "ACGT";
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function randomSeq(n, rnd) {
+  let s = "";
+  for (let i = 0; i < n; i++) s += BASES[Math.floor(rnd() * 4)];
+  return s;
+}
+
+function getGenome(p) {
+  const record = typeof GENOME_LIBRARY !== "undefined" && GENOME_LIBRARY[p.genome];
+  if (record) return { ...record, genes: false, circular: record.topology === "circular" };
+  if (p.genome === "phix1000") return { seq: PHIX.slice(0, 1000), name: "φX174, 1.000 nt đầu", genes: false };
+  if (p.genome === "repeat") {
+    const rnd = mulberry32(99);
+    const arr = randomSeq(2000, rnd).split("");
+    const rep = randomSeq(60, rnd);
+    for (const at of [300, 900, 1500]) for (let i = 0; i < 60; i++) arr[at + i] = rep[i];
+    return { seq: arr.join(""), name: "Ngẫu nhiên 2.000 nt, đoạn lặp 60 nt × 3", genes: false, repeats: [300, 900, 1500], repLen: 60 };
+  }
+  if (p.genome === "custom") return { seq: p.custom, name: "Trình tự tự nhập", genes: false };
+  return { seq: PHIX, name: "φX174 (NC_001422.1)", genes: true };
+}
+
+// ---------------------------------------------------------------- đoạn đọc
+function simulate(ref, cov, len, seed, err, circular = true) {
+  const G = ref.length, rnd = mulberry32(seed), noise = mulberry32(seed + 1000);
+  len = Math.min(len, G);
+  const n = Math.max(1, Math.round(G * cov / len)), dbl = circular ? ref + ref : ref;
+  const span = circular ? G : G - len + 1;
+  let eligible = null;
+  if (ref.includes("N")) {
+    const prefix = new Int32Array(dbl.length + 1);
+    for (let i = 0; i < dbl.length; i++) prefix[i + 1] = prefix[i] + (dbl[i] === "N" ? 1 : 0);
+    eligible = [];
+    for (let i = 0; i < span; i++) if (prefix[i + len] === prefix[i]) eligible.push(i);
+    if (!eligible.length) throw new Error("Mẫu không có đoạn A/C/G/T đủ dài để sinh đoạn đọc.");
+  }
+  const starts = [];
+  for (let i = 0; i < n; i++) starts.push(eligible ? eligible[Math.floor(rnd() * eligible.length)] : Math.floor(rnd() * span));
+  const reads = starts.map(s => {
+    const read = dbl.substr(s, len);
+    if (!err) { for (let i = 0; i < len; i++) { noise(); noise(); } return read; }
+    let out = "";
+    for (const b of read) {
+      const d = noise(), alt = Math.floor(noise() * 3);
+      out += d < err ? BASES.replace(b, "")[alt] : b;
+    }
+    return out;
+  });
+  const order = reads.map((_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const depth = new Int32Array(G);
+  for (const s of starts) for (let i = 0; i < len; i++) depth[(s + i) % G]++;
+  return { reads: order.map(i => reads[i]), starts: order.map(i => starts[i]), depth };
+}
+
+// ---------------------------------------------------------------- đồ thị chồng lấp
+function overlapLength(a, b, min) {
+  const suf = a.slice(-min);
+  let best = 0, start = 0;
+  for (;;) {
+    const pos = b.indexOf(suf, start);
+    if (pos < 0) return best;
+    const size = pos + min;
+    if (size <= a.length) {
+      let ok = true;
+      for (let i = 0, o = a.length - size; i < pos; i++) if (a.charCodeAt(o + i) !== b.charCodeAt(i)) { ok = false; break; }
+      if (ok && size > best) best = size;
+    }
+    start = pos + 1;
+  }
+}
+
+function buildOverlap(reads, min, progress) {
+  const uniq = [...new Set(reads)], n = uniq.length, edges = [];
+  for (let i = 0; i < n; i++) {
+    if (progress && i % 150 === 0) progress(i / n);
+    const a = uniq[i];
+    if (a.length < min) continue;
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      const size = overlapLength(a, uniq[j], min);
+      if (size) edges.push([i, j, size]);
+    }
+  }
+  return { uniq, edges, pairs: n * (n - 1) };
+}
+
+function assembleOverlap(g) {
+  const n = g.uniq.length, succ = new Int32Array(n).fill(-1), pred = new Int32Array(n).fill(-1), ov = new Map();
+  const sorted = g.edges.slice().sort((x, y) => y[2] - x[2] || x[0] - y[0] || x[1] - y[1]);
+  for (const [u, v, s] of sorted) if (succ[u] < 0 && pred[v] < 0) { succ[u] = v; pred[v] = u; ov.set(u, s); }
+  const seen = new Uint8Array(n), contigs = [];
+  const starts = [];
+  for (let i = 0; i < n; i++) if (pred[i] < 0) starts.push(i);
+  for (let i = 0; i < n; i++) starts.push(i);
+  for (const first of starts) {
+    if (seen[first]) continue;
+    let seq = g.uniq[first], cur = first, circular = false;
+    const nodes = [first];
+    seen[first] = 1;
+    while (succ[cur] >= 0) {
+      const nxt = succ[cur], size = ov.get(cur);
+      if (nxt === first) { seq = seq.slice(0, -size); circular = true; break; }
+      if (seen[nxt]) break;
+      seq += g.uniq[nxt].slice(size);
+      seen[nxt] = 1; nodes.push(nxt); cur = nxt;
+    }
+    contigs.push({ seq, circular, nodes });
+  }
+  return { contigs, succ };
+}
+
+function overlapStats(g) {
+  const n = g.uniq.length, ind = new Int32Array(n), outd = new Int32Array(n), uf = new UnionFind(n);
+  for (const [u, v] of g.edges) { outd[u]++; ind[v]++; uf.join(u, v); }
+  let branching = 0;
+  for (let i = 0; i < n; i++) if (ind[i] > 1 || outd[i] > 1) branching++;
+  return { nodes: n, edges: g.edges.length, branching, components: uf.count() };
+}
+
+class UnionFind {
+  constructor(n) { this.p = new Int32Array(n).map((_, i) => i); }
+  find(x) { while (this.p[x] !== x) { this.p[x] = this.p[this.p[x]]; x = this.p[x]; } return x; }
+  join(a, b) { a = this.find(a); b = this.find(b); if (a !== b) this.p[a] = b; }
+  count() { let c = 0; for (let i = 0; i < this.p.length; i++) if (this.find(i) === i) c++; return c; }
+}
+
+// ---------------------------------------------------------------- đồ thị De Bruijn
+// Cạnh là k-mer phân biệt (khóa của Map, giá trị là số lần quan sát);
+// đỉnh là (k-1)-mer, suy ra từ cạnh nên đỉnh cô lập tự biến mất khi xóa cạnh.
+function buildDBG(reads, k) {
+  const E = new Map();
+  let obs = 0;
+  for (const r of reads) for (let i = 0; i + k <= r.length; i++) {
+    const m = r.substr(i, k);
+    E.set(m, (E.get(m) || 0) + 1); obs++;
+  }
+  return { E, obs };
+}
+
+const tail = (e, rev) => rev ? e.slice(1) : e.slice(0, -1);
+const head = (e, rev) => rev ? e.slice(0, -1) : e.slice(1);
+function outEdges(E, x, rev) {
+  const r = [];
+  for (const c of BASES) { const m = rev ? c + x : x + c; if (E.has(m)) r.push(m); }
+  return r;
+}
+const outDeg = (E, x, rev) => outEdges(E, x, rev).length;
+const inDeg = (E, x, rev) => outEdges(E, x, !rev).length;
+
+function nodesOf(E) {
+  const s = new Set();
+  for (const m of E.keys()) { s.add(m.slice(0, -1)); s.add(m.slice(1)); }
+  return s;
+}
+
+function walk(E, e, rev) {
+  const path = [e], visited = new Set([tail(e, rev)]);
+  let v = head(e, rev);
+  while (inDeg(E, v, rev) === 1 && outDeg(E, v, rev) === 1 && !visited.has(v)) {
+    visited.add(v);
+    const e2 = outEdges(E, v, rev)[0];
+    path.push(e2); v = head(e2, rev);
+  }
+  return path;
+}
+
+function spell(path) {
+  let s = path[0];
+  for (let i = 1; i < path.length; i++) s += path[i][path[i].length - 1];
+  return s;
+}
+
+function assembleDBG(E, k) {
+  const used = new Set(), contigs = [];
+  const nodes = [...nodesOf(E)].sort();
+  for (const node of nodes) {
+    if (inDeg(E, node) === 1 && outDeg(E, node) === 1) continue;
+    for (const e of outEdges(E, node).sort()) {
+      const path = walk(E, e);
+      for (const x of path) used.add(x);
+      contigs.push({ seq: spell(path), circular: false, path });
+    }
+  }
+  for (const e of [...E.keys()].sort()) {
+    if (used.has(e)) continue;
+    const path = walk(E, e);
+    for (const x of path) used.add(x);
+    let seq = spell(path);
+    const circular = head(path[path.length - 1]) === tail(path[0]);
+    if (circular) seq = seq.slice(0, -(k - 1));
+    contigs.push({ seq, circular, path });
+  }
+  return contigs;
+}
+
+function dbgStats(E) {
+  const nodes = [...nodesOf(E)], id = new Map(nodes.map((n, i) => [n, i])), uf = new UnionFind(nodes.length);
+  for (const m of E.keys()) uf.join(id.get(m.slice(0, -1)), id.get(m.slice(1)));
+  let branching = 0;
+  for (const n of nodes) if (inDeg(E, n) > 1 || outDeg(E, n) > 1) branching++;
+  return { nodes: nodes.length, edges: E.size, branching, components: uf.count() };
+}
+
+function histogram(E) {
+  const h = new Map();
+  for (const w of E.values()) h.set(w, (h.get(w) || 0) + 1);
+  return h;
+}
+
+// Chỗ trũng đầu tiên sau 1 trong biểu đồ tần suất k-mer; null nếu không có.
+function valley(h) {
+  const top = Math.max(...h.keys()), g = c => h.get(c) || 0;
+  for (let c = 2; c < top; c++) if (g(c) < g(c - 1) && g(c) <= g(c + 1)) return c;
+  return null;
+}
+
+function filterAbundance(E, min) {
+  const F = new Map();
+  for (const [m, w] of E) if (w >= min) F.set(m, w);
+  return F;
+}
+
+// Cắt nhánh cụt ngắn và gộp bong bóng đơn giản, không dùng bộ gen tham chiếu.
+function cleanGraph(E0, maxLen, maxSupport) {
+  const E = new Map(E0);
+  let tips = 0, bubbles = 0;
+  const weight = p => p.reduce((a, e) => a + E.get(e), 0) / p.length;
+  for (let round = 0; round < 6; round++) {
+    let changed = false;
+    for (const rev of [false, true]) {
+      for (const root of [...nodesOf(E)]) {
+        if (outDeg(E, root, rev) < 2) continue;
+        for (const e of outEdges(E, root, rev)) {
+          if (!E.has(e)) continue;
+          const path = walk(E, e, rev), end = head(path[path.length - 1], rev);
+          if (path.length <= maxLen && outDeg(E, end, rev) === 0 && inDeg(E, end, rev) === 1 &&
+              Math.max(...path.map(x => E.get(x))) <= maxSupport) {
+            for (const x of path) E.delete(x);
+            tips++; changed = true;
+          }
+        }
+      }
+    }
+    for (const root of [...nodesOf(E)]) {
+      if (outDeg(E, root) < 2) continue;
+      const paths = outEdges(E, root).map(e => walk(E, e));
+      for (let i = 0; i < paths.length; i++) for (let j = i + 1; j < paths.length; j++) {
+        const L = paths[i], R = paths[j];
+        if (head(L[L.length - 1]) !== head(R[R.length - 1]) || Math.max(L.length, R.length) > maxLen) continue;
+        const a = spell(L), b = spell(R);
+        if (a.length !== b.length) continue;
+        let same = 0;
+        for (let t = 0; t < a.length; t++) if (a[t] === b[t]) same++;
+        if (same / a.length < .9 || !L.concat(R).every(x => E.has(x))) continue;
+        const wl = weight(L), wr = weight(R);
+        const [weak, low, high] = wl < wr ? [L, wl, wr] : [R, wr, wl];
+        if (low <= maxSupport && high >= 3 * low) { for (const x of weak) E.delete(x); bubbles++; changed = true; }
+      }
+    }
+    if (!changed) break;
+  }
+  return { E, tips, bubbles };
+}
+
+// ---------------------------------------------------------------- đánh giá
+// Căn chỉnh không gap trên bộ gen vòng (một chiều, đúng với mô hình đọc ở đây).
+// Tìm vị trí ứng viên bằng các hạt 12-mer, rồi đếm số base khớp; cần ≥95%.
+const SEED = 12;
+function refIndex(ref, circular = true) {
+  const idx = new Map(), ext = circular ? ref + ref.slice(0, SEED - 1) : ref;
+  for (let i = 0; i < (circular ? ref.length : ref.length - SEED + 1); i++) {
+    const s = ext.substr(i, SEED), list = idx.get(s);
+    if (s.includes("N")) continue;
+    if (list) { if (list.length < 16) list.push(i); } else idx.set(s, [i]);
+  }
+  return idx;
+}
+
+function align(seq, ref, idx, circular = true) {
+  const G = ref.length, L = seq.length, votes = new Map();
+  const step = Math.max(1, Math.floor((L - SEED) / 30));
+  for (let o = 0; o + SEED <= L; o += step) {
+    const hits = idx.get(seq.substr(o, SEED));
+    if (!hits || hits.length > 8) continue;
+    for (const p of hits) {
+      const off = circular ? ((p - o) % G + G) % G : p - o;
+      if (!circular && (off < 0 || off + L > G)) continue;
+      votes.set(off, (votes.get(off) || 0) + 1);
+    }
+  }
+  let best = null;
+  for (const [off] of [...votes].sort((a, b) => b[1] - a[1]).slice(0, 4)) {
+    let m = 0;
+    for (let i = 0; i < L; i++) if (seq.charCodeAt(i) === ref.charCodeAt((off + i) % G)) m++;
+    if (!best || m > best.matches) best = { start: off, length: L, matches: m };
+  }
+  return best && best.matches / L >= .95 ? best : null;
+}
+
+function evaluate(contigs, ref, idx, minLen, circular = true) {
+  const G = ref.length, keep = contigs.filter(c => c.seq.length >= minLen).sort((a, b) => b.seq.length - a.seq.length);
+  const lengths = keep.map(c => c.seq.length), total = lengths.reduce((a, b) => a + b, 0);
+  let n50 = 0, cum = 0;
+  for (const l of lengths) { cum += l; if (cum >= total / 2) { n50 = l; break; } }
+  const covered = new Uint8Array(G), arcs = [];
+  let matches = 0, aligned = 0, unaligned = 0;
+  keep.forEach((c, i) => {
+    const a = align(c.seq, ref, idx, circular);
+    if (!a) { unaligned++; return; }
+    for (let t = 0; t < Math.min(a.length, G); t++) covered[(a.start + t) % G] = 1;
+    matches += a.matches; aligned += a.length;
+    arcs.push({ rank: i, start: a.start, length: Math.min(a.length, G), identity: 100 * a.matches / a.length, circular: c.circular });
+  });
+  const cov = covered.reduce((a, b) => a + b, 0);
+  return {
+    contigs: keep.length, raw: contigs.length, n50, total, unaligned,
+    fraction: 100 * cov / G, identity: aligned ? 100 * matches / aligned : null,
+    arcs: arcs.slice(0, 600), lengths: lengths.slice(0, 40)
+  };
+}
+
+// ---------------------------------------------------------------- phần đồ thị để vẽ
+function bfsSample(start, neighbours, limit = 140, pathNodes = []) {
+  limit = Math.max(1, Math.floor(limit));
+  const order = [], seen = new Set();
+  // Reserve a continuous part of the contig before filling the remaining
+  // space with neighbouring branches. A hub must not crowd out the route.
+  const pathBudget = Math.min(limit, Math.max(2, Math.ceil(limit * .65)));
+  for (const node of pathNodes) {
+    if (!seen.has(node)) { seen.add(node); order.push(node); }
+    if (order.length >= pathBudget) break;
+  }
+  if (!order.length) { order.push(start); seen.add(start); }
+  for (let q = 0; q < order.length && order.length < limit; q++)
+    for (const n of neighbours(order[q])) if (!seen.has(n) && order.length < limit) { seen.add(n); order.push(n); }
+  return order;
+}
+
+function visibleRoute(pathNodes, id) {
+  const route = [], routeNodes = [];
+  for (const node of pathNodes) {
+    const index = id.get(node);
+    if (index === undefined) break;
+    if (routeNodes.length) route.push([routeNodes[routeNodes.length - 1], index]);
+    routeNodes.push(index);
+  }
+  return { route, routeNodes };
+}
+
+function dbgView(E, contigs, limit) {
+  const longest = contigs.slice().sort((a, b) => b.seq.length - a.seq.length)[0];
+  const pathNodes = longest && longest.path.length ? [tail(longest.path[0]), ...longest.path.map(e => head(e))] : [];
+  let start = pathNodes.length ? pathNodes[0] : null, bestDeg = -1;
+  if (start === null) for (const n of nodesOf(E)) {
+    const d = inDeg(E, n) + outDeg(E, n);
+    if (d > bestDeg) { bestDeg = d; start = n; }
+  }
+  if (start === null) return null;
+  const nb = x => [...outEdges(E, x).map(e => head(e)), ...outEdges(E, x, true).map(e => head(e, true))];
+  const nodes = bfsSample(start, nb, limit, pathNodes), id = new Map(nodes.map((n, i) => [n, i]));
+  const onPath = new Set(longest ? longest.path : []), edges = [];
+  for (const n of nodes) for (const e of outEdges(E, n)) {
+    const h = head(e);
+    if (id.has(h)) edges.push([id.get(n), id.get(h), E.get(e), onPath.has(e) ? 1 : 0]);
+  }
+  return {
+    labels: nodes, edges, ...visibleRoute(pathNodes, id), contigLength: longest ? longest.seq.length : 0, total: dbgStats(E).nodes,
+    branch: nodes.map(n => inDeg(E, n) > 1 || outDeg(E, n) > 1 ? 1 : 0)
+  };
+}
+
+function overlapView(g, asm, limit) {
+  const n = g.uniq.length, adj = Array.from({ length: n }, () => []);
+  const ind = new Int32Array(n), outd = new Int32Array(n);
+  for (const [u, v] of g.edges) { adj[u].push(v); adj[v].push(u); outd[u]++; ind[v]++; }
+  const longest = asm.contigs.slice().sort((a, b) => b.seq.length - a.seq.length)[0];
+  if (!longest) return null;
+  const pathNodes = longest.circular ? [...longest.nodes, longest.nodes[0]] : longest.nodes;
+  const nodes = bfsSample(longest.nodes[0], x => adj[x], limit, pathNodes), id = new Map(nodes.map((x, i) => [x, i]));
+  const edges = [];
+  for (const [u, v, s] of g.edges) if (id.has(u) && id.has(v))
+    edges.push([id.get(u), id.get(v), s, asm.succ[u] === v ? 1 : 0]);
+  return {
+    labels: nodes.map(x => g.uniq[x]), edges, ...visibleRoute(pathNodes, id), contigLength: longest.seq.length, total: n,
+    branch: nodes.map(x => ind[x] > 1 || outd[x] > 1 ? 1 : 0)
+  };
+}
+
+// ---------------------------------------------------------------- chạy một lượt
+function binDepth(depth, bins) {
+  const G = depth.length, out = [];
+  for (let b = 0; b < bins; b++) {
+    const lo = Math.floor(b * G / bins), hi = Math.max(lo + 1, Math.floor((b + 1) * G / bins));
+    let s = 0, mn = Infinity;
+    for (let i = lo; i < hi; i++) { s += depth[i]; mn = Math.min(mn, depth[i]); }
+    out.push([s / (hi - lo), mn]);
+  }
+  return out;
+}
+
+function runOnce(p, opts, progress) {
+  const say = progress || (() => {});
+  const gen = getGenome(p), ref = gen.seq, G = ref.length, k = p.k;
+  if (k > p.len) throw new Error("k phải nhỏ hơn hoặc bằng độ dài đoạn đọc.");
+  say("Đang mô phỏng đoạn đọc", 0);
+  const circular = gen.circular !== false;
+  const sim = simulate(ref, p.cov, p.len, p.seed, p.err / 100, circular);
+  const idx = refIndex(ref, circular), minLen = Math.min(100, Math.floor(G / 5));
+  const out = { G, genome: gen, reads: sim.reads.length, unique: new Set(sim.reads).size, minLen };
+  let zeroDepth = 0;
+  for (const d of sim.depth) if (!d) zeroDepth++;
+  out.uncovered = 100 * zeroDepth / G;
+  if (opts.full) out.depth = binDepth(sim.depth, 360);
+
+  say("Đang dựng đồ thị De Bruijn", .05);
+  let t0 = performance.now();
+  const { E, obs } = buildDBG(sim.reads, k);
+  const rawContigs = assembleDBG(E, k);
+  const dbgTime = performance.now() - t0;
+  const dbg = { time: dbgTime, obs, distinct: E.size, raw: { stats: dbgStats(E), eval: evaluate(rawContigs, ref, idx, minLen, circular) } };
+  const h = histogram(E);
+  dbg.valley = valley(h);
+  if (opts.full) {
+    const maxC = Math.min(Math.max(...h.keys()), 80), bars = [];
+    for (let c = 1; c <= maxC; c++) bars.push(h.get(c) || 0);
+    let over = 0;
+    for (const [c, v] of h) if (c > maxC) over += v;
+    dbg.hist = { bars, over };
+  }
+  let finalE = E, finalContigs = rawContigs;
+  if (p.filter !== "off" || p.clean) {
+    say("Đang làm sạch đồ thị", .2);
+    t0 = performance.now();
+    if (p.filter !== "off") {
+      const thr = p.filter === "auto" ? dbg.valley : +p.filter;
+      dbg.threshold = thr;
+      if (thr) finalE = filterAbundance(finalE, thr);
+    }
+    if (p.clean) {
+      const c = cleanGraph(finalE, 2 * k, 3);
+      finalE = c.E; dbg.tips = c.tips; dbg.bubbles = c.bubbles;
+    }
+    finalContigs = assembleDBG(finalE, k);
+    dbg.cleanTime = performance.now() - t0;
+    dbg.clean = { stats: dbgStats(finalE), eval: evaluate(finalContigs, ref, idx, minLen, circular) };
+  }
+  if (opts.full) {
+    dbg.view = dbgView(finalE, finalContigs, opts.limit);
+    if (finalE !== E) dbg.rawView = dbgView(E, rawContigs, opts.limit);
+  }
+  out.dbg = dbg;
+
+  if (p.overlap && sim.reads.length > 4000) out.overlapSkipped = "Không chạy chồng lấp vì có hơn 4.000 đoạn đọc; giảm độ phủ hoặc tăng độ dài đoạn đọc để so sánh hai thuật toán.";
+  if (p.overlap && !out.overlapSkipped) {
+    say("Đang so từng cặp đoạn đọc", .3);
+    t0 = performance.now();
+    const g = buildOverlap(sim.reads, p.minOv, f => say("Đang so từng cặp đoạn đọc", .3 + .65 * f));
+    const asm = assembleOverlap(g);
+    const time = performance.now() - t0;
+    out.ov = { time, pairs: g.pairs, stats: overlapStats(g), eval: evaluate(asm.contigs, ref, idx, minLen, circular) };
+    if (opts.full && asm.contigs.length) out.ov.view = overlapView(g, asm, opts.limit);
+  }
+  say("Xong", 1);
+  return out;
+}
+
+if (typeof module !== "undefined") module.exports = { runOnce, simulate, buildDBG, assembleDBG, cleanGraph, valley, histogram, getGenome, setPhix: s => { PHIX = s; } };
+
+self.onmessage = e => {
+  const m = e.data;
+  try {
+    if (m.type === "run") {
+      const data = runOnce(m.p, { full: true, limit: 140 }, (text, frac) => self.postMessage({ type: "progress", id: m.id, text, frac }));
+      self.postMessage({ type: "result", id: m.id, data });
+    } else if (m.type === "sweep") {
+      const genomeLength = getGenome(m.p).seq.length;
+      m.values.forEach((v, i) => {
+        const p = Object.assign({}, m.p, { [m.param]: v });
+        if (p.k > p.len || p.len > genomeLength || (p.overlap && p.minOv > p.len)) { self.postMessage({ type: "point", id: m.id, i, v, skip: true }); return; }
+        const r = runOnce(p, { full: false });
+        const pick = x => x && { contigs: x.eval.contigs, n50: x.eval.n50, fraction: x.eval.fraction, branching: x.stats.branching };
+        self.postMessage({ type: "point", id: m.id, i, v,
+          dbg: Object.assign(pick(r.dbg.clean || r.dbg.raw), { time: r.dbg.time + (r.dbg.cleanTime || 0) }),
+          ov: r.ov && Object.assign(pick(r.ov), { time: r.ov.time }) });
+      });
+      self.postMessage({ type: "sweepDone", id: m.id });
+    }
+  } catch (err) { self.postMessage({ type: "error", id: m.id, msg: String(err && err.message || err) }); }
+};
+</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
+const css = n => { probe.style.color = `var(${n})`; return getComputedStyle(probe).color; };
+const PHIX_HEAD = "GAGTTTTATCGCTTCCATGACGCAGAAGTTAACACTTTCGGATATTTCTGATGAGTCGAAAAATTATCTTGATAAAGCAGGAATTACTACTGCTTGTTTACGAATTAAATCGAAGTGGACTGCTGGCGGAAAATGAGAAAATTCGACCTATCCTTGCGCAGCTCGAGAAGCTCTTACTTTGCGACCTTTCGCCATCAACTAACGATTCTGTCAAAAACTGACGCGTTGGATGAGGAGAAGTGGCTTAATATGCTTGGCAC";
+$("strip").innerHTML = PHIX_HEAD.split("").map(b => `<b style="color:${{ A: "#5fd08a", C: "#f0b35a", G: "#7aa6ff", T: "#ff7d96" }[b]}">${b}</b>`).join("");
+
+const GENES = [["A", 3981, 136, 0], ["C", 133, 393, 0], ["D", 390, 848, 0], ["J", 848, 964, 0], ["F", 1001, 2284, 0], ["G", 2395, 2922, 0], ["H", 2931, 3917, 0], ["B", 5075, 51, 1], ["K", 51, 221, 1], ["E", 568, 843, 1]];
+const DEFAULT = { genome: "phix", custom: "", len: 100, cov: 30, err: 0, k: 31, minOv: 31, seed: 42, filter: "off", clean: false, overlap: true };
+const FIELDS = ["genome", "custom", "len", "cov", "err", "k", "minOv", "seed", "filter", "clean", "overlap"];
+
+function setForm(p) {
+  for (const f of FIELDS) { const el = $(f); if (el.type === "checkbox") el.checked = !!p[f]; else el.value = p[f]; }
+  syncLabels();
+}
+function getForm() {
+  const p = {};
+  for (const f of FIELDS) { const el = $(f); p[f] = el.type === "checkbox" ? el.checked : (["genome", "custom", "filter"].includes(f) ? el.value : +el.value); }
+  p.custom = p.custom.toUpperCase().replace(/\s/g, "");
+  return p;
+}
+function genomeLen(p) {
+  const record = typeof GENOME_LIBRARY !== "undefined" && GENOME_LIBRARY[p.genome];
+  return record ? record.length : p.genome === "phix" ? 5386 : p.genome === "phix1000" ? 1000 : p.genome === "repeat" ? 2000 : p.custom.length;
+}
+function syncLabels() {
+  const p = getForm();
+  $("lenO").textContent = p.len + " nt"; $("covO").textContent = p.cov + "x"; $("errO").textContent = fmt(p.err, 2) + "%";
+  $("kO").textContent = p.k; $("minOvO").textContent = p.minOv + " nt";
+  $("customBox").hidden = p.genome !== "custom";
+  const G = genomeLen(p), n = Math.max(1, Math.round(G * p.cov / Math.min(p.len, G || 1)));
+  $("readsNote").textContent = G ? `${fmt(n)} đoạn đọc${p.overlap ? (n > 4000 ? "; chỉ chạy De Bruijn khi hơn 4.000 đoạn đọc." : `, khoảng ${fmt(n * (n - 1))} cặp cần so`) : "; chạy De Bruijn."}` : "";
+  const record = GENOME_LIBRARY[p.genome];
+  $("genomeNote").innerHTML = record ? `${record.excerpt ? `Đoạn trích ${fmt(record.start)}–${fmt(record.end)}; tham chiếu dài ${fmt(record.referenceLength)} nt. ` : "Tham chiếu đầy đủ. "}${record.topology === "circular" ? "ADN vòng." : "ADN thẳng."}${record.ambiguous ? ` Có ${record.ambiguous} base N chưa xác định; không sinh đoạn đọc đi qua N.` : ""} <a href="${esc(record.recordUrl)}" target="_blank" rel="noopener noreferrer">${esc(record.accession)} · NCBI ↗</a>` : "";
+}
+
+const worker = new Worker(URL.createObjectURL(new Blob([`const GENOME_LIBRARY = ${JSON.stringify(GENOME_LIBRARY)};\n`, $("engine").textContent], { type: "text/javascript" })));
+let runId = 0, last = null, sweepState = null, lastParams = null;
+worker.onmessage = e => {
+  const m = e.data;
+  if (m.type === "progress" && m.id === runId) { $("status").textContent = m.text + "…"; $("bar").style.width = (m.frac * 100) + "%"; }
+  if (m.type === "result" && m.id === runId) { last = m.data; last.params = lastParams; $("run").disabled = false; $("status").textContent = "Xong."; render(); }
+  if (m.type === "error") { $("run").disabled = false; $("sweepBtn").disabled = false; $("formError").textContent = m.msg; $("status").textContent = ""; }
+  if (m.type === "point" && sweepState && m.id === sweepState.id) { sweepState.points[m.i] = m; $("sweepStatus").textContent = `${m.i + 1}/${sweepState.values.length}`; drawSweep(); }
+  if (m.type === "sweepDone" && sweepState && m.id === sweepState.id) { $("sweepBtn").disabled = false; $("sweepStatus").textContent = "Xong."; }
+};
+
+function validate(p) {
+  const G = genomeLen(p);
+  if (p.genome === "custom" && (G < 200 || G > 20000)) return "Trình tự tự nhập cần dài 200 đến 20.000 nt và chỉ gồm A, C, G, T.";
+  if (p.genome === "custom" && /[^ACGT]/.test(p.custom)) return "Trình tự chỉ được chứa A, C, G, T và khoảng trắng. Hãy kiểm tra các ký tự khác trước khi chạy.";
+  if (!Number.isInteger(p.seed) || p.seed < 0 || p.seed > 999999) return "Seed phải là số nguyên từ 0 đến 999999.";
+  if (p.k > p.len) return "k phải nhỏ hơn hoặc bằng độ dài đoạn đọc.";
+  if (p.overlap && p.minOv > p.len) return "Chồng lấp tối thiểu phải nhỏ hơn hoặc bằng độ dài đoạn đọc.";
+  if (p.len > G) return "Đoạn đọc dài hơn bộ gen.";
+  return "";
+}
+function run() {
+  const p = getForm(), bad = validate(p);
+  $("formError").textContent = bad;
+  if (bad) return;
+  setMobileControls(false);
+  try { localStorage.setItem("asm-params", JSON.stringify(p)); } catch (e) {}
+  lastParams = p; runId++; $("run").disabled = true; $("bar").style.width = "0";
+  worker.postMessage({ type: "run", id: runId, p });
+}
+
+// ------------------------------------------------------------ vòng bộ gen
+function arcPath(cx, cy, r0, r1, a0, a1) {
+  if (a1 - a0 > 1.9 * Math.PI) { const m = (a0 + a1) / 2; return arcPath(cx, cy, r0, r1, a0, m) + arcPath(cx, cy, r0, r1, m, a1); }
+  const big = a1 - a0 > Math.PI ? 1 : 0, P = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)].map(v => v.toFixed(1)).join(" ");
+  return `M${P(r1, a0)}A${r1} ${r1} 0 ${big} 1 ${P(r1, a1)}L${P(r0, a1)}A${r0} ${r0} 0 ${big} 0 ${P(r0, a0)}Z`;
+}
+function drawRing() {
+  const s = $("ring"), W = s.clientWidth, H = s.clientHeight;
+  if (!last || !W) return;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 22, G = last.G, ang = pos => 2 * Math.PI * pos / G;
+  const tr = { gene: [R * .9, R], depth: [R * .66, R * .86], dbg: [R * .56, R * .63], ov: [R * .46, R * .53] };
+  let h = "";
+  h += `<circle cx="${cx}" cy="${cy}" r="${tr.depth[0]}" fill="none" stroke="var(--line)"/>`;
+  if (last.genome.genes) {
+    for (const [g, a, b, lane] of GENES) {
+      const end = b < a ? b + G : b, r0 = tr.gene[0] + lane * R * .05, r1 = r0 + R * .045;
+      h += `<path d="${arcPath(cx, cy, r0, r1, ang(a - 1), ang(end))}" fill="var(--mute)" opacity="${lane ? .45 : .75}"/>`;
+      const mid = ang((a - 1 + end) / 2), rr = tr.gene[1] + 12;
+      h += `<text x="${cx + rr * Math.sin(mid)}" y="${cy - rr * Math.cos(mid) + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${g}</text>`;
+    }
+  }
+  if (last.genome.repeats) for (const a of last.genome.repeats)
+    h += `<path d="${arcPath(cx, cy, tr.gene[0], tr.gene[0] + R * .07, ang(a), ang(a + last.genome.repLen))}" fill="var(--bad)"/>`;
+  const dep = last.depth, maxD = Math.max(...dep.map(d => d[0]), 1), n = dep.length;
+  dep.forEach(([d, mn], i) => {
+    const r1 = tr.depth[0] + (tr.depth[1] - tr.depth[0]) * d / maxD;
+    h += `<path d="${arcPath(cx, cy, tr.depth[0], Math.max(r1, tr.depth[0] + .5), 2 * Math.PI * i / n, 2 * Math.PI * (i + 1) / n)}" fill="${mn === 0 ? "var(--bad)" : "var(--mute)"}" opacity="${mn === 0 ? .9 : .38}"/>`;
+  });
+  const arcs = (ev, [r0, r1], col) => {
+    h += `<circle cx="${cx}" cy="${cy}" r="${(r0 + r1) / 2}" fill="none" stroke="var(--line)" stroke-width="${r1 - r0}" opacity=".5"/>`;
+    ev.arcs.slice().sort((a, b) => b.length - a.length).forEach((a, i) => {
+      const gap = ev.arcs.length > 1 ? Math.min(.012, ang(a.length) * .1) : 0;
+      h += `<path d="${arcPath(cx, cy, r0, r1, ang(a.start) + gap, ang(a.start + a.length) - gap)}" fill="${col}" opacity="${i % 2 ? .7 : 1}"><title>Contig ${fmt(a.length)} nt, vị trí ${fmt(a.start + 1)}, đồng nhất ${fmt(a.identity, 1)}%</title></path>`;
+    });
+  };
+  const dfin = last.dbg.clean || last.dbg.raw;
+  arcs(dfin.eval, tr.dbg, "var(--dbg)");
+  if (last.ov) arcs(last.ov.eval, tr.ov, "var(--ov)");
+  h += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="${Math.max(14, R * .085)}" font-weight="700" fill="var(--ink)">${fmt(G)} nt</text>`;
+  h += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="14" fill="var(--mute)">${esc(last.genome.name.split(" (")[0])}</text>`;
+  s.innerHTML = h;
+  $("keys").innerHTML = [
+    last.genome.genes ? `<span><i style="background:var(--mute)"></i>Gen A–K</span>` : last.genome.repeats ? `<span><i style="background:var(--bad)"></i>Đoạn lặp</span>` : "",
+    `<span><i style="background:var(--mute);opacity:.5"></i>Độ sâu đọc</span>`,
+    last.uncovered > 0 ? `<span><i style="background:var(--bad)"></i>Chỗ không có đoạn đọc nào (${fmt(last.uncovered, 1)}%)</span>` : "",
+    `<span><i style="background:var(--dbg)"></i>Contig De Bruijn</span>`,
+    last.ov ? `<span><i style="background:var(--ov)"></i>Contig chồng lấp</span>` : ""].join("");
+}
+const roRing = new ResizeObserver(drawRing); roRing.observe($("ring"));
+
+// ------------------------------------------------------------ bảng số liệu
+function render() {
+  const d = last.dbg, cols = [["De Bruijn" + (d.clean ? " (thô)" : ""), d.raw, d.time, "dbg"]];
+  if (d.clean) cols.push(["De Bruijn (sau làm sạch)", d.clean, d.time + d.cleanTime, "dbg"]);
+  if (last.ov) cols.push(["Chồng lấp", last.ov, last.ov.time, "ov"]);
+  const rows = [
+    ["Thời gian chạy", c => fmt(c[2], c[2] < 10 ? 1 : 0) + " ms"],
+    ["Số đỉnh", c => fmt(c[1].stats.nodes)], ["Số cạnh", c => fmt(c[1].stats.edges)],
+    ["Đỉnh rẽ nhánh", c => fmt(c[1].stats.branching)], ["Thành phần liên thông", c => fmt(c[1].stats.components)],
+    ["Số contig", c => fmt(c[1].eval.contigs)], ["N50", c => fmt(c[1].eval.n50) + " nt"],
+    ["Phủ bộ gen", c => fmt(c[1].eval.fraction, 1) + "%"], ["Độ đồng nhất", c => c[1].eval.identity == null ? "–" : fmt(c[1].eval.identity, 1) + "%"]];
+  $("tbl").innerHTML = `<thead><tr><th></th>${cols.map(c => `<th class="${c[3]}">${esc(c[0])}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(([name, f], ri) => `<tr><td>${name}</td>${cols.map(c => `<td class="num${ri === 7 ? " hi" : ""}">${f(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  const fin = d.clean || d.raw;
+  $("minLenStat").textContent = fmt(last.minLen);
+  const finalTime = d.time + (d.cleanTime || 0);
+  let find = `De Bruijn ráp được ${fmt(fin.eval.contigs)} contig, phủ ${fmt(fin.eval.fraction, 1)}% bộ gen`;
+  if (last.ov) find += last.ov.time > finalTime ? `, nhanh hơn chồng lấp ${fmt(last.ov.time / Math.max(finalTime, .1), 1)} lần.` : `; chồng lấp chạy nhanh hơn ở độ phủ này.`;
+  else find += ".";
+  $("find").textContent = find;
+  const info = [`${fmt(last.reads)} đoạn đọc (${fmt(last.unique)} đoạn khác nhau)`, `${fmt(d.obs)} k-mer quan sát được, ${fmt(d.distinct)} k-mer khác nhau`];
+  if (last.ov) info.push(`${fmt(last.ov.pairs)} cặp đoạn đọc đã so`);
+  if (d.threshold !== undefined) info.push(d.threshold ? `ngưỡng lọc: bỏ k-mer gặp dưới ${d.threshold} lần` : "không tìm thấy chỗ trũng nên không lọc");
+  if (d.tips !== undefined) info.push(`cắt ${fmt(d.tips)} nhánh cụt, gộp ${fmt(d.bubbles)} bong bóng`);
+  $("readInfo").textContent = info.join("; ") + ".";
+  if (last.overlapSkipped) $("readInfo").textContent += " " + last.overlapSkipped;
+  drawRing(); setupGraph(); drawHist();
+}
+
+// ------------------------------------------------------------ đồ thị
+let gview = null, gkey = "dbg", layout = null, walkT = null, walkFrame = 0;
+function setupGraph() {
+  if (walkFrame) cancelAnimationFrame(walkFrame);
+  walkFrame = 0;
+  const views = [["dbg", last.dbg.rawView ? "De Bruijn sau làm sạch" : "De Bruijn", last.dbg.view], ["dbgRaw", "De Bruijn trước làm sạch", last.dbg.rawView], ["ov", "Chồng lấp", last.ov && last.ov.view]];
+  if (!views.find(v => v[0] === gkey && v[2])) gkey = "dbg";
+  $("gtabs").innerHTML = views.filter(v => v[0] !== "dbgRaw" || v[2]).map(v => `<button type="button" data-k="${v[0]}" aria-pressed="${v[0] === gkey}" ${v[2] ? "" : "disabled"}>${v[1]}</button>`).join("");
+  gview = views.find(v => v[0] === gkey)[2];
+  $("walkBtn").disabled = !gview || !gview.routeNodes.length;
+  layout = gview ? forceLayout(gview) : null; walkT = null; drawGraph();
+}
+function forceLayout(v) {
+  const n = v.labels.length, rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7);
+  if (n < 2) return Array.from({ length: n }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }));
+  const P = v.labels.map((_, i) => ({ x: Math.cos(i * .5) * (1 + i * .02) + rnd() * .1, y: Math.sin(i * .5) * (1 + i * .02) + rnd() * .1, vx: 0, vy: 0 }));
+  const degree = new Float64Array(n);
+  for (const [i, j] of v.edges) { degree[i]++; degree[j]++; }
+  for (let it = 0; it < 320; it++) {
+    const maxStep = .15 * (1 - it / 320) + .005;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const a = P[i], b = P[j]; let dx = a.x - b.x, dy = a.y - b.y; const d2 = dx * dx + dy * dy + .01, f = .02 / d2;
+      a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+    }
+    for (const [i, j] of v.edges) {
+      // Dense overlap graphs can have dozens of springs pulling each node.
+      // Normalize their combined pull so high degree cannot amplify velocity.
+      const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) + 1e-6;
+      const f = (d - .12) * .25 / Math.max(1, Math.sqrt(degree[i] * degree[j]));
+      a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f;
+    }
+    for (const p of P) {
+      p.vx = (p.vx - p.x * .01) * .5; p.vy = (p.vy - p.y * .01) * .5;
+      const speed = Math.hypot(p.vx, p.vy);
+      if (speed > maxStep) { p.vx *= maxStep / speed; p.vy *= maxStep / speed; }
+      p.x += p.vx; p.y += p.vy;
+    }
+  }
+  return P;
+}
+function drawGraph(progress) {
+  const cv = $("gcv"), W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1;
+  if (!W) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!gview || !layout || !layout.length) { g.fillStyle = css("--mute"); g.font = "15px 'Be Vietnam Pro'"; g.fillText("Chưa có đồ thị để vẽ.", 16, 30); return; }
+  const xs = layout.map(p => p.x), ys = layout.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((W - 40) / (x1 - x0 || 1), (H - 40) / (y1 - y0 || 1));
+  const X = p => 20 + (p.x - x0) * sc + (W - 40 - (x1 - x0) * sc) / 2, Y = p => 20 + (p.y - y0) * sc + (H - 40 - (y1 - y0) * sc) / 2;
+  gview.px = layout.map(p => [X(p), Y(p)]);
+  const col = gkey === "ov" ? css("--ov") : css("--dbg"), maxW = Math.max(...gview.edges.map(e => e[2]), 1);
+  g.lineCap = "round";
+  for (const [i, j, w, chosen] of gview.edges) {
+    g.strokeStyle = chosen ? col : css("--mute"); g.globalAlpha = chosen ? .55 : (gkey === "ov" ? .12 : .35);
+    g.lineWidth = gkey === "ov" ? (chosen ? 2 : 1) : .8 + 2.2 * w / maxW;
+    g.beginPath(); g.moveTo(...gview.px[i]); g.lineTo(...gview.px[j]); g.stroke();
+  }
+  g.globalAlpha = 1;
+  gview.px.forEach(([x, y], i) => {
+    g.beginPath(); g.arc(x, y, gview.branch[i] ? 5.5 : 3.5, 0, 7);
+    g.fillStyle = gview.branch[i] ? css("--bad") : col; g.fill();
+    g.lineWidth = 1.5; g.strokeStyle = css("--bg"); g.stroke();
+  });
+  if (progress != null && gview.routeNodes.length) {
+    const upto = Math.floor(progress * gview.route.length), ink = css("--ink");
+    g.strokeStyle = ink; g.lineWidth = 4;
+    g.beginPath();
+    for (let t = 0; t < upto; t++) { const [a, b] = gview.route[t]; g.moveTo(...gview.px[a]); g.lineTo(...gview.px[b]); }
+    g.stroke();
+    {
+      const p = gview.px[gview.routeNodes[upto]];
+      g.beginPath(); g.arc(p[0], p[1], 8, 0, 7); g.fillStyle = css("--bg"); g.fill();
+      g.lineWidth = 3; g.strokeStyle = ink; g.stroke();
+    }
+  }
+  const nb = gview.branch.reduce((a, b) => a + b, 0);
+  const contigNote = gview.contigLength ? ` Contig dài nhất: ${fmt(gview.contigLength)} nt${gview.contigLength < last.minLen ? ` (ngắn hơn ngưỡng thống kê ${last.minLen} nt)` : ""}.` : "";
+  $("gnote").textContent = `${fmt(gview.labels.length)} trên ${fmt(gview.total)} đỉnh, ${fmt(nb)} đỉnh rẽ nhánh trong phần này.` + contigNote +
+    (progress != null ? (gview.route.length ? ` Đang tô sáng ${fmt(gview.route.length)} cạnh liên tiếp của contig.` : " Contig gồm một đỉnh; đỉnh này đang được tô sáng.") :
+      (gkey === "ov" ? " Cạnh đậm là chồng lấp được chọn tham lam." : " Cạnh càng dày, k-mer càng được đọc nhiều lần."));
+}
+const roG = new ResizeObserver(() => drawGraph(walkT)); roG.observe($("gcv"));
+$("gtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; gkey = b.dataset.k; setupGraph(); });
+$("walkBtn").addEventListener("click", () => {
+  if (!gview || !gview.routeNodes.length) return;
+  if (walkFrame) cancelAnimationFrame(walkFrame);
+  const activeView = gview;
+  const t0 = performance.now(), dur = Math.min(6000, 1500 + gview.route.length * 25);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const step = now => {
+    if (gview !== activeView) return;
+    walkT = reduce ? 1 : Math.min(1, (now - t0) / dur); drawGraph(walkT);
+    walkFrame = walkT < 1 ? requestAnimationFrame(step) : 0;
+  };
+  walkFrame = requestAnimationFrame(step);
+});
+$("gcv").addEventListener("mousemove", e => {
+  const tip = $("gtip");
+  if (!gview || !gview.px) return;
+  const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = -1, bd = 144;
+  gview.px.forEach(([px, py], i) => { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = i; } });
+  if (best < 0) { tip.style.display = "none"; return; }
+  const lab = gview.labels[best];
+  tip.textContent = (gkey === "ov" ? "Đoạn đọc: " : "Đỉnh (k−1)-mer: ") + (lab.length > 60 ? lab.slice(0, 60) + "…" : lab) + (gview.branch[best] ? " (rẽ nhánh)" : "");
+  tip.style.display = "block"; tip.style.left = Math.min(x + 12, r.width - 300) + "px"; tip.style.top = (y + 12) + "px";
+});
+$("gcv").addEventListener("mouseleave", () => { $("gtip").style.display = "none"; });
+
+// ------------------------------------------------------------ biểu đồ k-mer
+function drawHist() {
+  const s = $("hsv"), W = s.clientWidth, H = s.clientHeight;
+  if (!last || !W) return;
+  const bars = last.dbg.hist.bars, n = bars.length, thr = last.dbg.threshold || (last.params.err > 0 ? last.dbg.valley : null);
+  const m = { l: 56, r: 14, t: 14, b: 40 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const top = Math.max(...bars, 1), ly = v => v > 0 ? m.t + ih - ih * Math.log10(v + 1) / Math.log10(top + 1) : m.t + ih;
+  const bw = iw / n;
+  let h = "";
+  for (let e = 0; 10 ** e <= top; e++) { const y = ly(10 ** e); h += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${fmt(10 ** e)}</text>`; }
+  bars.forEach((v, i) => {
+    if (!v) return;
+    const c = i + 1, y = ly(v), cut = last.dbg.threshold && c < last.dbg.threshold;
+    h += `<rect x="${m.l + i * bw + 1}" y="${y}" width="${Math.max(1, bw - 2)}" height="${m.t + ih - y}" rx="${Math.min(3, bw / 4)}" fill="${cut ? "var(--bad)" : "var(--dbg)"}" data-c="${c}" data-v="${v}"/>`;
+  });
+  const every = W < 520 ? 10 : 5;
+  for (let c = 1; c <= n; c++) if (c === 1 || c % every === 0) h += `<text x="${m.l + (c - .5) * bw}" y="${H - m.b + 18}" text-anchor="middle" font-size="13" fill="var(--mute)">${c}</text>`;
+  h += `<text x="${m.l + iw / 2}" y="${H - 4}" text-anchor="middle" font-size="13" fill="var(--mute)">số lần một k-mer xuất hiện${last.dbg.hist.over ? `; thêm ${fmt(last.dbg.hist.over)} k-mer gặp hơn ${n} lần` : ""}</text>`;
+  if (thr) { const x = m.l + (thr - 1) * bw; h += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${x + 6}" y="${m.t + 14}" font-size="13" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">chỗ trũng: ${thr}</text>`; }
+  s.innerHTML = h;
+}
+const roH = new ResizeObserver(drawHist); roH.observe($("hsv"));
+$("hsv").addEventListener("mousemove", e => {
+  const t = e.target, tip = $("htip");
+  if (!t.dataset || !t.dataset.c) { tip.style.display = "none"; return; }
+  const r = $("hfig").getBoundingClientRect();
+  tip.textContent = `${fmt(+t.dataset.v)} k-mer gặp đúng ${t.dataset.c} lần`;
+  tip.style.display = "block"; tip.style.left = Math.min(e.clientX - r.left + 10, r.width - 200) + "px"; tip.style.top = (e.clientY - r.top - 34) + "px";
+});
+$("hsv").addEventListener("mouseleave", () => { $("htip").style.display = "none"; });
+
+// ------------------------------------------------------------ quét tham số
+const SWEEP = { k: [5, 9, 13, 17, 21, 25, 31, 41, 51, 61, 71, 81, 91], cov: [1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 60], err: [0, .25, .5, 1, 1.5, 2, 3, 4, 5], len: [50, 75, 100, 125, 150, 200, 250] };
+const UNIT = { k: "", cov: "x", err: "%", len: " nt" };
+const METRICS = [["contigs", "Số contig", v => fmt(v)], ["n50", "N50 (nt)", v => fmt(v)], ["fraction", "Phủ bộ gen (%)", v => fmt(v, 1)], ["time", "Thời gian (ms)", v => fmt(v, v < 10 ? 1 : 0)]];
+function startSweep(withOverlap) {
+  const p = getForm(), param = $("sweepP").value;
+  if (withOverlap === false) p.overlap = false;
+  const fixed = Object.assign({}, p);
+  if (param === "k") fixed.k = Math.min(p.k, p.len);
+  if (param === "len") fixed.len = Math.min(genomeLen(p), Math.max(p.len, p.k, p.overlap ? p.minOv : 0));
+  const bad = validate(fixed);
+  $("formError").textContent = bad;
+  if (bad) return;
+  sweepState = { id: 100000 + Date.now() % 100000, param, values: SWEEP[param], points: [], overlap: p.overlap };
+  $("sweepBtn").disabled = true; $("sweepStatus").textContent = "Đang chạy…";
+  const record = typeof GENOME_LIBRARY !== "undefined" && GENOME_LIBRARY[p.genome];
+  const name = record ? `${record.name} (${fmt(record.length)} nt${record.excerpt ? ", đoạn trích" : ""})` : { phix: "φX174", phix1000: "1.000 nt đầu của φX174", repeat: "bộ gen có đoạn lặp", custom: "trình tự tự nhập" }[p.genome];
+  const description = { k: `độ phủ ${p.cov}x, đoạn đọc ${p.len} nt, lỗi ${fmt(p.err, 2)}%`, cov: `k = ${p.k}, đoạn đọc ${p.len} nt, lỗi ${fmt(p.err, 2)}%`, err: `k = ${p.k}, độ phủ ${p.cov}x, đoạn đọc ${p.len} nt`, len: `k = ${p.k}, độ phủ ${p.cov}x, lỗi ${fmt(p.err, 2)}%` }[param];
+  $("sweepDesc").textContent = `Quét trên ${name}; giữ cố định ${description}${p.filter !== "off" || p.clean ? ", có làm sạch đồ thị" : ""}${p.overlap ? "" : "; không chạy đồ thị chồng lấp"}.`;
+  worker.postMessage({ type: "sweep", id: sweepState.id, param, values: SWEEP[param], p });
+  drawSweep();
+}
+function drawSweep() {
+  const box = $("multi");
+  if (!sweepState) return;
+  if (box.children.length !== METRICS.length) box.innerHTML = METRICS.map(m => `<div><h3>${m[1]}</h3><div class="fig sweep-figure"><svg role="img" aria-label="${m[1]} theo tham số quét"></svg></div></div>`).join("");
+  const pts = sweepState.points.filter(p => p && !p.skip), vals = sweepState.values, param = sweepState.param;
+  METRICS.forEach(([key, , f], mi) => {
+    const s = box.children[mi].querySelector("svg"), W = s.clientWidth, H = s.clientHeight;
+    if (!W) return;
+    const m = { l: 52, r: 12, t: 10, b: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const ys = pts.flatMap(p => [p.dbg[key], p.ov ? p.ov[key] : null]).filter(v => v != null);
+    const top = Math.max(...ys, key === "fraction" ? 100 : 1) * 1.05;
+    const X = i => m.l + iw * i / Math.max(1, vals.length - 1), Y = v => m.t + ih - ih * v / top;
+    let h = `<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--line)"/>`;
+    for (const v of [0, top / 2 / 1.05, top / 1.05]) h += `<text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${f(v)}</text>`;
+    vals.forEach((v, i) => { if (W >= 520 || i % 2 === 0) h += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="13" fill="var(--mute)">${String(v).replace(".", ",")}${UNIT[param]}</text>`; });
+    for (const [alg, color] of [["ov", "var(--ov)"], ["dbg", "var(--dbg)"]]) {
+      const line = pts.filter(p => p[alg]).map(p => [X(p.i), Y(p[alg][key]), p]);
+      if (!line.length) continue;
+      h += `<polyline points="${line.map(q => q[0] + "," + q[1]).join(" ")}" fill="none" stroke="${color}" stroke-width="2"/>`;
+      h += line.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${color}" stroke="var(--bg)" stroke-width="2"><title>${alg === "ov" ? "Chồng lấp" : "De Bruijn"}, ${String(q[2].v).replace(".", ",")}${UNIT[param]}: ${f(q[2][alg][key])}</title></circle>`).join("");
+    }
+    s.innerHTML = h;
+  });
+}
+const roS = new ResizeObserver(drawSweep); roS.observe($("multi"));
+$("sweepBtn").addEventListener("click", () => startSweep());
+
+// ------------------------------------------------------------ khởi động
+const mobileQuery = matchMedia("(max-width: 760px)");
+function setMobileControls(open) {
+  const wasOpen = $("appShell").dataset.controlsOpen === "true";
+  const visible = Boolean(open && mobileQuery.matches);
+  $("appShell").dataset.controlsOpen = String(visible);
+  $("openParameters").setAttribute("aria-expanded", String(visible));
+  $("workspace").inert = visible;
+  if (visible) $("parameterTabs").querySelector('[aria-selected="true"]').focus();
+  else if (wasOpen && mobileQuery.matches) $("openParameters").focus();
+}
+$("openParameters").addEventListener("click", () => setMobileControls($("appShell").dataset.controlsOpen !== "true"));
+$("closeParameters").addEventListener("click", () => setMobileControls(false));
+mobileQuery.addEventListener("change", () => setMobileControls(false));
+document.addEventListener("keydown", event => { if (event.key === "Escape") setMobileControls(false); });
+GenomeTabs.initTabs($("parameterTabs"));
+GenomeTabs.initTabs($("workspaceTabs"), panel => {
+  if (panel !== "graphPanel" && walkFrame) { cancelAnimationFrame(walkFrame); walkFrame = 0; }
+  requestAnimationFrame(() => {
+    if (panel === "overviewPanel") drawRing();
+    if (panel === "graphPanel") drawGraph(walkT);
+    if (panel === "kmersPanel") drawHist();
+    if (panel === "sweepPanel") drawSweep();
+  });
+});
+$("ctl").addEventListener("input", syncLabels);
+$("ctl").addEventListener("submit", e => { e.preventDefault(); run(); });
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem("asm-params") || "null"); } catch (e) {}
+setForm(Object.assign({}, DEFAULT, saved || {}));
+run();
+$("sweepP").value = "k";
+if (genomeLen(getForm()) <= 20000) startSweep(false);
+}
+</script>
+</body>
+</html>

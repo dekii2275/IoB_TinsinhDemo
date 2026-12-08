@@ -1,0 +1,32 @@
+[
+ {
+  "t": 0.0,
+  "name": "whoosh_soft",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 4.2,
+  "name": "ding",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 7.6,
+  "name": "chord_soft",
+  "gain": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 7.6,
+  "name": "whoosh",
+  "gain": 0.8,
+  "pan": 0.0
+ },
+ {
+  "t": 10.8,
+  "name": "pop",
+  "gain": 1.0,
+  "pan": 0.0
+ }
+]

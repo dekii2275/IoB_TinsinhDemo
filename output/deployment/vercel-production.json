@@ -1,0 +1,42 @@
+{
+  "url": "https://iob-tinsinh-demo.vercel.app/",
+  "target": "production",
+  "status": "READY",
+  "plan": "hobby",
+  "project": "iob-tinsinh-demo",
+  "projectId": "prj_LAwlppNdEOSA4T5YfCOYU7IMx3L2",
+  "deploymentId": "dpl_4WcdixKLqgL8LQE2S3qQquBkgCah",
+  "source": "tested local working tree",
+  "baseCommit": "6c235f0",
+  "public_without_authentication": true,
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 64801,
+      "sha256": "c98246cdd6ed9826a6cf9f9f5f9f9b8f41cefbfe859029d0c856abeab7fd47c1"
+    },
+    {
+      "file": "workspace.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 9872,
+      "sha256": "ae3fa3f1fc58b95c051dda5c8ed188581c3eb924956552ad4acbfacc7a4fd259"
+    },
+    {
+      "file": "tabs.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 1850,
+      "sha256": "007c141294ecf671e700d573c72d787a642d69da5b35969ad984429470b493ad"
+    },
+    {
+      "file": "genomes.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 368406,
+      "sha256": "a1af503e89a867e10b5db6c7a855f6339c90723d4c4545140048ff169dc697d9"
+    }
+  ]
+}

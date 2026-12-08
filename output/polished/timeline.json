@@ -1,0 +1,92 @@
+[
+  {
+    "scene": 1,
+    "title": "φX174: BỘ GEN ADN ĐẦU TIÊN",
+    "start": 0.0,
+    "duration": 39,
+    "speech_seconds": 31.2,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 2,
+    "title": "GIẢI TRÌNH TỰ: TỪ ADN ĐẾN ĐOẠN ĐỌC",
+    "start": 39.0,
+    "duration": 42,
+    "speech_seconds": 37.92,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 3,
+    "title": "THUẬT TOÁN 1: ĐỒ THỊ CHỒNG LẤP",
+    "start": 81.0,
+    "duration": 30,
+    "speech_seconds": 25.944,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 4,
+    "title": "THUẬT TOÁN 2: ĐỒ THỊ DE BRUIJN",
+    "start": 111.0,
+    "duration": 33,
+    "speech_seconds": 29.304,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 5,
+    "title": "SO SÁNH THỜI GIAN CHẠY",
+    "start": 144.0,
+    "duration": 28,
+    "speech_seconds": 21.816,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 6,
+    "title": "ẢNH HƯỞNG CỦA ĐỘ DÀI k",
+    "start": 172.0,
+    "duration": 20,
+    "speech_seconds": 16.656,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 7,
+    "title": "ẢNH HƯỞNG CỦA LỖI ĐỌC",
+    "start": 192.0,
+    "duration": 28,
+    "speech_seconds": 20.832,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 8,
+    "title": "LỌC LỖI VÀ LÀM SẠCH ĐỒ THỊ",
+    "start": 220.0,
+    "duration": 30,
+    "speech_seconds": 25.704,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 9,
+    "title": "KẾT QUẢ LẮP RÁP",
+    "start": 250.0,
+    "duration": 32,
+    "speech_seconds": 24.744,
+    "tempo": 1.0,
+    "lead": 1.1
+  },
+  {
+    "scene": 10,
+    "title": "TỪ 1977 ĐẾN NAY",
+    "start": 282.0,
+    "duration": 18,
+    "speech_seconds": 13.872,
+    "tempo": 1.0,
+    "lead": 1.1
+  }
+]

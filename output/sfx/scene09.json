@@ -6,79 +6,85 @@
   "pan": 0.0
  },
  {
-  "t": 2.6,
+  "t": 0.8,
+  "name": "whoosh_soft",
+  "gain": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 3.5,
   "name": "riser",
   "gain": 1.0,
   "pan": 0.0
  },
  {
-  "t": 10.6,
+  "t": 10.7,
   "name": "ding",
   "gain": 0.7,
   "pan": 0.0
  },
  {
-  "t": 14.4,
+  "t": 14.5,
   "name": "chord",
   "gain": 1.0,
   "pan": 0.0
  },
  {
-  "t": 15.5,
+  "t": 15.6,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 15.72,
+  "t": 15.82,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 15.94,
+  "t": 16.04,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 16.16,
+  "t": 16.26,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 16.38,
+  "t": 16.48,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 16.6,
+  "t": 16.7,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 16.82,
+  "t": 16.92,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 17.04,
+  "t": 17.14,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 17.26,
+  "t": 17.36,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0
  },
  {
-  "t": 17.48,
+  "t": 17.58,
   "name": "sparkle",
   "gain": 0.8,
   "pan": 0.0

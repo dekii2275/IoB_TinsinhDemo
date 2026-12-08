@@ -1,18 +1,22 @@
-# Ghi chú độ chính xác khoa học — Cảnh 1 "Bộ gen đầu tiên"
+# Ghi chú độ chính xác khoa học
 
 Tài liệu này giải thích từng hình trong chuỗi zoom mở đầu video: hình nào đúng với thực tế, hình nào được đơn giản hóa và vì sao. Có thể dùng cho phần thuyết trình, báo cáo hoặc khi trả lời câu hỏi.
 
 ## 1. Nhân vật và phòng thí nghiệm
 
-- **Nhân vật** là một nhà khoa học chung chung, vẽ theo phong cách phẳng. Đây **không phải chân dung Frederick Sanger** hay bất kỳ người thật nào. Trên màn hình ghi rõ "PHÒNG THÍ NGHIỆM · hình minh họa".
-- **Kính hiển vi** trong cảnh là kính hiển vi quang học (có đèn chiếu từ dưới bàn mẫu và thị kính), loại dùng để quan sát vi khuẩn.
-- **Màn hình** hiện các cột màu A/C/G/T chỉ để gợi ý chủ đề giải trình tự. Đó không phải dữ liệu thật.
+- **Nhân vật và phòng thí nghiệm** được dựng bằng AI theo phong cách gần ảnh chụp, có ánh sáng tự nhiên, áo blouse, kính bảo hộ và găng tay. Đây **không phải chân dung Frederick Sanger**, ảnh tư liệu lịch sử hay ảnh chụp một thí nghiệm thật. Trên màn hình ghi "Ảnh minh họa tạo bằng AI".
+- **Kính hiển vi** là kính hiển vi quang học đứng, có thị kính đôi, vật kính, bàn mẫu và nguồn sáng phía dưới. Chú thích chỉ rõ thị kính, vật kính và vị trí lam kính chứa mẫu. Điểm chuyển cảnh bám theo vị trí thị kính trên ảnh khi zoom.
+- **Mẫu** đặt trên lam kính phẳng dưới vật kính; tay đeo găng điều chỉnh núm lấy nét. Phần chỉ dẫn bên trái tóm tắt thao tác đặt mẫu và lấy nét. Hình dựng chỉ minh họa thao tác, không xác nhận một mức phóng đại hoặc một cấu hình thiết bị cụ thể.
+- **Bố cục mới** bỏ màn hình cột A/C/G/T trang trí, dành diện tích cho thao tác quan sát mẫu. Không gán thước mét cho phối cảnh ảnh; các huy hiệu tỉ lệ chỉ xuất hiện ở các cảnh vi mô tiếp theo.
 
 ## 2. Vi khuẩn E. coli dưới kính hiển vi quang học
 
 - *Escherichia coli* là trực khuẩn (hình que), dài khoảng **1–2 µm**, rộng khoảng **0,5–1 µm**. Video ghi "dài khoảng 2 µm".
-- Màu hồng gợi màu của vi khuẩn **Gram âm** sau khi nhuộm Gram (E. coli là Gram âm). Đây là màu minh họa, không phải ảnh chụp.
-- Huy hiệu "KHUNG HÌNH ≈ 30 µm" được tính theo kích thước vẽ: mỗi que dài khoảng 0,86 đơn vị trên khung rộng 14,2 đơn vị, tương ứng khoảng 30 µm.
+- Màu hồng là màu của vi khuẩn **Gram âm** sau khi nhuộm Gram (E. coli là Gram âm, bắt màu thuốc nhuộm phụ safranin). Đây **không phải ảnh chụp**: hình được tính bằng mô hình quang học đơn giản trong `genome_demo/microscopy.py` (thuốc nhuộm hấp thụ ánh sáng theo định luật Beer–Lambert, ánh sáng nền không đều, vài tế bào lệch tiêu cự nên mờ, vụn thuốc nhuộm, nhiễu cảm biến) và lưu thành ảnh `assets/ecoli_brightfield_s3.png`. Có tế bào đang phân đôi (eo ở giữa), tế bào nằm nối đuôi nhau và nằm thành cụm; các tế bào không chồng lên nhau.
+- Các vùng màu loang bên trong que chỉ minh họa sự không đồng đều của thuốc nhuộm, **không phải ADN, ribosome hay các lớp màng đã được phân giải**. Cảnh quang học không vẽ chi tiết phân tử hoặc roi/lông nhỏ; cấu trúc giải thích xuất hiện riêng trong sơ đồ cắt lớp tiếp theo.
+- Huy hiệu mới **"TRƯỜNG NHÌN ≈ 12 µm"** mô tả đường kính vùng tròn quan sát, thay cho ước lượng chiều rộng toàn khung. Hệ số quy đổi là bán kính hình / 6 µm; thước **2 µm** bên trong vùng tròn dùng cùng hệ số với kích thước tế bào. Các tế bào được dựng dài 1,4–2,8 µm (tế bào đang phân đôi 2,4–3,0 µm), rộng 0,55–0,75 µm.
+- Tiêu bản nhuộm Gram đã cố định nên vi khuẩn **không bơi hoặc tự xoay**. Hiệu ứng nhấn nhẹ chỉ hướng sự chú ý, không biểu diễn chuyển động sống.
+- Nguồn đối chiếu: [ảnh nhuộm Gram E. coli — MSD Manual](https://www.msdmanuals.com/professional/multimedia/image/gram-stain-escherichia-coli), [giới hạn phân giải quang học — NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/sites/books/NBK26880/).
 
 ## 3. Giới hạn phân giải: vì sao phải đổi sang kính hiển vi điện tử
 
@@ -24,10 +28,13 @@ Tài liệu này giải thích từng hình trong chuỗi zoom mở đầu video
 ## 4. Thực khuẩn thể φX174 bám trên vi khuẩn
 
 - φX174 lây nhiễm E. coli bằng cách bám vào lớp lipopolysaccharide (LPS) trên màng ngoài của vi khuẩn. Hình các hạt virus "đáp" xuống bề mặt tế bào là đúng về mặt khái niệm.
-- **Hai chỗ được đơn giản hóa** (đều ghi chú trên màn hình):
+- Cảnh ghi **"E. coli, hình cắt dọc"**, có chú thích màng ngoài, thành peptidoglycan, màng sinh chất, vùng nhân (ADN), ribosome và roi. Đây là sơ đồ giải thích cấu trúc; **không phải ảnh SEM thấy xuyên vào tế bào**.
+- Chi tiết trong sơ đồ: màng ngoài và màng sinh chất vẽ dạng lớp kép (hai nét và hàng đầu phospholipid); lớp peptidoglycan mỏng nằm giữa; nhiều lông (fimbriae) ngắn quanh bề mặt; roi (flagella) mọc ở nhiều vị trí (kiểu chu mao của E. coli) và bị khung hình cắt; vùng nhân là một sợi ADN dài rối cuộn trong vùng nhạt màu, không có màng bao; ribosome gồm tiểu phần lớn và nhỏ, ít hơn trong vùng nhân, có vài chuỗi polysome (nhiều ribosome cùng đọc một mRNA). Sợi ADN là đường đi ngẫu nhiên quy ước, không mô tả trình tự hay cấu trúc thật của nhiễm sắc thể.
+- **Các chỗ được đơn giản hóa** (có ghi chú trên màn hình):
   - **Kích thước:** nếu vẽ đúng tỉ lệ, φX174 chỉ dài bằng khoảng 1/80 chiều dài vi khuẩn và sẽ gần như không thấy được. Video vẽ to hơn để người xem nhận ra.
-  - **Màu sắc:** ảnh kính hiển vi điện tử thật là ảnh đen trắng. Màu trong video là màu tô minh họa, giống cách các ảnh hiển vi điện tử thường được tô màu khi công bố.
-- Các chấm nhỏ trong tế bào gợi ribosome; sợi uốn lượn gợi vùng nhân (nucleoid). Cả hai đều là hình minh họa.
+  - **Màu sắc:** màu của các lớp vỏ và nội chất là quy ước để phân biệt cấu trúc, không phải màu từ ảnh hiển vi.
+  - **Độ dày lớp vỏ, chi tiết bề mặt và ribosome:** được phóng đại để dễ đọc. Thứ tự lớp vỏ đúng từ ngoài vào trong: màng ngoài → lớp peptidoglycan mỏng trong khoang chu chất → màng sinh chất. Khoang chu chất không được tách thành nhãn riêng trong sơ đồ gọn này.
+- Nguồn cấu trúc vỏ Gram âm: [NCBI Bookshelf — Eubacteria](https://www.ncbi.nlm.nih.gov/books/NBK579948/), [OpenStax — Structure of Prokaryotes](https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea).
 
 ## 5. Vỏ capsid và các protein
 
@@ -41,7 +48,7 @@ Tài liệu này giải thích từng hình trong chuỗi zoom mở đầu video
 | **H** | khoảng 12 | "Protein dẫn đường", tạo ống đưa ADN vào tế bào khi lây nhiễm |
 | **J** | 60 | Protein nhỏ nằm bên trong, liên kết và nén ADN trong vỏ |
 
-- **Hình vẽ là sơ đồ, không phải mô hình nguyên tử.** Khối 20 mặt và 12 gai ở đỉnh đúng về hình học. Màu đổ bóng chỉ để tạo cảm giác 3D; ranh giới các mặt không trùng với ranh giới thật giữa các protein F.
+- **Hình vẽ là sơ đồ, không phải mô hình nguyên tử.** Mỗi mặt tam giác được chia thành 3 tiểu phần, tổng cộng 60 tiểu phần ứng với 60 protein F (đối xứng T = 1). Mỗi đỉnh có một gai gồm 5 thùy, ứng với 5 protein G; gai ở mặt sau nằm sau vỏ. Hình dạng từng tiểu phần là quy ước, không theo cấu trúc tinh thể.
 - Thước "≈ 25 nm" được vẽ dài bằng đường kính khối 20 mặt trên hình. Huy hiệu "KHUNG HÌNH ≈ 100 nm" tính theo tỉ lệ đó.
 
 ## 6. Bộ gen: vòng ADN mạch đơn
@@ -94,8 +101,8 @@ Tài liệu này giải thích từng hình trong chuỗi zoom mở đầu video
 
 | Mức zoom | Huy hiệu | Cách ước lượng |
 |---|---|---|
-| Phòng thí nghiệm | ≈ 2 m | Chiều rộng bàn thí nghiệm trong khung |
-| Kính hiển vi quang học | ≈ 30 µm | Que vi khuẩn khoảng 2 µm trên hình |
+| Phòng thí nghiệm | Không gán thước đo | Phối cảnh dựng AI, chú thích loại kính và thao tác |
+| Kính hiển vi quang học | TRƯỜNG NHÌN ≈ 12 µm | Đường kính vùng tròn; thước 2 µm và tế bào dùng chung hệ số quy đổi |
 | Một vi khuẩn | ≈ 3 µm | Tế bào dài khoảng 2 µm chiếm phần lớn khung |
 | Một hạt φX174 | ≈ 100 nm | Capsid khoảng 25 nm trên hình |
 | Vòng ADN | 5.386 nt | Đơn vị chuyển từ độ dài sang số nucleotide |
@@ -128,3 +135,16 @@ Các giá trị này là ước lượng bậc độ lớn để người xem c�
 
 - Mọi hiệu ứng âm thanh (tiếng vút khi zoom, tiếng tách mỗi chu kỳ, tiếng chuông khi về đích, hợp âm khi vòng gen khép lại) và nhạc nền đều được tổng hợp bằng code trong `scripts/build_audio.py`. Không dùng mẫu âm thanh có bản quyền.
 - Nhạc nền dùng giọng La thứ cho phần đặt vấn đề và chuyển dần sang Đô trưởng ở cao trào.
+
+
+## Các chú thích đã chuyển từ màn hình vào đây
+
+Để màn hình gọn, các ghi chú phương pháp sau không còn hiển thị trong video. Nội dung vẫn đúng và có thể dùng khi trả lời câu hỏi:
+
+- **Cảnh 2:** mô phỏng đoạn đọc trên một mạch ADN, chưa có lỗi đọc, seed 42; các đoạn đọc trong hình chồng đoạn không vẽ đúng tỉ lệ; vị trí gốc của đoạn đọc được giữ riêng chỉ để kiểm chứng, thuật toán không dùng. Máy giải trình tự và flow cell là hình minh họa nguyên lý, không phải một sản phẩm cụ thể.
+- **Cảnh 3:** đồ thị chồng lấp đã gộp các đoạn đọc trùng nhau, chồng lấp tối thiểu 31 bp; sơ đồ cung là phần con 100 đỉnh của đồ thị thật, độ dày cung tỉ lệ với độ dài chồng lấp; việc ghép dùng heuristic tham lam, không giải tối ưu bài toán đường Hamilton.
+- **Cảnh 4:** mỗi k-mer phân biệt là một cạnh; số lần quan sát là trọng số hỗ trợ, không phải số bản sao trong bộ gen. Đồ thị hiển thị phần con 100 đỉnh từ cạnh thật.
+- **Cảnh 5:** thời gian là trung vị của 3 lần chạy, gồm dựng đồ thị và lắp ráp, không tính I/O; đồng hồ là bản phát lại theo tỉ lệ. Bộ nhớ là đỉnh cấp phát Python đo bằng `tracemalloc`.
+- **Cảnh 6–7:** số liệu tính trên toàn đồ thị; hình chỉ hiển thị 100 đỉnh liên thông; cùng vị trí đọc, seed 42, k = 31, độ phủ 30x; contig tính từ 100 bp.
+- **Cảnh 8:** ngưỡng lọc là chỗ trũng đầu tiên của biểu đồ tần suất k-mer, chọn từ dữ liệu, không dùng bộ gen tham chiếu. Sơ đồ nhánh cụt và bong bóng có trọng số minh họa.
+- **Cảnh 9:** đối chiếu trên bộ gen vòng, cả hai chiều, cho phép xoay điểm bắt đầu; vòng gen dùng tọa độ NCBI.

@@ -220,6 +220,16 @@ output/qa/
 output/preview_*.png
 output/preview_*.jpg
 output/video_concat_*.txt
+output/**/*.mp4
+output/**/*.wav
+output/**/video_concat_*.txt
+output/polished/audio/
+output/_review_tmp/
+output/**/chrome-profile-*/
+node_modules/
+.vercel/
+.env.*
+!.env.example
 results/experiments.partial.json
 
 # Ruff stuff:

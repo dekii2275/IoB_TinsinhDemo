@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.0,
+  "name": "whoosh_soft",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 13.2,
+  "name": "drop",
+  "gain": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 16.8,
+  "name": "whoosh",
+  "gain": 0.8,
+  "pan": 0.0
+ },
+ {
+  "t": 18.1,
+  "name": "pop",
+  "gain": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 19.1,
+  "name": "pop",
+  "gain": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 20.1,
+  "name": "whoosh",
+  "gain": 0.55,
+  "pan": 0.0
+ },
+ {
+  "t": 22.3,
+  "name": "ding",
+  "gain": 1.0,
+  "pan": 0.0
+ }
+]

@@ -4,7 +4,7 @@
     "Exactly 9,000 video frames / 300 seconds",
     "Container duration is 300 seconds",
     "Stereo audio stream",
-    "Embedded Vietnamese subtitle track",
+    "No embedded text track duplicating the burned-in Vietnamese captions",
     "Full video + audio decode without errors",
     "Vietnamese subtitles present",
     "All subtitle cues inside the video",
@@ -36,27 +36,23 @@
         "channels": 2
       },
       {
-        "type": "subtitle",
-        "codec": "mov_text"
-      },
-      {
         "type": "data",
         "codec": "unknown"
       }
     ]
   },
   "narration_rms_by_scene": [
-    0.08513891068692714,
-    0.08731036407386286,
-    0.07742154965541745,
-    0.0808635708357543,
-    0.08303553700280149,
-    0.07693996655575319,
-    0.07834374002887545,
-    0.08339941010033972,
-    0.07731219824780487,
-    0.08384956562336722
+    0.07726130008656934,
+    0.08310531933652858,
+    0.08240599708270162,
+    0.08144968554471252,
+    0.08061957439165453,
+    0.07822523647441625,
+    0.07811661768839748,
+    0.08320335910123101,
+    0.07805604177659121,
+    0.07752571174024894
   ],
   "passed": true,
-  "sha256": "225e25d28d9d40f5d6a35bb2ef32a0a35e02db91fa1898a11f33873fe8c941a0"
+  "sha256": "564d239d60834d4174e3d9d9d18aed69c919cb49c95fea30562fbd6cd4766058"
 }

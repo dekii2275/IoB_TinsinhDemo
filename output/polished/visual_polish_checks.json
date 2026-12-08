@@ -1,0 +1,8 @@
+{
+  "subtitle_cues": 58,
+  "subtitle_min_seconds": 1.925,
+  "max_subtitle_lines": 2,
+  "caption_text_matches_narration": true,
+  "original_video_preserved_sha256": "564d239d60834d4174e3d9d9d18aed69c919cb49c95fea30562fbd6cd4766058",
+  "right_helix_geometry": "Same 1810 px centre, 46 px amplitude, y=120..920, 7*pi phase and 34 rungs; colours adapted to dark background."
+}

@@ -15,6 +15,7 @@ import av
 import edge_tts
 import imageio_ffmpeg
 from genome_demo.story import DURATIONS, NARRATION, RATES, TITLES
+from scripts.render_video import edition_output
 TOTAL = sum(DURATIONS)
 
 FFMPEG = str(ROOT / ".tools" / "ffmpeg.exe")
@@ -180,9 +181,9 @@ def synth(name, sr=48000, rng=np.random.default_rng(7)):
     raise ValueError(f"Unknown sound effect {name}")
 
 
-def make_effects(target, sr=48000):
+def make_effects(target, sr=48000, cue_folder=None):
     track = np.zeros((int(TOTAL*sr)+sr, 2))
-    folder = ROOT / "output" / "sfx"
+    folder = cue_folder or ROOT / "output" / "sfx"
     count = 0
     cache = {}
     for index, start in enumerate(STARTS):
@@ -208,17 +209,33 @@ def make_effects(target, sr=48000):
     return count
 
 
+def caption_chunks(sentence, width=104):
+    """Avoid the one-word, quarter-second tails produced by greedy wrapping."""
+    chunks = textwrap.wrap(sentence, width=width, break_long_words=False, break_on_hyphens=False)
+    if len(chunks)>1 and len(chunks[-1])<34:
+        words=chunks[-2].split()
+        tail=chunks[-1].split()
+        while len(" ".join(tail))<34 and len(words)>3:
+            tail.insert(0,words.pop())
+        chunks[-2],chunks[-1]=" ".join(words)," ".join(tail)
+    return chunks
+
+
 async def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--voice", default="vi-VN-HoaiMyNeural")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--edition", default="")
     args = parser.parse_args()
     AUDIO.mkdir(parents=True,exist_ok=True)
     if not Path(FFMPEG).exists():
         Path(FFMPEG).parent.mkdir(exist_ok=True)
         shutil.copy2(imageio_ffmpeg.get_ffmpeg_exe(),FFMPEG)
-    output = ROOT / "output"
-    output.mkdir(exist_ok=True)
+    output = edition_output(args.edition)
+    output.mkdir(parents=True,exist_ok=True)
+    audio_work = output/"audio" if args.edition else AUDIO
+    audio_work.mkdir(exist_ok=True)
     for index in range(10):
         print(f"Vietnamese narration {index+1}/10",flush=True)
         for attempt in range(4):
@@ -239,7 +256,7 @@ async def main():
         if tempo > 1.6:
             raise RuntimeError(f"Scene {index+1} narration too long ({measured:.1f}s); shorten story.py")
         lead = 1.1
-        destination = AUDIO / f"scene{index+1:02d}.wav"
+        destination = audio_work / f"scene{index+1:02d}.wav"
         run(["-i",source,"-af",f"atempo={tempo},adelay=1100,apad",
              "-t",allotted,"-ar",48000,"-ac",1,"-c:a","pcm_s16le",destination])
         metadata = json.loads(source.with_suffix(".json").read_text(encoding="utf-8"))
@@ -248,7 +265,7 @@ async def main():
             span = event["duration"]/1e7/tempo
             # Split long spoken sentences into legible two-line cues. Boundaries
             # come from TTS; internal splits distribute by spoken word count.
-            chunks = textwrap.wrap(event["text"], width=110, break_long_words=False, break_on_hyphens=False)
+            chunks = caption_chunks(event["text"])
             total_words = sum(len(c.split()) for c in chunks)
             elapsed = 0
             for chunk in chunks:
@@ -272,19 +289,19 @@ async def main():
                   "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
                   "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, "
                   "MarginL, MarginR, MarginV, Encoding\n"
-                  "Style: Default,Segoe UI,34,&H00F8F8F8,&H000000FF,&H00100804,&H00100804,0,0,0,0,100,100,0,0,1,2,0,2,90,90,28,1\n\n"
+                  "Style: Default,Segoe UI Semibold,38,&H00FFFFFF,&H000000FF,&H00100804,&H00100804,0,0,0,0,100,100,0,0,1,2.4,0,2,80,80,22,1\n\n"
                   "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     ass_events = [f"Dialogue: 0,{ass_stamp(a)},{ass_stamp(b)},Default,,0,0,0,,"+t.replace("\n",r"\N") for a,b,t in cues]
     (output/"subtitles.vi.ass").write_text(ass_header+"\n".join(ass_events)+"\n",encoding="utf-8")
-    filelist = AUDIO / "concat.txt"
+    filelist = audio_work / "concat.txt"
     filelist.write_text("\n".join(f"file 'scene{i+1:02d}.wav'" for i in range(10))+"\n",encoding="utf-8")
-    narration = AUDIO / "narration.wav"
+    narration = audio_work / "narration.wav"
     run(["-f","concat","-safe",0,"-i",filelist,"-af","loudnorm=I=-18:TP=-2:LRA=7",
          "-ar",48000,"-ac",2,"-c:a","pcm_s16le",narration])
-    ambient = AUDIO / "ambient_original.wav"
+    ambient = audio_work / "ambient_original.wav"
     make_ambient(ambient)
-    effects = AUDIO / "effects.wav"
-    print(f"Sound effects: {make_effects(effects)} cues",flush=True)
+    effects = audio_work / "effects.wav"
+    print(f"Sound effects: {make_effects(effects,cue_folder=output/'sfx')} cues",flush=True)
     run(["-i",narration,"-i",ambient,"-i",effects,"-filter_complex",
          "[0:a][1:a][2:a]amix=inputs=3:normalize=0,alimiter=limit=0.95:level=false[a]",
          "-map","[a]","-t",TOTAL,"-ar",48000,"-c:a","pcm_s16le",output/"soundtrack.wav"])

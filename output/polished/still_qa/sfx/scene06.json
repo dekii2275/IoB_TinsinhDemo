@@ -1,0 +1,26 @@
+[
+ {
+  "t": 0.0,
+  "name": "whoosh_soft",
+  "gain": 0.6,
+  "pan": 0.0
+ },
+ {
+  "t": 4.0,
+  "name": "glitch",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 8.1,
+  "name": "ding",
+  "gain": 0.7,
+  "pan": 0.0
+ },
+ {
+  "t": 10.4,
+  "name": "drop",
+  "gain": 0.7,
+  "pan": 0.0
+ }
+]

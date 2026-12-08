@@ -1,0 +1,61 @@
+<div id="genome-directions" class="viz-carousel" aria-label="Hai hướng thiết kế video" data-previous-label="Trước" data-next-label="Sau">
+  <section data-variant="Điện ảnh khoa học" aria-label="Hướng điện ảnh khoa học">
+    <div class="gd-film gd-cinematic" id="gd-cinema" aria-label="Khung hình ý tưởng điện ảnh khoa học">
+      <div class="gd-top">FROM FRAGMENTS TO GENOME <span>φX174 / 5.386 nt</span></div>
+      <div class="gd-cinema-copy">
+        <div class="gd-eyebrow">BÀI TOÁN LẮP RÁP ADN</div>
+        <div class="gd-title">1.616 mảnh.<br><em>Một bộ gen.</em></div>
+        <div class="gd-description">Không biết vị trí.<br>Ghép lại bằng cách nào?</div>
+      </div>
+      <svg class="gd-cinema-art" role="img" aria-label="Các mảnh ADN hội tụ thành bộ gen vòng" viewBox="0 0 520 480"><defs><radialGradient id="gd-aura"><stop stop-color="#52e0d3" stop-opacity=".18"/><stop offset="1" stop-color="#52e0d3" stop-opacity="0"/></radialGradient></defs><circle cx="312" cy="238" r="195" fill="url(#gd-aura)"/><g class="gd-fragments"></g><g class="gd-genome"></g><text x="312" y="234" text-anchor="middle" class="gd-core">φX174</text><text x="312" y="259" text-anchor="middle" class="gd-core-sub">5.386 nucleotide</text></svg>
+      <div class="gd-bottom"><span>TỪ NHỮNG MẢNH RỜI RẠC</span><span>ĐẾN MỘT TRÌNH TỰ HOÀN CHỈNH →</span></div>
+    </div>
+  </section>
+  <section data-variant="Biên tập tối giản" aria-label="Hướng biên tập tối giản" hidden>
+    <div class="gd-film gd-editorial" id="gd-editorial" aria-label="Khung hình ý tưởng biên tập tối giản">
+      <div class="gd-top">TIN SINH HỌC <span>FROM FRAGMENTS TO GENOME</span></div>
+      <div class="gd-editorial-copy"><div class="gd-eyebrow">MỘT CÂU ĐỐ TỪ ADN</div><div class="gd-title">Từ <em>1.616 mảnh</em><br>đến một bộ gen.</div></div>
+      <svg class="gd-editorial-art" role="img" aria-label="Mảnh ADN chuyển thành bộ gen, bố cục sáng tối giản" viewBox="0 0 860 270"><g class="gd-fragments"></g><path d="M375 130 H482 M466 115 L482 130 L466 145" fill="none" stroke="currentColor" stroke-width="2"/><g class="gd-genome"></g><text x="635" y="138" text-anchor="middle" class="gd-core">φX174</text></svg>
+      <div class="gd-bottom"><span>HAI CÁCH GIẢI. CÙNG MỘT CÂU ĐỐ.</span><span>OVERLAP / DE BRUIJN</span></div>
+    </div>
+  </section>
+</div>
+<style>
+#genome-directions .gd-film{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;font-family:Arial,Helvetica,sans-serif;container-type:inline-size;box-sizing:border-box}
+#genome-directions .gd-cinematic{--gd-accent:#67ead4;background:radial-gradient(ellipse at 75% 45%,#102f3a 0%,#0b1625 45%,#070d17 100%);color:#f2f8fc}
+#genome-directions .gd-editorial{--gd-accent:#08796c;background:#f6f4ee;color:#172b2a}
+#genome-directions .gd-top{position:absolute;top:6%;left:5.5%;right:5.5%;display:flex;justify-content:space-between;gap:12px;font-size:1.15cqw;letter-spacing:.15em;opacity:.7}
+#genome-directions .gd-eyebrow{font-size:1.2cqw;letter-spacing:.19em;font-weight:500;margin-bottom:1.9cqw;color:var(--gd-accent)}
+#genome-directions .gd-title{font-size:6.8cqw;line-height:1.06;letter-spacing:-.055em;font-weight:500}
+#genome-directions .gd-title em{font-style:normal;color:var(--gd-accent)}
+#genome-directions .gd-description{font-size:1.65cqw;line-height:1.65;margin-top:2.8cqw;color:#b8c9d7}
+#genome-directions .gd-cinema-copy{position:absolute;top:26%;left:6%;z-index:2}
+#genome-directions .gd-cinema-art{position:absolute;width:61%;height:100%;right:-1%;top:0;overflow:visible}
+#genome-directions .gd-bottom{position:absolute;bottom:5%;left:5.5%;right:5.5%;display:flex;justify-content:space-between;gap:12px;font-size:1.05cqw;letter-spacing:.12em;opacity:.65}
+#genome-directions .gd-core{fill:currentColor;font-family:Arial,Helvetica,sans-serif;font-weight:500;font-size:24px;letter-spacing:-1px}
+#genome-directions .gd-core-sub{fill:#a4bccb;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:1px}
+#genome-directions .gd-editorial-copy{text-align:center;position:absolute;top:18%;left:5%;right:5%}
+#genome-directions .gd-editorial-copy .gd-title{font-size:6.2cqw;line-height:1.03}
+#genome-directions .gd-editorial-copy .gd-eyebrow{margin-bottom:1.2cqw}
+#genome-directions .gd-editorial-art{position:absolute;bottom:7%;left:7%;width:86%;height:43%;color:#172b2a}
+@media(max-width:480px){#genome-directions .gd-top,#genome-directions .gd-bottom{font-size:9px;letter-spacing:0}#genome-directions .gd-top span,#genome-directions .gd-bottom span:last-child{display:none}#genome-directions .gd-eyebrow{font-size:10px;letter-spacing:.08em}#genome-directions .gd-description{font-size:11px}#genome-directions .gd-cinema-copy{top:23%}#genome-directions .gd-title{font-size:7cqw}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('genome-directions');
+const ns='http://www.w3.org/2000/svg';
+function mark(parent,tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text)el.textContent=text;parent.appendChild(el);return el;}
+function ring(g,cx,cy,r,accent,dark){
+  mark(g,'circle',{cx,cy,r:r-12,fill:'none',stroke:dark?'#243b4b':'#c5d6cf','stroke-width':1});
+  const bases=[accent,dark?'#a793ec':'#855bbb',dark?'#f4c479':'#c38739',dark?'#8eb9e8':'#5388a0'];
+  for(let i=0;i<120;i++){const a=(i/120)*Math.PI*2;const len=8+(i%7===0?8:0);mark(g,'line',{x1:cx+Math.cos(a)*(r-3),y1:cy+Math.sin(a)*(r-3),x2:cx+Math.cos(a)*(r+len),y2:cy+Math.sin(a)*(r+len),stroke:bases[(i*7+Math.floor(i/9))%4],'stroke-width':3,'stroke-linecap':'round'});}
+  mark(g,'circle',{cx,cy,r:r+25,fill:'none',stroke:accent,'stroke-opacity':.2,'stroke-width':1,'stroke-dasharray':'2 8'});
+}
+function fragments(g,items,accent,dark){for(const [i,item]of items.entries()){const [x,y,a]=item;const q=mark(g,'g',{transform:`translate(${x} ${y}) rotate(${a})`});mark(q,'rect',{x:0,y:0,width:65,height:17,rx:3,fill:dark?'#122d39':'#e1ebe4',stroke:accent,'stroke-opacity':.25,'stroke-width':.6});mark(q,'text',{x:6,y:12,fill:dark?'#a6d3d1':'#30695f','font-family':'monospace','font-size':9,'letter-spacing':1},['ATGCGTA','GATTACA','CGTACGA','TAGGCTC'][i%4]);}}
+function draw(stage,dark,accent){stage.style.setProperty('--gd-accent',accent);const svg=stage.querySelector('svg');const g=svg.querySelector('.gd-genome'),f=svg.querySelector('.gd-fragments');g.replaceChildren();f.replaceChildren();if(dark){ring(g,312,238,112,accent,true);fragments(f,[[60,73,-18],[150,105,12],[106,166,-8],[42,230,15],[145,281,-16],[75,339,12],[171,382,-10],[230,56,23],[399,72,11],[430,361,-25]],accent,true);}else{ring(g,635,130,72,accent,false);fragments(f,[[85,48,-14],[197,36,9],[260,83,-15],[99,117,8],[185,155,-10],[89,201,-14],[260,208,11],[273,137,16]],accent,false);}}
+const cinema=root.querySelector('#gd-cinema'),editorial=root.querySelector('#gd-editorial');
+const a={accent:'#67ead4'},b={accent:'#08796c'};
+draw(cinema,true,a.accent);draw(editorial,false,b.accent);
+if(globalThis.Tweak){const first=new Tweak({container:cinema,onChange:()=>draw(cinema,true,a.accent)});first.addColorPicker(a,'accent',{label:'Màu nhấn',reference:'--gd-accent'});const second=new Tweak({container:editorial,onChange:()=>draw(editorial,false,b.accent)});second.addColorPicker(b,'accent',{label:'Màu nhấn',reference:'--gd-accent'});}
+})();
+</script>

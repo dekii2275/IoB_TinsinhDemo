@@ -4,12 +4,13 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import hashlib
+import argparse
 import json
 import subprocess
 import wave
 import numpy as np
 import srt
-from scripts.render_video import probe
+from scripts.render_video import probe,edition_output
 from genome_demo.assembly import Contig
 from genome_demo.evaluation import evaluate
 from genome_demo.story import DURATIONS
@@ -27,7 +28,11 @@ def read_fasta(path):
 
 
 def main():
-    output=ROOT/"output"
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--edition",default="")
+    args=parser.parse_args()
+    output=edition_output(args.edition)
     movie=output/"From_Fragments_to_Genome_1080p.mp4"
     report={"checks":[],"video":probe(movie)}
     def check(condition,message):
@@ -40,7 +45,8 @@ def main():
     check(video["frames"]==TOTAL*30,f"Exactly {TOTAL*30:,} video frames / {TOTAL} seconds")
     check(abs(report["video"]["duration"]-TOTAL)<.1,f"Container duration is {TOTAL} seconds")
     check(any(s["type"]=="audio" and s["channels"]==2 for s in report["video"]["streams"]),"Stereo audio stream")
-    check(any(s["type"]=="subtitle" for s in report["video"]["streams"]),"Embedded Vietnamese subtitle track")
+    check(not any(s["type"]=="subtitle" for s in report["video"]["streams"]),
+          "No embedded text track duplicating the burned-in Vietnamese captions")
     print("Decoding complete video/audio for corruption check...",flush=True)
     decoded=subprocess.run([str(ROOT/".tools"/"ffmpeg.exe"),"-hide_banner","-v","error","-i",str(movie),
                             "-map","0:v:0","-map","0:a:0","-f","null","-"],
@@ -52,7 +58,8 @@ def main():
     check(all(b.start>=a.end for a,b in zip(cues,cues[1:])),"Subtitle cues do not overlap")
     timeline=json.loads((output/"timeline.json").read_text(encoding="utf-8"))
     check(len(timeline)==10 and sum(r["duration"] for r in timeline)==TOTAL,f"Ten chapters total {TOTAL} seconds")
-    with wave.open(str(ROOT/"assets"/"audio"/"narration.wav")) as source:
+    narration=output/"audio"/"narration.wav" if args.edition else ROOT/"assets"/"audio"/"narration.wav"
+    with wave.open(str(narration)) as source:
         check(source.getsampwidth()==2,"Narration WAV is PCM16")
         audio=np.frombuffer(source.readframes(source.getnframes()),dtype="<i2").astype(float)/32768
         audio=audio.reshape(-1,source.getnchannels()).mean(axis=1)

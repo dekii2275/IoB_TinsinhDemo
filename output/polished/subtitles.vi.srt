@@ -1,0 +1,264 @@
+1
+00:00:01,200 --> 00:00:05,848
+Một nghìn sáu trăm mười sáu mảnh ADN ngắn, bị xáo trộn
+hoàn toàn.
+
+2
+00:00:05,863 --> 00:00:08,710
+Không mảnh nào cho biết nó nằm ở đâu.
+
+3
+00:00:08,725 --> 00:00:11,722
+Làm sao ghép chúng lại thành một bộ gen?
+
+4
+00:00:11,737 --> 00:00:17,094
+Các mảnh này đến từ Phi X một bảy bốn, một virus nhỏ bám
+trên vi khuẩn E coli,
+
+5
+00:00:17,109 --> 00:00:19,072
+rộng chỉ khoảng hai mươi lăm nanômét.
+
+6
+00:00:19,088 --> 00:00:24,398
+Bên trong vỏ là một vòng ADN mạch đơn dài năm nghìn ba
+trăm tám mươi sáu nuclêôtit.
+
+7
+00:00:24,412 --> 00:00:32,238
+Năm 1977, nhóm của Frederick Sanger đọc trọn bộ gen này,
+bộ gen ADN đầu tiên được giải trình tự.
+
+8
+00:00:40,200 --> 00:00:42,698
+Vì sao lại là những mảnh vụn?
+
+9
+00:00:42,712 --> 00:00:46,885
+Vì máy giải trình tự không đọc bộ gen một mạch từ đầu đến
+cuối.
+
+10
+00:00:46,900 --> 00:00:52,298
+Mẫu ADN được cắt thành mảnh ngắn, rồi gắn lên một tấm kính
+gọi là flow cell.
+
+11
+00:00:52,312 --> 00:00:55,510
+Mỗi mảnh được nhân bản tại chỗ thành một cụm.
+
+12
+00:00:55,525 --> 00:00:59,896
+Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang
+rồi chụp ảnh;
+
+13
+00:00:59,911 --> 00:01:02,235
+màu của cụm cho biết base tiếp theo.
+
+14
+00:01:02,250 --> 00:01:06,981
+Chúng tôi mô phỏng quá trình này: một nghìn sáu trăm mười
+sáu đoạn đọc dài một
+
+15
+00:01:06,996 --> 00:01:08,935
+trăm nuclêôtit, độ phủ ba mươi lần.
+
+16
+00:01:08,950 --> 00:01:12,422
+Xáo trộn lên, ta có đúng câu đố ban đầu.
+
+17
+00:01:12,438 --> 00:01:17,950
+Có hai cách để giải: so từng cặp mảnh, hoặc cắt mỗi mảnh
+thành những đoạn ngắn hơn.
+
+18
+00:01:22,200 --> 00:01:26,715
+Cách trực tiếp nhất là so từng cặp đoạn đọc: nếu phần cuối
+đoạn này trùng với
+
+19
+00:01:26,730 --> 00:01:28,798
+phần đầu đoạn kia, ta nối chúng lại.
+
+20
+00:01:28,812 --> 00:01:32,022
+Với ba đoạn, việc này rất đơn giản.
+
+21
+00:01:32,038 --> 00:01:37,598
+Nhưng dữ liệu có một nghìn bốn trăm mười lăm đoạn khác
+nhau, tức khoảng hai triệu cặp phải so sánh.
+
+22
+00:01:37,612 --> 00:01:43,285
+Đồ thị chồng lấp thu được có hơn hai mươi lăm nghìn cạnh,
+và đỉnh nào cũng có nhiều hướng đi tiếp.
+
+23
+00:01:43,300 --> 00:01:47,988
+Chương trình dùng chiến lược tham lam: ở mỗi bước, chọn
+chồng lấp dài nhất.
+
+24
+00:01:52,200 --> 00:01:58,360
+Năm 2001, Pevzner, Tang và Waterman đề xuất dùng đồ thị De
+Bruijn.
+
+25
+00:01:58,375 --> 00:02:04,548
+Thay vì so các đoạn đọc với nhau, ta cắt mỗi đoạn thành
+các chuỗi con dài k, gọi là k mer.
+
+26
+00:02:04,562 --> 00:02:08,960
+Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó.
+
+27
+00:02:08,975 --> 00:02:13,622
+Các k mer giống nhau rơi vào cùng một cạnh, nên không phải
+so từng cặp.
+
+28
+00:02:13,638 --> 00:02:19,398
+Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn k mer
+được thu gọn còn năm nghìn ba trăm tám mươi
+
+29
+00:02:19,412 --> 00:02:21,337
+sáu cạnh, không có đỉnh rẽ nhánh nào.
+
+30
+00:02:25,200 --> 00:02:29,543
+Bây giờ đo thời gian chạy, trên cùng bộ đoạn đọc và cùng
+một máy tính.
+
+31
+00:02:29,558 --> 00:02:33,068
+De Bruijn chạy xong trong khoảng bảy mươi tư mili giây.
+
+32
+00:02:33,083 --> 00:02:37,113
+Đồ thị chồng lấp mất hơn một giây, chậm hơn khoảng mười
+bốn lần.
+
+33
+00:02:37,128 --> 00:02:41,193
+Ở độ phủ thấp thì ngược lại, đồ thị chồng lấp nhanh hơn
+một chút.
+
+34
+00:02:41,208 --> 00:02:46,869
+Nhưng khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng gấp
+bốn, nên chênh lệch ngày càng lớn.
+
+35
+00:02:53,200 --> 00:02:57,510
+Với De Bruijn, độ dài k ảnh hưởng mạnh đến kết quả.
+
+36
+00:02:57,525 --> 00:03:02,260
+K bằng năm thì quá ngắn, đồ thị rối và không tạo được
+contig nào.
+
+37
+00:03:02,275 --> 00:03:05,235
+K bằng ba mươi mốt cho đúng một contig.
+
+38
+00:03:05,250 --> 00:03:09,688
+K bằng tám mươi mốt thì quá dài, đồ thị bị đứt thành năm
+mảnh.
+
+39
+00:03:13,200 --> 00:03:16,660
+Trên thực tế, máy giải trình tự có đọc sai.
+
+40
+00:03:16,675 --> 00:03:21,410
+Một base sai có thể tạo ra tới ba mươi mốt k mer không có
+trong bộ gen.
+
+41
+00:03:21,425 --> 00:03:26,345
+Với một phần trăm lỗi, số đỉnh tăng từ khoảng năm nghìn
+lên gần ba mươi lăm nghìn, và
+
+42
+00:03:26,360 --> 00:03:28,422
+chỉ ráp được chín phần trăm bộ gen.
+
+43
+00:03:28,438 --> 00:03:33,875
+Với ba phần trăm lỗi, đồ thị có hơn bảy mươi hai nghìn
+đỉnh và rất nhiều nhánh rẽ.
+
+44
+00:03:41,200 --> 00:03:45,435
+Để tách k mer lỗi, ta đếm số lần mỗi k mer xuất hiện.
+
+45
+00:03:45,450 --> 00:03:51,398
+K mer đúng thường xuất hiện từ khoảng mười lăm lần trở
+lên; k mer lỗi phần lớn chỉ một hoặc hai lần.
+
+46
+00:03:51,412 --> 00:03:57,110
+Ngưỡng được đặt ở chỗ trũng của biểu đồ, là năm lần, và
+các k mer hiếm hơn bị loại.
+
+47
+00:03:57,125 --> 00:04:00,335
+Sau đó cắt nhánh cụt và gộp các bong bóng.
+
+48
+00:04:00,350 --> 00:04:04,778
+Với một phần trăm lỗi, phần bộ gen ráp được tăng từ chín
+lên một trăm
+
+49
+00:04:04,793 --> 00:04:06,737
+phần trăm, trong một contig duy nhất.
+
+50
+00:04:11,200 --> 00:04:13,848
+Đây là lời giải của câu đố.
+
+51
+00:04:13,863 --> 00:04:19,579
+Trên dữ liệu không lỗi, con đường duy nhất qua đồ thị De
+Bruijn cho ra một contig dài năm
+
+52
+00:04:19,594 --> 00:04:21,585
+nghìn ba trăm tám mươi sáu nuclêôtit.
+
+53
+00:04:21,600 --> 00:04:25,624
+So với bộ gen tham chiếu, contig khớp hoàn toàn.
+
+54
+00:04:25,639 --> 00:04:31,493
+Nối hai đầu lại, ta được bộ gen vòng, với các gen của Phi
+X ở đúng vị trí.
+
+55
+00:04:31,508 --> 00:04:35,784
+Đồ thị chồng lấp cũng cho kết quả giống hệt, nhưng chậm
+hơn.
+
+56
+00:04:43,200 --> 00:04:48,796
+Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này.
+
+57
+00:04:48,811 --> 00:04:53,493
+Ngày nay, máy tính giải câu đố này trong chưa đến một phần
+mười giây.
+
+58
+00:04:53,508 --> 00:04:56,903
+Và bây giờ, đến lượt các bạn thử.

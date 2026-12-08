@@ -172,55 +172,28 @@ def lab_scene():
 
 # --------------------------------------------------------------------------- micro scales
 def microscope_field(center=ORIGIN, radius=2.25, seed=3):
-    """Bright-field view through the eyepiece: rod-shaped bacteria (Gram stain colours)."""
-    rng = random.Random(seed)
-    center = np.array(center)
-    disc = Circle(radius=radius, fill_color="#FFF7E6", fill_opacity=1, stroke_width=0).move_to(center)
-    halo = VGroup(*(Circle(radius=radius-i*.05, stroke_color="#F59E0B", stroke_opacity=.05, stroke_width=10).move_to(center)
-                    for i in range(6)))
-    rods = VGroup()
-    placed = []
-    while len(rods) < 18:
-        p = center+np.array([rng.uniform(-1, 1), rng.uniform(-1, 1), 0])*(radius-.55)
-        if np.linalg.norm(p-center) > radius-.5 or any(np.linalg.norm(p-q) < .62 for q in placed):
-            continue
-        placed.append(p)
-        rod = RoundedRectangle(width=rng.uniform(.72, 1.0), height=.28, corner_radius=.14, fill_color=PINK,
-                               fill_opacity=.88, stroke_color=PINK_DARK, stroke_width=1.6).move_to(p)
-        rod.rotate(rng.uniform(0, PI))
-        rods.add(rod)
-    rim = Circle(radius=radius+.18, stroke_color="#0F172A", stroke_width=26, fill_opacity=0).move_to(center)
-    return VGroup(disc, halo, rods, rim), rods
+    """Editable, optically appropriate Gram-stained cells with a calibrated ruler."""
+    from genome_demo.microscopy import microscope_field as detailed_field
+    return detailed_field(center,radius,seed)
 
 
 def phage_glyph(center, size=.24):
-    hexagon = RegularPolygon(6, radius=size, fill_color=VIOLET, fill_opacity=1, stroke_color=VIOLET_DARK,
-                             stroke_width=2).move_to(center)
-    facets = VGroup(*(Line(center, np.array(center)+size*np.array([math.cos(a), math.sin(a), 0]), color=VIOLET_DARK,
-                           stroke_width=1.2) for a in np.arange(0, TAU, TAU/3)+PI/6))
-    knobs = VGroup(*(Dot(np.array(center)+size*1.28*np.array([math.cos(a), math.sin(a), 0]), radius=size*.17,
-                         color=VIOLET_DARK) for a in np.arange(0, TAU, TAU/6)))
-    return VGroup(knobs, hexagon, facets)
+    """Small φX174 particle: the same shaded capsid model, scaled down."""
+    return capsid_3d(center, size/1.9, .35)
 
 
-def bacterium_closeup(seed=5):
-    """One E. coli cell, membrane, nucleoid and ribosomes; returns (cell, docking points)."""
-    rng = random.Random(seed)
-    outer = RoundedRectangle(width=10.4, height=2.7, corner_radius=1.35, fill_color=PINK, fill_opacity=.95,
-                             stroke_color=PINK_DARK, stroke_width=6).move_to([0, -1.05, 0])
-    inner = RoundedRectangle(width=10.0, height=2.3, corner_radius=1.15, fill_color=PINK_LIGHT, fill_opacity=1,
-                             stroke_color="#F9A8D4", stroke_width=3).move_to([0, -1.05, 0])
-    nucleoid = VMobject(stroke_color="#DB2777", stroke_width=3, stroke_opacity=.55)
-    nucleoid.set_points_smoothly([np.array([x, -1.05+.45*math.sin(2.3*x)+rng.uniform(-.2, .2), 0])
-                                  for x in np.linspace(-3.6, 3.6, 22)])
-    ribosomes = VGroup(*(Dot([rng.uniform(-4.4, 4.4), -1.05+rng.uniform(-.85, .85), 0], radius=.045, color="#EC4899")
-                         for _ in range(60)))
-    dock = [np.array([x, .3+.22, 0]) for x in (-3.6, -1.7, .2, 2.1, 3.9)]
-    return VGroup(outer, inner, nucleoid, ribosomes), dock
+def bacterium_closeup(seed=5, dark=False):
+    """Labeled Gram-negative cutaway; returns (cell, phage docking points)."""
+    from genome_demo.microscopy import bacterium_closeup as detailed_cell
+    return detailed_cell(seed,dark=dark)
 
 
 def capsid_3d(center=ORIGIN, scale=1.15, angle=.0):
-    """Shaded icosahedron with the 12 vertex spikes of φX174 (schematic)."""
+    """φX174 capsid, schematic: T=1 icosahedron of 60 F subunits (3 per face,
+    drawn as kites around each face centre) with a G-protein pentamer knob on
+    each of the 12 vertices. Back-facing knobs sit behind the shell, front-facing
+    knobs in front of it. Returns VGroup(back_knobs, shell, front_knobs) with
+    .subunits, .front_tips, .face_centres for annotation."""
     phi = (1+math.sqrt(5))/2
     v = np.array([(0, a, b*phi) for a in (-1, 1) for b in (-1, 1)] +
                  [(a, b*phi, 0) for a in (-1, 1) for b in (-1, 1)] +
@@ -230,27 +203,77 @@ def capsid_3d(center=ORIGIN, scale=1.15, angle=.0):
     r = v@rot.T
     faces = [(i, j, k) for i in range(12) for j in range(i+1, 12) for k in range(j+1, 12)
              if all(abs(np.linalg.norm(v[a]-v[b])-2) < .01 for a, b in ((i, j), (j, k), (i, k)))]
-    center = np.array(center)
-    shapes = VGroup()
-    light = np.array([-.4, .6, .7])/np.linalg.norm([-.4, .6, .7])
-    for f in sorted(faces, key=lambda f: r[list(f)][:, 2].mean()):
+    c0 = np.array(center, dtype=float)
+    to2d = lambda p: c0+scale*np.array([p[0], p[1], 0])
+    light = np.array([-.45, .6, .66])/np.linalg.norm([-.45, .6, .66])
+    dark, pale = ManimColor("#4C2D91"), ManimColor("#E4DCFF")
+    thin = max(.4, 1.1*min(1, scale))
+
+    # Dark silhouette: shows through the gaps between subunits as crevices.
+    hull_pts = [to2d(p) for p in r]
+    angles = [math.atan2(p[1]-c0[1], p[0]-c0[0]) for p in hull_pts]
+    outline = [hull_pts[i] for i in np.argsort(angles)]
+    shell = VGroup(Polygon(*outline, fill_color="#4A2E8C", fill_opacity=1, stroke_width=0).scale(.995))
+    subunits, face_centres = VGroup(), []
+    for fi, f in enumerate(sorted(faces, key=lambda f: r[list(f)][:, 2].mean())):
         n = np.cross(r[f[1]]-r[f[0]], r[f[2]]-r[f[0]])
         n = n/np.linalg.norm(n)
         if n@r[list(f)].mean(axis=0) < 0:
             n = -n
         if n[2] <= 0:
             continue
-        shade = .35+.65*max(0, n@light)
-        color = interpolate_color(ManimColor(VIOLET_DARK), ManimColor("#C4B5FD"), shade)
-        shapes.add(Polygon(*[center+scale*np.array([r[i][0], r[i][1], 0]) for i in f], fill_color=color, fill_opacity=1,
-                           stroke_color="#EDE9FE", stroke_width=1.5))
-    spikes = VGroup()
-    for p in r:
-        if p[2] < -.3:
-            continue
-        base, tip = center+scale*np.array([p[0], p[1], 0]), center+scale*1.22*np.array([p[0], p[1], 0])
-        spikes.add(Line(base, tip, color=VIOLET_DARK, stroke_width=5), Dot(tip, radius=.09*scale, color="#A78BFA"))
-    return VGroup(spikes, shapes)
+        a, b, c = (r[i] for i in f)
+        g = (a+b+c)/3
+        face_centres.append(to2d(g))
+        mids = {(0, 1): (a+b)/2, (1, 2): (b+c)/2, (0, 2): (a+c)/2}
+        for k, (corner, m1, m2) in enumerate(((a, mids[(0, 1)], mids[(0, 2)]),
+                                             (b, mids[(1, 2)], mids[(0, 1)]),
+                                             (c, mids[(0, 2)], mids[(1, 2)]))):
+            kite = [corner, m1, g, m2]
+            kc = sum(kite)/4
+            # Each F subunit bulges slightly: tilt its normal toward the corner.
+            bulge = n+.35*(corner-g)/np.linalg.norm(corner-g)
+            bulge /= np.linalg.norm(bulge)
+            shade = .28+.72*max(0, bulge@light)
+            shade = min(1, max(0, shade+.06*math.sin(fi*3.1+k*1.7)))
+            colour = interpolate_color(dark, pale, shade)
+            pts = [to2d(kc+.93*(q-kc)) for q in kite]
+            subunits.add(Polygon(*pts, fill_color=colour, fill_opacity=1,
+                                 stroke_color=interpolate_color(colour, pale, .35), stroke_width=thin))
+    shell.add(subunits)
+
+    def knob(p):
+        """G pentamer: a short stalk and a ring of five lobes, foreshortened."""
+        unit = p/np.linalg.norm(p)
+        base, tip = to2d(p*1.02), to2d(p*1.2)
+        radial = tip-base
+        length = np.linalg.norm(radial[:2])
+        direction = radial/length if length > 1e-6 else np.array([1., 0, 0])
+        squash = max(.3, abs(unit[2]))
+        front = unit[2] > 0
+        body = interpolate_color(ManimColor("#5B21B6"), ManimColor("#C4B5FD"), .35+.55*max(0, unit@light))
+        group = VGroup(Line(base, tip, color="#4C1D95", stroke_width=6*min(1, scale)))
+        perp = np.array([-direction[1], direction[0], 0])
+        lobes = VGroup()
+        for j in range(5):
+            t = TAU*j/5+.3
+            offset = .085*scale*(math.cos(t)*perp+squash*math.sin(t)*direction)
+            lobes.add(Circle(radius=.055*scale, fill_color=body, fill_opacity=1, stroke_color="#4C1D95",
+                             stroke_width=thin).move_to(tip+offset))
+        lobes.add(Circle(radius=.04*scale, fill_color="#4C1D95", fill_opacity=1, stroke_width=0).move_to(tip))
+        group.add(lobes)
+        return group, tip, front
+
+    back, fronts, tips = VGroup(), VGroup(), []
+    for p in sorted(r, key=lambda q: q[2]):
+        group, tip, front = knob(p)
+        (fronts if front else back).add(group)
+        if front:
+            tips.append(tip)
+    capsid = VGroup(back, shell, fronts)
+    capsid.subunits, capsid.front_tips, capsid.face_centres = subunits, tips, face_centres
+    capsid.shell_width = shell[0].width
+    return capsid
 
 
 # --------------------------------------------------------------------------- genome ring
@@ -270,25 +293,28 @@ def _angle(position, length):
     return PI/2 - TAU*(position-1)/length
 
 
-def dna_ring(sequence, center=ORIGIN, radius=1.45, count=120, genes=True):
+def dna_ring(sequence, center=ORIGIN, radius=1.45, count=120, genes=True, dark=False):
     """Circular single-stranded DNA: one sugar-phosphate backbone with unpaired
     bases pointing inward (colours sample the real sequence) and the gene map
     as outer arcs. Returns a VGroup with .geo (rotate this) and .labels
     (gene letters that stay upright and follow their arcs)."""
     c = np.array(center, dtype=float)
     L = len(sequence)
+    halo_colours = ((1.42, "#50DCC8", .035), (1.2, "#50DCC8", .045), (.93, "#102434", .35)) if dark else (
+        (1.42, "#BAE6FD", .16), (1.2, "#99F6E4", .18), (.93, "#FFFFFF", .7))
     halo = VGroup(*(Circle(radius=radius*f, stroke_width=0, fill_color=col, fill_opacity=o).move_to(c)
-                    for f, col, o in ((1.42, "#BAE6FD", .16), (1.2, "#99F6E4", .18), (.93, "#FFFFFF", .7))))
+                    for f, col, o in halo_colours))
     ring_pt = lambda r, a: c+r*np.array([math.cos(a), math.sin(a), 0])
     backbone = ParametricFunction(lambda t: ring_pt(radius+.025*math.sin(count*t/2), t),
-                                  t_range=[0, TAU, TAU/720], color="#1E3A5F", stroke_width=7)
+                                  t_range=[0, TAU, TAU/720], color="#387D8A" if dark else "#1E3A5F", stroke_width=7)
     shine = ParametricFunction(lambda t: ring_pt(radius+.025*math.sin(count*t/2)+.012, t),
                                t_range=[0, TAU, TAU/720], color="#7DD3FC", stroke_width=2)
     beads, sticks, tips = VGroup(), VGroup(), VGroup()
     step = L//count
     for i in range(count):
         a = _angle(i*step+1, L)
-        colour = BASE_COLOURS.get(sequence[i*step], INK)
+        palette = {"A":"#65DCAA", "T":"#FF829B", "G":"#87BCFF", "C":"#F7C676"} if dark else BASE_COLOURS
+        colour = palette.get(sequence[i*step], INK)
         inner = radius-(.17 if i % 2 else .23)
         sticks.add(Line(ring_pt(radius-.03, a), ring_pt(inner, a), color=colour, stroke_width=3.2,
                         cap_style=CapStyleType.ROUND))

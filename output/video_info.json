@@ -17,15 +17,11 @@
       "channels": 2
     },
     {
-      "type": "subtitle",
-      "codec": "mov_text"
-    },
-    {
       "type": "data",
       "codec": "unknown"
     }
   ],
   "file": "From_Fragments_to_Genome_1080p.mp4",
-  "bytes": 64420748,
-  "sha256": "225e25d28d9d40f5d6a35bb2ef32a0a35e02db91fa1898a11f33873fe8c941a0"
+  "bytes": 71653756,
+  "sha256": "564d239d60834d4174e3d9d9d18aed69c919cb49c95fea30562fbd6cd4766058"
 }

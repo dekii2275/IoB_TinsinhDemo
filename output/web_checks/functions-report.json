@@ -1,0 +1,234 @@
+{
+  "scenarios": [
+    {
+      "name": "baseline",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 1,
+      "n50": 5386,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 100,
+      "overlap": {
+        "contigs": 1,
+        "n50": 5386,
+        "fraction": 100
+      }
+    },
+    {
+      "name": "coverage-3x",
+      "reads": 162,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 13,
+      "n50": 673,
+      "fraction": 95.06126995915336,
+      "identity": 100,
+      "rawFraction": 95.06126995915336,
+      "overlap": {
+        "contigs": 14,
+        "n50": 494,
+        "fraction": 95.06126995915336
+      }
+    },
+    {
+      "name": "reads-50nt",
+      "reads": 1077,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 14,
+      "n50": 651,
+      "fraction": 97.99480133679911,
+      "identity": 100,
+      "rawFraction": 97.99480133679911,
+      "overlap": {
+        "contigs": 16,
+        "n50": 651,
+        "fraction": 96.21240252506499
+      }
+    },
+    {
+      "name": "k-5",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 0,
+      "n50": 0,
+      "fraction": 0,
+      "identity": null,
+      "rawFraction": 0,
+      "overlap": null
+    },
+    {
+      "name": "k-81",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 2,
+      "n50": 5110,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 100,
+      "overlap": null
+    },
+    {
+      "name": "error-1pct",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 2,
+      "n50": 100,
+      "fraction": 3.713330857779428,
+      "identity": 95.5,
+      "rawFraction": 3.713330857779428,
+      "overlap": null
+    },
+    {
+      "name": "error-1pct-clean",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 1,
+      "n50": 5386,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 3.713330857779428,
+      "threshold": 3,
+      "overlap": null
+    },
+    {
+      "name": "error-1pct-manual-filter",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 1,
+      "n50": 5386,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 3.713330857779428,
+      "threshold": 5,
+      "overlap": null
+    },
+    {
+      "name": "error-1pct-trim-only",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 2,
+      "n50": 100,
+      "fraction": 3.713330857779428,
+      "identity": 95.5,
+      "rawFraction": 3.713330857779428,
+      "overlap": null
+    },
+    {
+      "name": "repeat-k31",
+      "reads": 600,
+      "G": 2000,
+      "minLen": 100,
+      "contigs": 3,
+      "n50": 600,
+      "fraction": 99.8,
+      "identity": 100,
+      "rawFraction": 99.8,
+      "overlap": null
+    },
+    {
+      "name": "repeat-k71",
+      "reads": 600,
+      "G": 2000,
+      "minLen": 100,
+      "contigs": 1,
+      "n50": 2000,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 100,
+      "overlap": null
+    },
+    {
+      "name": "phix-1000",
+      "reads": 300,
+      "G": 1000,
+      "minLen": 100,
+      "contigs": 1,
+      "n50": 1000,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 100,
+      "overlap": {
+        "contigs": 1,
+        "n50": 1000,
+        "fraction": 100
+      }
+    },
+    {
+      "name": "custom-300",
+      "reads": 90,
+      "G": 300,
+      "minLen": 60,
+      "contigs": 1,
+      "n50": 300,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 100,
+      "overlap": {
+        "contigs": 1,
+        "n50": 300,
+        "fraction": 100
+      }
+    },
+    {
+      "name": "overlap-off",
+      "reads": 1616,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 1,
+      "n50": 5386,
+      "fraction": 100,
+      "identity": 100,
+      "rawFraction": 100,
+      "overlap": null
+    },
+    {
+      "name": "filtered-empty",
+      "reads": 54,
+      "G": 5386,
+      "minLen": 100,
+      "contigs": 0,
+      "n50": 0,
+      "fraction": 0,
+      "identity": null,
+      "rawFraction": 37.30040846639436,
+      "threshold": 8,
+      "overlap": null
+    }
+  ],
+  "sweeps": [
+    {
+      "param": "k",
+      "total": 13,
+      "computed": 13
+    },
+    {
+      "param": "cov",
+      "total": 11,
+      "computed": 11
+    },
+    {
+      "param": "err",
+      "total": 9,
+      "computed": 9
+    },
+    {
+      "param": "len",
+      "total": 7,
+      "computed": 7
+    }
+  ],
+  "checks": [
+    "Same seed reproduces the same reads, graphs and assembly metrics; baseline reconstructs all 5,386 nt.",
+    "Worker skips impossible read lengths and returns structured errors for invalid k.",
+    "Input parsing, invalid DNA/k/seed/overlap, run submission and sweep validation pass."
+  ]
+}

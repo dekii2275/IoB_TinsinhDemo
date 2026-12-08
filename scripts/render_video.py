@@ -7,12 +7,19 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import av
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 from genome_demo.story import DURATIONS,TITLES
+
+
+def edition_output(edition=""):
+    if edition and not re.fullmatch(r"[a-zA-Z0-9_-]+", edition):
+        raise ValueError("Edition must contain only letters, numbers, hyphens or underscores")
+    return ROOT/"output"/edition if edition else ROOT/"output"
 
 
 def probe(path):
@@ -43,11 +50,13 @@ def poster(video,destination,seconds):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     parser=argparse.ArgumentParser()
     parser.add_argument("--quality",choices=("preview","full"),default="full")
     parser.add_argument("--scenes",nargs="+",type=int,default=list(range(1,11)))
     parser.add_argument("--skip-render",action="store_true")
     parser.add_argument("--force",action="store_true")
+    parser.add_argument("--edition",default="",help="Keep a named export and its renders separate from the original")
     args=parser.parse_args()
     full=args.quality=="full"
     width,height,fps=(1920,1080,30) if full else (960,540,15)
@@ -60,13 +69,20 @@ def main():
     environment["PATH"]=str(tools)+os.pathsep+environment.get("PATH","")
     environment["PYTHONIOENCODING"]="utf-8"
     environment["PYTHONPATH"]=str(ROOT)
-    out=ROOT/"output"
-    out.mkdir(exist_ok=True)
-    folder=ROOT/"media"/"videos"/"scenes"/f"{height}p{fps}"
+    out=edition_output(args.edition)
+    out.mkdir(parents=True,exist_ok=True)
+    media=ROOT/"media"/args.edition if args.edition else ROOT/"media"
+    folder=media/"videos"/"scenes"/f"{height}p{fps}"
+    environment["GENOME_DEMO_OUTPUT"]=str(out)
     def run(arguments):
         subprocess.run([str(ffmpeg),"-hide_banner","-loglevel","error","-y",*map(str,arguments)],
                        cwd=ROOT,check=True,env=environment)
-    sources=[ROOT/"genome_demo"/"scenes.py",ROOT/"results"/"experiments.json",ROOT/"manim.cfg"]
+    sources=[ROOT/"genome_demo"/"scenes.py",ROOT/"genome_demo"/"illustrations.py",
+             ROOT/"genome_demo"/"laboratory.py",
+             ROOT/"genome_demo"/"microscopy.py",
+             ROOT/"genome_demo"/"visual_theme.py",
+             ROOT/"results"/"experiments.json",ROOT/"manim.cfg",
+             *sorted((ROOT/"assets").glob("*.png"))]
     fingerprint=hashlib.sha256(b"".join(p.read_bytes() for p in sources)).hexdigest()
     for number in args.scenes:
         if not 1<=number<=10:
@@ -81,6 +97,7 @@ def main():
                 print(f"Rendering Scene{number:02d}: {TITLES[number-1]} ({DURATIONS[number-1]}s)",flush=True)
                 command=[sys.executable,"-m","manim","render","--format","mp4","-r",f"{width},{height}",
                          "--fps",str(fps),"--verbosity","ERROR","--progress_bar","none",
+                         "--media_dir",str(media),
                          "genome_demo/scenes.py",f"Scene{number:02d}"]
                 with log.open("w",encoding="utf-8") as handle:
                     result=subprocess.run(command,cwd=ROOT,env=environment,stdout=handle,stderr=subprocess.STDOUT)
@@ -110,8 +127,9 @@ def main():
     # ASS has an explicit 1920x1080 coordinate system, so font size and safe
     # margins remain correct at every resolution. Relative path avoids the
     # Windows drive-colon escape issue in FFmpeg's filter expression.
-    subtitle_filter="tpad=stop_mode=clone:stop_duration=1,ass=output/subtitles.vi.ass"
-    print("Mixing speech + ambient, embedding subtitles and chapter metadata",flush=True)
+    subtitle_path=(out/"subtitles.vi.ass").relative_to(ROOT).as_posix()
+    subtitle_filter=f"tpad=stop_mode=clone:stop_duration=1,ass={subtitle_path}"
+    print("Mixing speech + ambient, burning subtitles and writing chapters",flush=True)
     chapterfile=out/"chapters.ffmetadata"
     chapterlines=[";FFMETADATA1","title=From Fragments to Genome","artist=Bin · Đức · Duyên"]
     start=0
@@ -119,10 +137,13 @@ def main():
         chapterlines.extend(["[CHAPTER]","TIMEBASE=1/1000",f"START={start*1000}",f"END={(start+seconds)*1000}",f"title={index+1:02d}. {TITLES[index]}"])
         start+=seconds
     chapterfile.write_text("\n".join(chapterlines)+"\n",encoding="utf-8")
-    run(["-i",silent,"-i",soundtrack,"-i",subtitles,"-f","ffmetadata","-i",chapterfile,
-         "-map","0:v:0","-map","1:a:0","-map","2:0","-map_metadata","3","-map_chapters","3",
+    # Captions are already burned into the picture. Keep the editable SRT as a
+    # sidecar: an embedded text track can be auto-enabled by MP4 players, showing
+    # the same sentence a second time over the illustration.
+    run(["-i",silent,"-i",soundtrack,"-f","ffmetadata","-i",chapterfile,
+         "-map","0:v:0","-map","1:a:0","-map_metadata","2","-map_chapters","2",
          "-vf",subtitle_filter,"-c:v","libx264","-preset","fast","-crf","19","-pix_fmt","yuv420p",
-         "-c:a","aac","-b:a","192k","-c:s","mov_text","-metadata:s:s:0","language=vie",
+         "-c:a","aac","-b:a","192k",
          "-t",sum(DURATIONS),"-movflags","+faststart",final])
     metadata=probe(final)
     metadata["file"]=final.name
@@ -136,7 +157,7 @@ def main():
     for index,seconds in enumerate(DURATIONS):
         poster(final,stills/f"scene{index+1:02d}.jpg",offset+seconds-3)
         offset+=seconds
-    sheet=Image.new("RGB",(1920,1300),"#eef4fb")
+    sheet=Image.new("RGB",(1920,1300),"#091321")
     draw=ImageDraw.Draw(sheet)
     font=ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf",22)
     for index in range(10):
@@ -145,9 +166,9 @@ def main():
         frame=Image.open(stills/f"scene{index+1:02d}.jpg").resize((460,259))
         # Arrange two 960-wide cells, with a readable scene label beside each.
         sheet.paste(frame,(x,y))
-        draw.text((x+480,y+85),f"{index+1:02d}\n"+"\n".join(TITLES[index].split(" / ")),font=font,fill="#10223a")
+        draw.text((x+480,y+85),f"{index+1:02d}\n"+"\n".join(TITLES[index].split(" / ")),font=font,fill="#F0F6FF")
     sheet.save(out/"storyboard.jpg",quality=93)
-    poster(final,out/"poster.jpg",12)
+    poster(final,out/"poster.jpg",4.4)
     print(f"DONE: {final}\n{json.dumps(metadata,indent=2)}",flush=True)
 
 if __name__=="__main__":

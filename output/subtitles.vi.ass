@@ -6,66 +6,63 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Segoe UI,34,&H00F8F8F8,&H000000FF,&H00100804,&H00100804,0,0,0,0,100,100,0,0,1,2,0,2,90,90,28,1
+Style: Default,Segoe UI Semibold,38,&H00FFFFFF,&H000000FF,&H00100804,&H00100804,0,0,0,0,100,100,0,0,1,2.4,0,2,80,80,22,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:01.20,0:00:05.72,Default,,0,0,0,,Dưới kính hiển vi quang học, nhà khoa học quan sát vi\Nkhuẩn E coli.
-Dialogue: 0,0:00:05.74,0:00:11.17,Default,,0,0,0,,Muốn thấy những gì nhỏ hơn khoảng hai trăm nanômét, phải\Nchuyển sang kính hiển vi điện tử.
-Dialogue: 0,0:00:11.19,0:00:16.75,Default,,0,0,0,,Bám trên vi khuẩn là thực khuẩn thể Phi X một bảy bốn,\Nrộng chỉ khoảng hai mươi lăm nanômét.
-Dialogue: 0,0:00:16.76,0:00:23.87,Default,,0,0,0,,Vỏ của nó gồm sáu mươi protein F và mười hai gai protein\NG. Bên trong là một vòng ADN mạch đơn, dài năm nghìn
-Dialogue: 0,0:00:23.89,0:00:25.58,Default,,0,0,0,,ba trăm tám mươi sáu nuclêôtit.
-Dialogue: 0,0:00:25.60,0:00:32.98,Default,,0,0,0,,Năm 1977, Frederick Sanger đọc trọn vẹn bộ gen này, bộ gen\NADN đầu tiên trong lịch sử.
-Dialogue: 0,0:00:33.00,0:00:36.62,Default,,0,0,0,,Hôm nay, ta đọc lại nó bằng thuật toán đồ thị.
-Dialogue: 0,0:00:40.20,0:00:43.94,Default,,0,0,0,,Nhưng máy giải trình tự không đọc một mạch từ đầu đến\Ncuối.
-Dialogue: 0,0:00:43.95,0:00:50.32,Default,,0,0,0,,Mẫu ADN được nạp vào máy, cắt thành những mảnh ngắn, rồi\Ngắn lên một tấm kính gọi là flow cell.
-Dialogue: 0,0:00:50.34,0:00:53.55,Default,,0,0,0,,Mỗi mảnh được nhân bản tại chỗ thành một cụm.
-Dialogue: 0,0:00:53.56,0:01:00.14,Default,,0,0,0,,Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang\Nvà chụp ảnh; màu sắc cho biết base tiếp theo.
-Dialogue: 0,0:01:00.15,0:01:04.00,Default,,0,0,0,,Kết quả là hàng nghìn đoạn đọc ngắn, không kèm vị trí.
-Dialogue: 0,0:01:04.01,0:01:10.60,Default,,0,0,0,,Ta mô phỏng điều đó trên máy tính: một nghìn sáu trăm mười\Nsáu đoạn đọc dài một trăm nuclêôtit, độ phủ ba mươi
-Dialogue: 0,0:01:10.61,0:01:10.87,Default,,0,0,0,,lần.
-Dialogue: 0,0:01:10.89,0:01:15.29,Default,,0,0,0,,Rồi xáo trộn tất cả, chỉ còn lại những chuỗi ký tự rời\Nrạc.
-Dialogue: 0,0:01:15.30,0:01:19.13,Default,,0,0,0,,Vậy, làm sao ghép chúng lại thành bộ gen ban đầu?
-Dialogue: 0,0:01:22.20,0:01:28.46,Default,,0,0,0,,Cách tự nhiên nhất là so từng cặp đoạn đọc: nếu đuôi đoạn\Nnày trùng với đầu đoạn kia, hãy nối chúng lại.
-Dialogue: 0,0:01:28.48,0:01:31.42,Default,,0,0,0,,Với ba đoạn, việc đó thật dễ.
-Dialogue: 0,0:01:31.44,0:01:36.95,Default,,0,0,0,,Nhưng ở đây có một nghìn bốn trăm mười lăm đoạn khác nhau,\Ntức là hai triệu cặp cần so sánh.
-Dialogue: 0,0:01:36.96,0:01:41.76,Default,,0,0,0,,Đồ thị thu được có hơn hai mươi lăm nghìn cạnh, và đỉnh\Nnào cũng rẽ nhánh.
-Dialogue: 0,0:01:41.78,0:01:45.41,Default,,0,0,0,,Thuật toán phải chọn tham lam từng bước để tìm đường đi.
-Dialogue: 0,0:01:52.20,0:01:57.07,Default,,0,0,0,,Năm 2001, Pevzner và cộng sự đề xuất một cách nhìn khác.
-Dialogue: 0,0:01:57.09,0:01:59.65,Default,,0,0,0,,Đừng so các đoạn đọc với nhau.
-Dialogue: 0,0:01:59.66,0:02:04.08,Default,,0,0,0,,Hãy cắt mỗi đoạn thành những chuỗi con dài k, gọi là k\Nmer.
-Dialogue: 0,0:02:04.10,0:02:08.49,Default,,0,0,0,,Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó.
-Dialogue: 0,0:02:08.50,0:02:12.68,Default,,0,0,0,,Những k mer giống nhau tự gộp lại, không cần so cặp nào.
-Dialogue: 0,0:02:12.70,0:02:18.68,Default,,0,0,0,,Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn lần\Nquan sát gộp lại thành năm nghìn ba trăm tám mươi sáu
-Dialogue: 0,0:02:18.69,0:02:20.61,Default,,0,0,0,,cạnh, không còn một chỗ rẽ nhánh nào.
-Dialogue: 0,0:02:25.20,0:02:27.02,Default,,0,0,0,,Giờ là cuộc đua.
-Dialogue: 0,0:02:27.03,0:02:30.59,Default,,0,0,0,,Cùng bộ gen, cùng đoạn đọc, cùng một máy tính.
-Dialogue: 0,0:02:30.61,0:02:34.09,Default,,0,0,0,,De Bruijn về đích sau khoảng bảy mươi tư mili giây.
-Dialogue: 0,0:02:34.11,0:02:38.00,Default,,0,0,0,,Đồ thị chồng lấp mất hơn một giây, chậm gấp mười bốn lần.
-Dialogue: 0,0:02:38.01,0:02:42.29,Default,,0,0,0,,Điều thú vị là ở độ phủ thấp, đồ thị chồng lấp lại nhanh\Nhơn.
-Dialogue: 0,0:02:42.31,0:02:48.37,Default,,0,0,0,,Nhưng mỗi khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng\Ngấp bốn, và khoảng cách cứ thế doãng ra.
-Dialogue: 0,0:02:53.20,0:03:00.70,Default,,0,0,0,,De Bruijn còn có một núm vặn: độ dài k. K bằng năm thì quá\Nngắn, mọi thứ rối thành một búi, không ráp được
-Dialogue: 0,0:03:00.71,0:03:01.25,Default,,0,0,0,,contig nào.
-Dialogue: 0,0:03:01.26,0:03:04.25,Default,,0,0,0,,K bằng ba mươi mốt gỡ rối hoàn toàn.
-Dialogue: 0,0:03:04.26,0:03:08.77,Default,,0,0,0,,Còn k bằng tám mươi mốt thì quá dài, đồ thị đứt làm năm\Nmảnh.
-Dialogue: 0,0:03:13.20,0:03:16.04,Default,,0,0,0,,Nhưng máy giải trình tự không hoàn hảo.
-Dialogue: 0,0:03:16.05,0:03:20.11,Default,,0,0,0,,Chỉ một base đọc sai cũng sinh ra tới ba mươi mốt k mer\Ngiả.
-Dialogue: 0,0:03:20.12,0:03:26.53,Default,,0,0,0,,Với một phần trăm lỗi, đồ thị phình từ năm nghìn lên gần\Nba mươi lăm nghìn đỉnh, và chỉ chín phần trăm bộ gen
-Dialogue: 0,0:03:26.54,0:03:27.30,Default,,0,0,0,,còn ráp được.
-Dialogue: 0,0:03:27.31,0:03:31.96,Default,,0,0,0,,Ba phần trăm lỗi: hơn bảy mươi hai nghìn đỉnh, chằng chịt\Nnhánh rẽ.
-Dialogue: 0,0:03:31.98,0:03:34.26,Default,,0,0,0,,Bộ gen bị chôn vùi.
-Dialogue: 0,0:03:41.20,0:03:44.01,Default,,0,0,0,,May thay, lỗi để lại dấu vết.
-Dialogue: 0,0:03:44.02,0:03:47.39,Default,,0,0,0,,Hãy đếm xem mỗi k mer xuất hiện bao nhiêu lần.
-Dialogue: 0,0:03:47.40,0:03:53.61,Default,,0,0,0,,K mer đúng được đọc lại khoảng mười lăm lần trở lên; k mer\Ndo lỗi thường chỉ xuất hiện một, hai lần.
-Dialogue: 0,0:03:53.62,0:03:59.21,Default,,0,0,0,,Ta đặt ngưỡng ở chỗ trũng giữa hai đỉnh, là năm lần, và bỏ\Ncác k mer hiếm hơn.
-Dialogue: 0,0:03:59.22,0:04:02.46,Default,,0,0,0,,Rồi cắt nốt nhánh cụt và bong bóng còn sót.
-Dialogue: 0,0:04:02.48,0:04:08.60,Default,,0,0,0,,Với một phần trăm lỗi, tỷ lệ khôi phục tăng từ chín lên\Nmột trăm phần trăm, trong một contig duy nhất.
-Dialogue: 0,0:04:11.20,0:04:13.40,Default,,0,0,0,,Giờ là lúc ghép lại.
-Dialogue: 0,0:04:13.42,0:04:20.24,Default,,0,0,0,,Đi theo con đường duy nhất qua đồ thị, De Bruijn thu được\Nmột contig dài năm nghìn ba trăm tám mươi sáu
-Dialogue: 0,0:04:20.25,0:04:20.53,Default,,0,0,0,,nuclêôtit.
-Dialogue: 0,0:04:20.55,0:04:25.15,Default,,0,0,0,,Đặt nó cạnh bộ gen gốc: khớp từng base, một trăm phần\Ntrăm.
-Dialogue: 0,0:04:25.17,0:04:30.61,Default,,0,0,0,,Uốn lại, vòng gen khép kín, và từng gen của Phi X trở về\Nđúng chỗ.
-Dialogue: 0,0:04:30.63,0:04:35.43,Default,,0,0,0,,Đồ thị chồng lấp cũng tới đích với cùng kết quả, chỉ là\Nchậm hơn.
-Dialogue: 0,0:04:43.20,0:04:48.78,Default,,0,0,0,,Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này.
-Dialogue: 0,0:04:48.80,0:04:54.87,Default,,0,0,0,,Hôm nay, từ một nghìn sáu trăm mảnh ghép, máy tính dựng\Nlại nó trong chưa đến một phần mười giây.
-Dialogue: 0,0:04:54.89,0:04:58.11,Default,,0,0,0,,Từ những mảnh ghép, đến một bộ gen.
+Dialogue: 0,0:00:01.20,0:00:05.85,Default,,0,0,0,,Một nghìn sáu trăm mười sáu mảnh ADN ngắn, bị xáo trộn\Nhoàn toàn.
+Dialogue: 0,0:00:05.86,0:00:08.71,Default,,0,0,0,,Không mảnh nào cho biết nó nằm ở đâu.
+Dialogue: 0,0:00:08.72,0:00:11.72,Default,,0,0,0,,Làm sao ghép chúng lại thành một bộ gen?
+Dialogue: 0,0:00:11.74,0:00:18.79,Default,,0,0,0,,Các mảnh này đến từ Phi X một bảy bốn, một virus nhỏ bám\Ntrên vi khuẩn E coli, rộng chỉ khoảng hai mươi lăm
+Dialogue: 0,0:00:18.80,0:00:19.07,Default,,0,0,0,,nanômét.
+Dialogue: 0,0:00:19.09,0:00:24.40,Default,,0,0,0,,Bên trong vỏ là một vòng ADN mạch đơn dài năm nghìn ba\Ntrăm tám mươi sáu nuclêôtit.
+Dialogue: 0,0:00:24.41,0:00:32.24,Default,,0,0,0,,Năm 1977, nhóm của Frederick Sanger đọc trọn bộ gen này,\Nbộ gen ADN đầu tiên được giải trình tự.
+Dialogue: 0,0:00:40.20,0:00:42.70,Default,,0,0,0,,Vì sao lại là những mảnh vụn?
+Dialogue: 0,0:00:42.71,0:00:46.88,Default,,0,0,0,,Vì máy giải trình tự không đọc bộ gen một mạch từ đầu đến\Ncuối.
+Dialogue: 0,0:00:46.90,0:00:52.30,Default,,0,0,0,,Mẫu ADN được cắt thành mảnh ngắn, rồi gắn lên một tấm kính\Ngọi là flow cell.
+Dialogue: 0,0:00:52.31,0:00:55.51,Default,,0,0,0,,Mỗi mảnh được nhân bản tại chỗ thành một cụm.
+Dialogue: 0,0:00:55.53,0:01:02.24,Default,,0,0,0,,Ở mỗi chu kỳ, máy gắn thêm một nuclêôtit phát huỳnh quang\Nrồi chụp ảnh; màu của cụm cho biết base tiếp theo.
+Dialogue: 0,0:01:02.25,0:01:08.66,Default,,0,0,0,,Chúng tôi mô phỏng quá trình này: một nghìn sáu trăm mười\Nsáu đoạn đọc dài một trăm nuclêôtit, độ phủ ba mươi
+Dialogue: 0,0:01:08.67,0:01:08.94,Default,,0,0,0,,lần.
+Dialogue: 0,0:01:08.95,0:01:12.42,Default,,0,0,0,,Xáo trộn lên, ta có đúng câu đố ban đầu.
+Dialogue: 0,0:01:12.44,0:01:17.95,Default,,0,0,0,,Có hai cách để giải: so từng cặp mảnh, hoặc cắt mỗi mảnh\Nthành những đoạn ngắn hơn.
+Dialogue: 0,0:01:22.20,0:01:28.58,Default,,0,0,0,,Cách trực tiếp nhất là so từng cặp đoạn đọc: nếu phần cuối\Nđoạn này trùng với phần đầu đoạn kia, ta nối chúng
+Dialogue: 0,0:01:28.60,0:01:28.80,Default,,0,0,0,,lại.
+Dialogue: 0,0:01:28.81,0:01:32.02,Default,,0,0,0,,Với ba đoạn, việc này rất đơn giản.
+Dialogue: 0,0:01:32.04,0:01:37.60,Default,,0,0,0,,Nhưng dữ liệu có một nghìn bốn trăm mười lăm đoạn khác\Nnhau, tức khoảng hai triệu cặp phải so sánh.
+Dialogue: 0,0:01:37.61,0:01:43.28,Default,,0,0,0,,Đồ thị chồng lấp thu được có hơn hai mươi lăm nghìn cạnh,\Nvà đỉnh nào cũng có nhiều hướng đi tiếp.
+Dialogue: 0,0:01:43.30,0:01:47.99,Default,,0,0,0,,Chương trình dùng chiến lược tham lam: ở mỗi bước, chọn\Nchồng lấp dài nhất.
+Dialogue: 0,0:01:52.20,0:01:58.36,Default,,0,0,0,,Năm 2001, Pevzner, Tang và Waterman đề xuất dùng đồ thị De\NBruijn.
+Dialogue: 0,0:01:58.38,0:02:04.55,Default,,0,0,0,,Thay vì so các đoạn đọc với nhau, ta cắt mỗi đoạn thành\Ncác chuỗi con dài k, gọi là k mer.
+Dialogue: 0,0:02:04.56,0:02:08.96,Default,,0,0,0,,Mỗi k mer là một cạnh, nối tiền tố với hậu tố của nó.
+Dialogue: 0,0:02:08.98,0:02:13.62,Default,,0,0,0,,Các k mer giống nhau rơi vào cùng một cạnh, nên không phải\Nso từng cặp.
+Dialogue: 0,0:02:13.64,0:02:19.88,Default,,0,0,0,,Với k bằng ba mươi mốt, hơn một trăm mười ba nghìn k mer\Nđược thu gọn còn năm nghìn ba trăm tám mươi sáu cạnh,
+Dialogue: 0,0:02:19.89,0:02:21.34,Default,,0,0,0,,không có đỉnh rẽ nhánh nào.
+Dialogue: 0,0:02:25.20,0:02:29.54,Default,,0,0,0,,Bây giờ đo thời gian chạy, trên cùng bộ đoạn đọc và cùng\Nmột máy tính.
+Dialogue: 0,0:02:29.56,0:02:33.07,Default,,0,0,0,,De Bruijn chạy xong trong khoảng bảy mươi tư mili giây.
+Dialogue: 0,0:02:33.08,0:02:37.11,Default,,0,0,0,,Đồ thị chồng lấp mất hơn một giây, chậm hơn khoảng mười\Nbốn lần.
+Dialogue: 0,0:02:37.13,0:02:41.19,Default,,0,0,0,,Ở độ phủ thấp thì ngược lại, đồ thị chồng lấp nhanh hơn\Nmột chút.
+Dialogue: 0,0:02:41.21,0:02:46.87,Default,,0,0,0,,Nhưng khi số đoạn đọc tăng gấp đôi, số cặp cần so tăng gấp\Nbốn, nên chênh lệch ngày càng lớn.
+Dialogue: 0,0:02:53.20,0:02:57.51,Default,,0,0,0,,Với De Bruijn, độ dài k ảnh hưởng mạnh đến kết quả.
+Dialogue: 0,0:02:57.52,0:03:02.26,Default,,0,0,0,,K bằng năm thì quá ngắn, đồ thị rối và không tạo được\Ncontig nào.
+Dialogue: 0,0:03:02.28,0:03:05.24,Default,,0,0,0,,K bằng ba mươi mốt cho đúng một contig.
+Dialogue: 0,0:03:05.25,0:03:09.69,Default,,0,0,0,,K bằng tám mươi mốt thì quá dài, đồ thị bị đứt thành năm\Nmảnh.
+Dialogue: 0,0:03:13.20,0:03:16.66,Default,,0,0,0,,Trên thực tế, máy giải trình tự có đọc sai.
+Dialogue: 0,0:03:16.68,0:03:21.41,Default,,0,0,0,,Một base sai có thể tạo ra tới ba mươi mốt k mer không có\Ntrong bộ gen.
+Dialogue: 0,0:03:21.42,0:03:27.64,Default,,0,0,0,,Với một phần trăm lỗi, số đỉnh tăng từ khoảng năm nghìn\Nlên gần ba mươi lăm nghìn, và chỉ ráp được chín phần
+Dialogue: 0,0:03:27.66,0:03:28.42,Default,,0,0,0,,trăm bộ gen.
+Dialogue: 0,0:03:28.44,0:03:33.88,Default,,0,0,0,,Với ba phần trăm lỗi, đồ thị có hơn bảy mươi hai nghìn\Nđỉnh và rất nhiều nhánh rẽ.
+Dialogue: 0,0:03:41.20,0:03:45.44,Default,,0,0,0,,Để tách k mer lỗi, ta đếm số lần mỗi k mer xuất hiện.
+Dialogue: 0,0:03:45.45,0:03:51.40,Default,,0,0,0,,K mer đúng thường xuất hiện từ khoảng mười lăm lần trở\Nlên; k mer lỗi phần lớn chỉ một hoặc hai lần.
+Dialogue: 0,0:03:51.41,0:03:57.11,Default,,0,0,0,,Ngưỡng được đặt ở chỗ trũng của biểu đồ, là năm lần, và\Ncác k mer hiếm hơn bị loại.
+Dialogue: 0,0:03:57.12,0:04:00.34,Default,,0,0,0,,Sau đó cắt nhánh cụt và gộp các bong bóng.
+Dialogue: 0,0:04:00.35,0:04:06.74,Default,,0,0,0,,Với một phần trăm lỗi, phần bộ gen ráp được tăng từ chín\Nlên một trăm phần trăm, trong một contig duy nhất.
+Dialogue: 0,0:04:11.20,0:04:13.85,Default,,0,0,0,,Đây là lời giải của câu đố.
+Dialogue: 0,0:04:13.86,0:04:20.73,Default,,0,0,0,,Trên dữ liệu không lỗi, con đường duy nhất qua đồ thị De\NBruijn cho ra một contig dài năm nghìn ba trăm tám
+Dialogue: 0,0:04:20.74,0:04:21.59,Default,,0,0,0,,mươi sáu nuclêôtit.
+Dialogue: 0,0:04:21.60,0:04:25.62,Default,,0,0,0,,So với bộ gen tham chiếu, contig khớp hoàn toàn.
+Dialogue: 0,0:04:25.64,0:04:31.49,Default,,0,0,0,,Nối hai đầu lại, ta được bộ gen vòng, với các gen của Phi\NX ở đúng vị trí.
+Dialogue: 0,0:04:31.51,0:04:35.78,Default,,0,0,0,,Đồ thị chồng lấp cũng cho kết quả giống hệt, nhưng chậm\Nhơn.
+Dialogue: 0,0:04:43.20,0:04:48.80,Default,,0,0,0,,Năm 1977, nhóm của Sanger mất nhiều năm để đọc bộ gen này.
+Dialogue: 0,0:04:48.81,0:04:53.49,Default,,0,0,0,,Ngày nay, máy tính giải câu đố này trong chưa đến một phần\Nmười giây.
+Dialogue: 0,0:04:53.51,0:04:56.90,Default,,0,0,0,,Và bây giờ, đến lượt các bạn thử.
