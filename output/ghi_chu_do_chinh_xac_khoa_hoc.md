@@ -12,7 +12,7 @@ Tài liệu này giải thích từng hình trong chuỗi zoom mở đầu video
 ## 2. Vi khuẩn E. coli dưới kính hiển vi quang học
 
 - *Escherichia coli* là trực khuẩn (hình que), dài khoảng **1–2 µm**, rộng khoảng **0,5–1 µm**. Video ghi "dài khoảng 2 µm".
-- Màu hồng là màu của vi khuẩn **Gram âm** sau khi nhuộm Gram (E. coli là Gram âm, bắt màu thuốc nhuộm phụ safranin). Đây **không phải ảnh chụp**: hình được tính bằng mô hình quang học đơn giản trong `genome_demo/microscopy.py` (thuốc nhuộm hấp thụ ánh sáng theo định luật Beer–Lambert, ánh sáng nền không đều, vài tế bào lệch tiêu cự nên mờ, vụn thuốc nhuộm, nhiễu cảm biến) và lưu thành ảnh `assets/ecoli_brightfield_s3.png`. Có tế bào đang phân đôi (eo ở giữa), tế bào nằm nối đuôi nhau và nằm thành cụm; các tế bào không chồng lên nhau.
+- Màu hồng là màu của vi khuẩn **Gram âm** sau khi nhuộm Gram (E. coli là Gram âm, bắt màu thuốc nhuộm phụ safranin). Đây **không phải ảnh chụp**: hình được tính bằng mô hình quang học đơn giản trong `backend/genome_demo/video/microscopy.py` (thuốc nhuộm hấp thụ ánh sáng theo định luật Beer–Lambert, ánh sáng nền không đều, vài tế bào lệch tiêu cự nên mờ, vụn thuốc nhuộm, nhiễu cảm biến) và lưu thành ảnh `assets/ecoli_brightfield_s3.png`. Có tế bào đang phân đôi (eo ở giữa), tế bào nằm nối đuôi nhau và nằm thành cụm; các tế bào không chồng lên nhau.
 - Các vùng màu loang bên trong que chỉ minh họa sự không đồng đều của thuốc nhuộm, **không phải ADN, ribosome hay các lớp màng đã được phân giải**. Cảnh quang học không vẽ chi tiết phân tử hoặc roi/lông nhỏ; cấu trúc giải thích xuất hiện riêng trong sơ đồ cắt lớp tiếp theo.
 - Huy hiệu mới **"TRƯỜNG NHÌN ≈ 12 µm"** mô tả đường kính vùng tròn quan sát, thay cho ước lượng chiều rộng toàn khung. Hệ số quy đổi là bán kính hình / 6 µm; thước **2 µm** bên trong vùng tròn dùng cùng hệ số với kích thước tế bào. Các tế bào được dựng dài 1,4–2,8 µm (tế bào đang phân đôi 2,4–3,0 µm), rộng 0,55–0,75 µm.
 - Tiêu bản nhuộm Gram đã cố định nên vi khuẩn **không bơi hoặc tự xoay**. Hiệu ứng nhấn nhẹ chỉ hướng sự chú ý, không biểu diễn chuyển động sống.
@@ -133,7 +133,7 @@ Các giá trị này là ước lượng bậc độ lớn để người xem c�
 
 ## 10. Âm thanh
 
-- Mọi hiệu ứng âm thanh (tiếng vút khi zoom, tiếng tách mỗi chu kỳ, tiếng chuông khi về đích, hợp âm khi vòng gen khép lại) và nhạc nền đều được tổng hợp bằng code trong `scripts/build_audio.py`. Không dùng mẫu âm thanh có bản quyền.
+- Mọi hiệu ứng âm thanh (tiếng vút khi zoom, tiếng tách mỗi chu kỳ, tiếng chuông khi về đích, hợp âm khi vòng gen khép lại) và nhạc nền đều được tổng hợp bằng code trong `backend/scripts/build_audio.py`. Không dùng mẫu âm thanh có bản quyền.
 - Nhạc nền dùng giọng La thứ cho phần đặt vấn đề và chuyển dần sang Đô trưởng ở cao trào.
 
 

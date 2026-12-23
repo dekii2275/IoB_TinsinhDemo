@@ -1,0 +1,344 @@
+% !TeX program = pdflatex
+\documentclass[a4paper,oneside,12pt]{book}
+
+\usepackage[utf8]{vietnam}
+\usepackage[T5]{fontenc}
+\usepackage{times}
+\usepackage[left=2.5cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Lắp ráp bộ gen ứng dụng đồ thị de Bruijn},
+    pdfauthor={Nguyễn Minh Anh, Đặng Hải Bình, Chu Thị Mai Duyên, Nguyễn Trọng Đức}
+}
+\hypersetup{pageanchor=false}
+
+\setstretch{1.2}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{10pt}{12pt}\selectfont\textbf{Lắp ráp bộ gen ứng dụng đồ thị de Bruijn}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14.5pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\fontsize{10pt}{12pt}\selectfont\textbf{Lắp ráp bộ gen ứng dụng đồ thị de Bruijn}}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\captionsetup{font={small,it},labelfont=bf,textfont=it}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+
+% Thông tin bìa được giữ theo bản thảo trong tệp ZIP.
+\newcommand{\tenDeTai}{LẮP RÁP BỘ GEN\\[0.2cm] ỨNG DỤNG ĐỒ THỊ DE BRUIJN}
+\newcommand{\hocPhan}{Nhập môn Tin sinh học}
+\newcommand{\gvhd}{PGS TS. Nguyễn Thị Hồng Minh}
+\newcommand{\lop}{MAT 3390}
+
+\begin{document}
+
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\thisfancypage{\setlength{\fboxsep}{8pt}\setlength{\fboxrule}{2pt}\fbox}{}
+\begin{center}
+\textbf{\fontsize{14pt}{16pt}\selectfont ĐẠI HỌC QUỐC GIA HÀ NỘI}
+
+\vspace{0.3cm}
+\textbf{\fontsize{14pt}{16pt}\selectfont TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}
+
+\vspace{1.3cm}
+\IfFileExists{image/HUS.jpg}{\includegraphics[width=3.6cm]{image/HUS.jpg}}{}
+
+\vspace{0.8cm}
+\textbf{\fontsize{18pt}{20pt}\selectfont BÁO CÁO CUỐI KỲ}
+
+\vspace{0.5cm}
+\textbf{\fontsize{18pt}{22pt}\selectfont \tenDeTai}
+
+\vspace{1cm}
+{\fontsize{12pt}{15pt}\selectfont
+\begin{tabular}{@{}ll@{}}
+Học phần: & \hocPhan \\
+Lớp học phần: & \lop \\
+Giảng viên: & \gvhd \\
+Sinh viên thực hiện: & Nguyễn Minh Anh -- 23001495 \\
+ & Đặng Hải Bình -- 23001502 \\
+ & Chu Thị Mai Duyên -- 23001510 \\
+ & Nguyễn Trọng Đức -- 23001961 \\
+\end{tabular}}
+
+\vfill
+\textbf{\fontsize{14pt}{16pt}\selectfont Hà Nội -- 2026}
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\frontmatter
+\chapter*{TÓM TẮT}
+\addcontentsline{toc}{chapter}{TÓM TẮT}
+Báo cáo xây dựng và khảo sát một chương trình lắp ráp trình tự DNA ở quy mô học tập. Hai cách biểu diễn đồ thị được so sánh gồm đồ thị chồng lấp trên các reads và đồ thị de Bruijn trên các k-mer. Dữ liệu được mô phỏng từ trình tự tham chiếu vòng của phage phiX174 dài 5.386 nucleotide, với chiều dài read 100 bp. Các phép thử khảo sát độ phủ, độ dài k-mer và lỗi thay thế. Với reads không lỗi, đồ thị de Bruijn tạo được một contig đúng 5.386 bp ở độ phủ từ 10x trở lên khi dùng $k=31$. Ở cấu hình 30x, thời gian trung vị của phép lắp ráp de Bruijn là 74,3 ms, trong khi phép ghép chồng lấp tham lam mất 1.044,6 ms. Khi thêm lỗi thay thế 1\%, bộ làm sạch thử nghiệm giảm số cạnh của đồ thị nhưng chỉ nâng phần bộ gen được khôi phục từ 9,28\% lên 10,56\%. Kết quả cho thấy cách biểu diễn de Bruijn hiệu quả trên dữ liệu sạch trong bài thử nhỏ này, đồng thời bộc lộ giới hạn lớn khi có lỗi và khi lựa chọn k không phù hợp. Đây là bộ mô phỏng minh họa, chưa thay thế một hệ thống lắp ráp bộ gen dùng cho dữ liệu giải trình tự thực tế.
+
+\chapter*{DANH MỤC TỪ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{DANH MỤC TỪ VIẾT TẮT}
+\noindent\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Từ viết tắt} & \textbf{Giải thích} \\
+\midrule
+DNA & Axit deoxyribonucleic \\
+bp & Cặp base \\
+k-mer & Đoạn con liên tiếp có độ dài $k$ \\
+N50 & Độ dài mà các contig dài ít nhất bằng giá trị đó chiếm một nửa tổng chiều dài lắp ráp \\
+\bottomrule
+\end{tabularx}
+
+\tableofcontents
+\cleardoublepage
+\addcontentsline{toc}{chapter}{\texorpdfstring{\listfigurename}{DANH MUC HINH VE}}
+\listoffigures
+\cleardoublepage
+\addcontentsline{toc}{chapter}{\texorpdfstring{\listtablename}{DANH MUC BANG BIEU}}
+\listoftables
+\cleardoublepage
+
+\mainmatter
+\chapter{TỔNG QUAN VỀ BÀI TOÁN LẮP RÁP BỘ GEN}
+\label{chap:overview}
+
+\section{Đặt vấn đề}
+Máy giải trình tự thường trả về tập hợp các đoạn DNA ngắn thay vì một trình tự bộ gen liên tục. Bài toán lắp ráp bộ gen là suy luận thứ tự các đoạn đọc này để khôi phục một hoặc nhiều trình tự dài hơn, gọi là contig. Trong lắp ráp de novo, thuật toán chỉ dựa vào các reads và không dùng trình tự tham chiếu để quyết định thứ tự nối. Các vùng lặp, độ phủ thấp và lỗi giải trình tự có thể tạo ra nhiều cách nối hợp lý hoặc làm đứt gãy đồ thị.
+
+Mục tiêu của đề tài là hiện thực một phiên bản đơn giản của hai cách biểu diễn thường dùng trong bài toán này, sau đó so sánh chúng trên dữ liệu được mô phỏng có kiểm soát. Trọng tâm là quan sát ảnh hưởng của độ phủ, tham số $k$ và lỗi thay thế đến cấu trúc đồ thị và chất lượng contig.
+
+\section{Đồ thị chồng lấp}
+Trong cách biểu diễn chồng lấp, mỗi read khác nhau là một đỉnh. Có một cung có hướng từ read $a$ đến read $b$ nếu hậu tố của $a$ trùng với tiền tố của $b$ đủ dài. Một cách lắp ráp lý tưởng có thể được phát biểu như việc tìm đường đi qua các reads, thường liên hệ với bài toán đường đi Hamilton. Các thuật toán lắp ráp thực tế cần xử lý reads lặp, lỗi và các lựa chọn nhánh, vì vậy việc tìm lời giải chính xác có thể tốn kém.
+
+\section{Đồ thị de Bruijn}
+Với một số nguyên dương $k$, mỗi read được phân rã thành các k-mer chồng lấn. Trong đồ thị de Bruijn, một k-mer trở thành cạnh có hướng từ tiền tố độ dài $k-1$ tới hậu tố độ dài $k-1$. Việc lắp ghép các cạnh liên tiếp tương ứng với việc khôi phục trình tự. Cấu trúc này liên hệ bài toán lắp ráp với đường đi Euler, vốn đi qua mỗi cạnh đúng một lần trong đồ thị đã xác định \cite{pevzner2001eulerian,compeau2011debruijn}.
+
+\section{Phạm vi thực hiện}
+Chương trình trong dự án mô phỏng reads từ một genome vòng nhỏ, sử dụng một chiều định hướng và chỉ thêm lỗi thay thế. Phép so sánh tập trung vào một hiện thực học tập của đồ thị chồng lấp và đồ thị de Bruijn. Chương trình chưa mô phỏng lỗi chèn hoặc xóa, chất lượng base, paired-end, xử lý reverse-complement tổng quát hay bộ gen lớn. Do đó các kết quả dưới đây chỉ mô tả cấu hình thử nghiệm đã nêu.
+
+\chapter{PHƯƠNG PHÁP}
+\label{chap:methods}
+
+\section{Dữ liệu và mô phỏng reads}
+Trình tự tham chiếu là Escherichia phage phiX174, accession RefSeq \texttt{NC\_001422.1}. Bản ghi NCBI có chiều dài 5.386 nucleotide \cite{ncbiPhiX174}. Tính chất genome vòng được giữ trong bước mô phỏng để reads có thể đi qua điểm nối cuối--đầu.
+
+Với chiều dài genome $G$, chiều dài read $L$ và độ phủ mục tiêu $C$, số reads được tạo gần đúng theo công thức
+\begin{equation}
+N = \operatorname{round}\left(\frac{G C}{L}\right).
+\end{equation}
+Vị trí bắt đầu mỗi read được lấy ngẫu nhiên trên genome vòng. Seed bằng 42 giúp tái lập các bộ dữ liệu trong lần chạy đã ghi nhận. Ở bộ dữ liệu chuẩn, $G=5386$, $L=100$, $C=30$, $N=1616$ và độ phủ hiệu dụng là 30,004x.
+
+\begin{table}[H]
+\centering
+\caption{Cấu hình các phép thử được lưu trong dự án.}
+\label{tab:setup}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Tham số} & \textbf{Giá trị khảo sát} \\
+\midrule
+Trình tự tham chiếu & phiX174, vòng, 5.386 nt \\
+Chiều dài read & 100 bp \\
+Độ phủ & 2x, 5x, 10x, 20x, 30x và 50x \\
+Độ dài k-mer $k$ & 5, 11, 21, 31, 51 và 81 \\
+Tỷ lệ lỗi thay thế & 0\%, 0,5\%, 1\%, 2\% và 3\% \\
+Ngưỡng overlap & Tối thiểu 31 bp \\
+Seed ngẫu nhiên & 42 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hiện thực đồ thị chồng lấp}
+Các reads trùng hệt nhau được gộp trước khi tạo đồ thị. Chương trình xét mọi cặp có thứ tự của các reads phân biệt và thêm cung khi tìm được phần overlap hậu tố--tiền tố dài ít nhất 31 bp. Bước lắp ráp sắp các cung theo độ dài overlap giảm dần rồi chọn các cung sao cho mỗi đỉnh có nhiều nhất một cung đi ra và một cung đi vào. Kết quả là một tập đường đi hoặc thành phần vòng theo heuristic ưu tiên overlap dài. Hiện thực này không giải tối ưu bài toán Hamilton.
+
+\section{Hiện thực đồ thị de Bruijn}
+Chương trình đếm số lần xuất hiện của từng k-mer, tạo một cạnh cho mỗi k-mer phân biệt và lưu số lần quan sát làm trọng số hỗ trợ. Mỗi cạnh nối tiền tố và hậu tố dài $k-1$. Sau đó chương trình tìm các đường đi cực đại không phân nhánh để xuất unitig, đồng thời xử lý thành phần chu trình riêng. Trọng số dùng để ghi nhận hỗ trợ, không làm mỗi lần quan sát thành một bản sao cạnh phải đi qua. Cách xây dựng đồ thị de Bruijn và mối liên hệ với đường đi Euler được trình bày trong tài liệu nền \cite{pevzner2001eulerian,compeau2011debruijn}.
+
+\section{Làm sạch đồ thị có lỗi}
+Trong phép thử lỗi 1\%, ngưỡng tần suất k-mer được chọn tại đáy cục bộ đầu tiên của biểu đồ số lần quan sát. Sau đó chương trình loại nhánh cụt ngắn có hỗ trợ thấp và một số bong bóng đơn giản có cùng điểm đầu, điểm cuối, độ tương đồng chuỗi ít nhất 90\% và chênh lệch hỗ trợ đủ lớn. Quyết định cắt cạnh không dùng genome tham chiếu. Các điều kiện này là heuristic cụ thể của mã nguồn dự án, không phải bảo đảm tổng quát rằng cạnh bị loại luôn là lỗi.
+
+\section{Đánh giá và phép đo}
+Chỉ contig dài ít nhất 100 bp được dùng để tính các chỉ số chất lượng. Contig được đối chiếu không gap trên genome vòng, ở cả hai chiều, và được chấp nhận khi độ đồng nhất tối thiểu là 95\%. Genome fraction là tỷ lệ vị trí của tham chiếu được bao phủ bởi các căn chỉnh được chấp nhận. Identity là tỷ lệ base khớp trên tổng số base căn chỉnh. N50 được tính từ các contig đạt ngưỡng chiều dài, kể cả contig chưa căn chỉnh được.
+
+Thời gian benchmark là trung vị ba lần chạy, chỉ tính dựng đồ thị và lắp ráp, loại trừ đọc ghi tệp và căn chỉnh. Bộ nhớ là đỉnh cấp phát Python đo bằng \texttt{tracemalloc} trong lượt riêng, không phải bộ nhớ cư trú toàn tiến trình.
+
+\chapter{KẾT QUẢ THỰC NGHIỆM}
+\label{chap:results}
+
+\section{Môi trường thực nghiệm}
+Kết quả được ghi trên Windows 11 với Python 3.14.0, NetworkX 3.7 và NumPy 2.5.5. Bộ benchmark chuẩn dùng 1.616 reads, $L=100$, $k=31$, độ phủ xấp xỉ 30x và không có lỗi. Các số liệu được chép từ \texttt{results/experiments.json} và \texttt{results/metrics.csv} trong workspace.
+
+\section{So sánh ở dữ liệu không lỗi}
+\begin{table}[H]
+\centering
+\caption{Benchmark giữa hai cách lắp ráp trên dữ liệu không lỗi.}
+\label{tab:benchmark}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\textbf{Độ phủ} & \textbf{Reads} & \textbf{Overlap (ms)} & \textbf{De Bruijn (ms)} & \textbf{Overlap (MiB)} & \textbf{De Bruijn (MiB)} & \textbf{Contig mỗi phương pháp} \\
+\midrule
+5x  & 269  & 27,75   & 34,65 & 0,52  & 5,64 & 11 / 11 \\
+10x & 539  & 97,88   & 38,10 & 1,78  & 5,93 & 1 / 1 \\
+20x & 1077 & 527,77  & 53,20 & 6,22  & 5,93 & 1 / 1 \\
+30x & 1616 & 1044,62 & 74,29 & 12,52 & 5,93 & 1 / 1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Ở cả bốn mức độ phủ, hai phương pháp đều đạt genome fraction và identity 100\% theo phép đối chiếu đã định nghĩa. Độ phủ 5x tạo 11 contig, với N50 bằng 752 bp và tổng chiều dài lắp ráp 5.567 bp. Từ 10x trở lên, cả hai cách cho một contig dài đúng 5.386 bp. Trong cấu hình 30x, thời gian đo của de Bruijn thấp hơn khoảng 14,1 lần so với hiện thực overlap. Bộ nhớ Python của de Bruijn thấp hơn ở 20x và 30x, nhưng cao hơn ở 5x và 10x. Đây là so sánh hai hiện thực nhỏ trong cùng mã nguồn, không đủ để kết luận hiệu năng của mọi thuật toán cùng họ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{image/runtime_coverage.png}
+\caption{Thời gian lắp ráp theo độ phủ trong benchmark, trục tung dùng thang logarit.}
+\label{fig:runtime}
+\end{figure}
+
+\section{Ảnh hưởng của độ phủ}
+\begin{table}[H]
+\centering
+\caption{Kết quả đồ thị de Bruijn khi thay đổi độ phủ, với $k=31$ và không có lỗi.}
+\label{tab:coverage}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{Độ phủ} & \textbf{Số thành phần} & \textbf{Số contig} & \textbf{N50 (bp)} & \textbf{Tổng lắp ráp (bp)} & \textbf{Genome fraction} \\
+\midrule
+2x  & 28 & 28 & 160  & 4774 & 84,59\% \\
+5x  & 11 & 11 & 752  & 5567 & 100,00\% \\
+10x & 1  & 1  & 5386 & 5386 & 100,00\% \\
+30x & 1  & 1  & 5386 & 5386 & 100,00\% \\
+50x & 1  & 1  & 5386 & 5386 & 100,00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả phù hợp với tác động của thiếu dữ liệu trong bộ mô phỏng này. Ở 2x, nhiều vùng không có read hỗ trợ nên đồ thị tách thành 28 thành phần và chỉ khôi phục 84,59\% chiều dài tham chiếu theo phép đo. Khi tăng lên 5x, vị trí tham chiếu được bao phủ hết nhưng trình tự vẫn chia thành 11 contig. Từ 10x, đồ thị thử nghiệm trở thành một thành phần và tạo một contig hoàn chỉnh.
+
+\section{Ảnh hưởng của độ dài k-mer}
+\begin{table}[H]
+\centering
+\caption{Kết quả khảo sát $k$ tại độ phủ 30x, không có lỗi.}
+\label{tab:ksweep}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{$k$} & \textbf{Contig đạt 100 bp} & \textbf{N50 (bp)} & \textbf{Tổng lắp ráp (bp)} & \textbf{Genome fraction} & \textbf{Identity} \\
+\midrule
+5  & 0  & 0    & 0    & 0,00\%   & -- \\
+11 & 23 & 168  & 3691 & 66,97\%  & 100,00\% \\
+21 & 1  & 5386 & 5386 & 100,00\% & 100,00\% \\
+31 & 1  & 5386 & 5386 & 100,00\% & 100,00\% \\
+51 & 1  & 5386 & 5386 & 100,00\% & 100,00\% \\
+81 & 5  & 1398 & 5772 & 100,00\% & 100,00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong cấu hình này, $k=5$ tạo nhiều nhánh và 967 unitig thô, nhưng không có contig nào đạt 100 bp. Với $k=11$, genome fraction chỉ đạt 66,97\%. Các giá trị $k=21$, 31 và 51 đều khôi phục một contig hoàn chỉnh. Khi $k=81$, dữ liệu bị chia thành năm contig dù tổng vùng tham chiếu được căn chỉnh đạt 100\%. Điều này cho thấy kết quả phụ thuộc vào quan hệ giữa $k$, chiều dài read, độ phủ và mức độ lặp của trình tự.
+
+\section{Ảnh hưởng của lỗi thay thế và làm sạch}
+\begin{table}[H]
+\centering
+\caption{Độ phức tạp đồ thị de Bruijn khi tăng tỷ lệ lỗi thay thế.}
+\label{tab:errors}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\textbf{Lỗi} & \textbf{Đỉnh} & \textbf{Cạnh} & \textbf{Đỉnh phân nhánh} & \textbf{Thành phần} \\
+\midrule
+0\%   & 5386  & 5386  & 0    & 1 \\
+0,5\% & 20192 & 20448 & 852  & 1 \\
+1\%   & 34893 & 35321 & 1455 & 6 \\
+2\%   & 56632 & 57164 & 2053 & 40 \\
+3\%   & 72545 & 73047 & 2318 & 83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các lỗi thay thế làm phát sinh nhiều k-mer riêng và phân nhánh giả. Ở 3\% lỗi, đồ thị có 72.545 đỉnh, 73.047 cạnh và 83 thành phần. Trong phép thử làm sạch tại 1\% lỗi, số cạnh giảm từ 35.321 xuống 20.306 và số unitig thô giảm từ 2.685 xuống 1.250. Tuy vậy, genome fraction chỉ tăng từ 9,28\% lên 10,56\%, còn N50 giữ ở 100 bp.
+
+\begin{table}[H]
+\centering
+\caption{Chất lượng lắp ráp trước và sau làm sạch ở mức lỗi 1\%.}
+\label{tab:cleaning}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Trạng thái} & \textbf{Cạnh} & \textbf{Unitig thô} & \textbf{Contig từ 100 bp} & \textbf{N50 (bp)} & \textbf{Genome fraction} \\
+\midrule
+Trước làm sạch & 35321 & 2685 & 5 & 100 & 9,28\% \\
+Sau làm sạch  & 20306 & 1250 & 6 & 100 & 10,56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phép thử làm sạch loại 792 nhánh cụt và một bong bóng theo các điều kiện đã đặt. Dù đồ thị gọn hơn và identity căn chỉnh tăng từ 96,40\% lên 97,15\%, dữ liệu đã khôi phục vẫn chiếm phần nhỏ của genome. Vì vậy bộ lọc hiện tại chưa đủ mạnh để xử lý dữ liệu có lỗi ở mức này. Việc giảm số cạnh tự nó không chứng minh chất lượng lắp ráp tốt hơn.
+
+\chapter{THẢO LUẬN VÀ KẾT LUẬN}
+\label{chap:discussion}
+
+\section{Thảo luận}
+Trong dữ liệu không lỗi, biểu diễn de Bruijn tránh phải xét trực tiếp mọi cặp read trong đồ thị overlap. Ở độ phủ 30x, mã overlap xét khoảng 2.000.810 cặp read phân biệt có thứ tự và tạo 25.643 cung; đồ thị de Bruijn có 5.386 cạnh phân biệt. Điều này đi cùng thời gian chạy thấp hơn trong cấu hình benchmark. Đổi lại, đồ thị de Bruijn cần chọn $k$ và nhạy với lỗi, vì lỗi tạo ra các k-mer hiếm và cấu trúc phân nhánh.
+
+Kết quả sạch rất thuận lợi vì reads được mô phỏng trực tiếp từ một tham chiếu duy nhất, không có lỗi ở benchmark và không có trình tự lặp gây nhập nhằng đủ để làm đứt kết quả. Bộ dữ liệu có kích thước nhỏ nên số đo thời gian không đại diện cho dữ liệu giải trình tự quy mô lớn. Phép đối chiếu là căn chỉnh không gap được viết cho mô hình lỗi thay thế; nó không đánh giá đầy đủ lỗi chèn, lỗi xóa hay biến thể phức tạp.
+
+Hiện thực overlap là heuristic tham lam và de Bruijn xuất unitig cực đại không phân nhánh. Các kết quả không phải bằng chứng rằng chương trình tìm được nghiệm tối ưu trong mọi trường hợp. Đặc biệt, phép thử lỗi cho thấy bộ làm sạch hiện tại còn yếu. Các bước phát triển hợp lý gồm thêm dữ liệu có chất lượng base, paired-end và cả hai chiều trình tự, cải thiện chiến lược chọn $k$ và làm sạch dựa trên hỗ trợ, rồi đánh giá trên tập dữ liệu thật cùng công cụ chuẩn chuyên dụng.
+
+\section{Kết luận}
+Đề tài đã hiện thực và so sánh hai cách biểu diễn đồ thị cho bài toán lắp ráp bộ gen trên genome phiX174. Với dữ liệu mô phỏng không lỗi, de Bruijn ở $k=31$ tạo một contig hoàn chỉnh từ độ phủ 10x trở lên. Ở 30x, hiện thực de Bruijn có thời gian trung vị 74,29 ms và bộ nhớ Python đỉnh 5,93 MiB, so với 1.044,62 ms và 12,52 MiB của overlap. Độ phủ thấp làm phân mảnh lắp ráp, còn $k$ quá nhỏ hoặc quá lớn làm tăng số contig hoặc giảm phần trình tự có thể khôi phục. Ở dữ liệu có lỗi, các heuristic làm sạch giảm kích thước đồ thị nhưng chưa phục hồi được phần lớn bộ gen.
+
+Các kết quả xác nhận giá trị minh họa của đồ thị de Bruijn trong bộ dữ liệu sạch nhỏ, đồng thời nhấn mạnh rằng độ phủ, $k$ và mô hình lỗi ảnh hưởng mạnh đến kết quả. Báo cáo cần được cập nhật thêm nếu nhóm có dữ liệu thực, thời gian chạy mới hoặc yêu cầu đánh giá khác.
+
+\appendix
+\chapter{\texorpdfstring{MÃ NGUỒN VÀ SẢN PHẨM MINH HỌA}{MA NGUON VA SAN PHAM MINH HOA}}
+Mã mô phỏng lắp ráp nằm trong \texttt{genome\_demo/assembly.py}. Phép đánh giá nằm trong \texttt{genome\_demo/evaluation.py}. Các tham số và số liệu benchmark được ghi trong \texttt{results/experiments.json} và \texttt{results/metrics.csv}. Dự án còn có video minh họa đồ thị chồng lấp và de Bruijn, cùng giao diện web chạy mô phỏng trên một số bộ genome mẫu. Đây là các sản phẩm học tập giúp quan sát quy trình, không thay cho kết quả trong các bảng thực nghiệm của báo cáo.
+
+\backmatter
+\phantomsection
+\addcontentsline{toc}{chapter}{\texorpdfstring{\bibname}{TAI LIEU THAM KHAO}}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

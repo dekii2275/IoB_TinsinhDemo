@@ -1,0 +1,40 @@
+THẺ NHẮC THUYẾT TRÌNH — TỪ MẢNH GHÉP ĐẾN BỘ GEN
+
+MỞ ĐẦU: Từ read ngắn, chưa biết vị trí → dựng đồ thị → ghép lại → kiểm tra tham chiếu.
+
+VIDEO 5 PHÚT
+00:00 — φX174, virus của E. coli; ADN mạch đơn dạng vòng, 5.386 nt.
+00:39 — Minh họa giải trình tự bằng tổng hợp; read 100 nt, 1.616 read, độ phủ 30x.
+01:21 — Chồng lấp: đỉnh = read khác nhau, cạnh = đuôi khớp đầu; tham lam chọn overlap dài.
+01:51 — De Bruijn: đỉnh = (k−1)-mer, cạnh = k-mer; k31, 113.120 lượt quan sát → 5.386 cạnh.
+02:24 — Video: 74 ms so với 1.045 ms, khoảng 14 lần; kết quả phụ thuộc cấu hình và máy.
+02:52 — k5 nhập nhằng; k31 hợp cấu hình; k81 thiếu nối tiếp, video có 5 contig.
+03:12 — Một lỗi base ảnh hưởng nhiều cửa sổ; lỗi1% trong VIDEO: phủ khoảng 9,3% trước xử lý.
+03:40 — Lọc k-mer hiếm + xử lý nhánh; ngưỡng VIDEO = 5; sau xử lý phủ 100%.
+04:10 — Dữ liệu sạch: 1 contig, 5.386 nt, phủ 100%, đồng nhất 100%; giải thích vòng và cung gen.
+04:42 — Chuyển web: thay tham số để tự kiểm tra.
+
+WEB — ĐẶT LẠI TỪNG TRƯỜNG VÌ TRANG NHỚ CẤU HÌNH CŨ
+1. Chuẩn: φX174 / read100 / cov30 / err0 / k31 / minOv31 / seed42 / lọc tắt / làm sạch tắt / chồng lấp bật → Chạy.
+   Đọc: 1 contig, N50 5.386, phủ100%, identity100%; đọc thời gian thực tế trên máy.
+2. Vòng: ngoài = gen; dải nhấp nhô = độ sâu đọc; dải trong = contig của hai thuật toán.
+3. Đồ thị → De Bruijn → Đi theo contig dài nhất → Chồng lấp. Tối đa140 đỉnh, đỏ = rẽ nhánh.
+4. Tắt chồng lấp. k5 → Chạy: 0 contig đạt100nt. k81 → Chạy: WEB có2 contig, phủ100%.
+5. k31 / err1 / lọc tắt / làm sạch tắt → Chạy: WEB phủ khoảng3,7%, 34.730 đỉnh. Xem K-mer.
+6. Giữ err1; lọc tự chọn + làm sạch bật → Chạy: WEB ngưỡng3, 1contig 5.386nt, phủ100%, identity100%.
+7. Nếu còn giờ: err0 / lọc tắt / làm sạch tắt / cov2 → 22contig, phủ89,9%.
+8. Nếu còn giờ: mẫu lặp2000nt / cov30 / err0; k31 →3contig; k71 →1contig 2000nt.
+
+CÂU CHỐT: Chọn k, đủ bằng chứng đọc, xử lý lỗi; đánh giá đồng thời mức liên tục, đầy đủ và độ khớp.
+
+NHỚ KHI TRẢ LỜI
+• Vòng giữa video = bộ gen ssDNA vòng của φX174; cung chữ = gen, không phải các phân tử ADN khác.
+• Vòng web = sơ đồ tọa độ, cả mẫu thẳng cũng có thể được vẽ tròn.
+• Read = đoạn đọc; contig = chuỗi đã ghép; coverage30x khác genome fraction100%.
+• N50: xếp contig dài trước, cộng đến nửa tổng chiều dài, lấy độ dài contig ở đó.
+• 0 contig: không có chuỗi đạt ngưỡng100nt; vẫn có các đoạn ngắn.
+• Tham chiếu dùng sinh dữ liệu và đánh giá; phần ghép và lọc không dùng đáp án chọn cạnh.
+• Số web khác video do bộ sinh ngẫu nhiên; seed42 tái lập trong từng bản.
+• 74ms là lắp ráp read đã có, không phải toàn bộ quá trình giải trình tự sinh học.
+
+TRƯỚC BUỔI NÓI: tập chạy chuẩn và bước lỗi/lọc trên đúng trình duyệt sẽ dùng. Chín cấu hình đã kiểm tra bằng bộ máy Worker của web trong Node; thao tác giao diện và bản công khai chưa được xác nhận trong phiên soạn kịch bản.

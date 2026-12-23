@@ -1,0 +1,250 @@
+/* ---------------- Screen 1: Minimalist Utility Dataset Selector ---------------- */
+.s1-stage{
+  padding:20px 24px;
+  justify-content:center;
+}
+.s1-wrap{
+  width:min(820px,100%);
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.s1-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.s1-top h2{
+  font-size:16px;
+  font-weight:700;
+  color:var(--ink);
+}
+.s1-top p{
+  font-size:12.5px;
+  color:var(--mute);
+  margin-top:2px;
+}
+
+.s1-tabs{
+  display:inline-flex;
+  padding:3px;
+  gap:2px;
+  border-radius:7px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.s1-tabs button{
+  height:28px;
+  padding:0 12px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:var(--mute);
+  font-size:12px;
+  font-weight:500;
+}
+.s1-tabs button:hover:not([aria-selected=true]){
+  color:var(--ink);
+  background:var(--panel-hover);
+}
+.s1-tabs button[aria-selected=true]{
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:600;
+  box-shadow:var(--shadow-xs);
+}
+
+.s1-panel{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* Compact Scannable Dataset List */
+.sample-list{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--surface);
+}
+.sample-row{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:14px;
+  padding:12px 15px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  background:var(--surface);
+  text-align:left;
+  color:var(--ink);
+}
+.sample-row:last-child{border-bottom:0}
+.sample-row:hover{background:var(--panel)}
+.sample-row[aria-pressed=true]{
+  background:var(--dbg-soft);
+}
+.sample-radio{
+  width:15px;
+  height:15px;
+  border-radius:999px;
+  border:1.5px solid var(--line-strong);
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.sample-row[aria-pressed=true] .sample-radio{
+  border-color:var(--dbg);
+}
+.sample-row[aria-pressed=true] .sample-radio::after{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  background:var(--dbg);
+}
+.sample-main{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.sample-name{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+.sample-desc{
+  font-size:12px;
+  color:var(--mute);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sample-pill{
+  padding:2px 8px;
+  border-radius:4px;
+  font-size:11.5px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  font-weight:500;
+  white-space:nowrap;
+}
+.sample-len{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink);
+  min-width:74px;
+  text-align:right;
+}
+
+#genomeNote{
+  display:block;
+  line-height:1.5;
+  padding:8px 12px;
+  border-radius:var(--radius);
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:12px;
+  color:var(--mute);
+  overflow-wrap:anywhere;
+}
+#genomeNote:empty{display:none}
+#genomeNote a{
+  color:var(--dbg-strong);
+  font-weight:500;
+  text-decoration:none;
+  border-bottom:1px dashed var(--dbg);
+}
+
+/* Upload & Custom Tab */
+.s1-upload-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  align-items:start;
+}
+.section-box{
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.section-box-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.section-box-head h3{font-size:13.5px;font-weight:600;color:var(--ink)}
+.section-tag{
+  font-size:11px;
+  font-weight:600;
+  color:var(--mute);
+  background:var(--surface);
+  padding:2px 7px;
+  border-radius:4px;
+  border:1px solid var(--line);
+}
+.dropzone{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:20px 14px;
+  border-radius:6px;
+  border:1.5px dashed var(--line-strong);
+  background:var(--surface);
+  text-align:center;
+}
+.dropzone.is-drag{border-color:var(--dbg);background:var(--dbg-soft)}
+.drop-icon{
+  width:36px;
+  height:36px;
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+}
+.dropzone strong{font-size:13px;color:var(--ink)}
+.dropzone p{font-size:12px;color:var(--mute)}
+.drop-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
+.fasta-file-meta{
+  width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 9px;
+  margin-top:4px;
+  border-radius:6px;
+  background:var(--panel);
+  border:1px solid var(--dbg);
+  font-size:12px;
+  text-align:left;
+}
+.fasta-file-meta select{width:auto;margin:0;padding:3px 7px;font-size:12px}
+
+@media(max-width:720px){
+  .s1-stage{padding:14px}
+  .s1-upload-grid{grid-template-columns:1fr}
+  .sample-row{grid-template-columns:16px minmax(0,1fr) auto}
+  .sample-pill{display:none}
+}

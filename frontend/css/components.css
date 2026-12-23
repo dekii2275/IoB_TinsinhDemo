@@ -1,0 +1,190 @@
+/* ---------------- Buttons & Inputs ---------------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:32px;
+  padding:0 12px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:500;
+}
+.btn:hover:not(:disabled){
+  border-color:var(--mute);
+  background:var(--panel-hover);
+}
+.btn[aria-pressed=true]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--surface);
+}
+.btn svg,.btn-primary svg,.run svg{width:14px;height:14px;flex:none}
+.btn-sm{
+  height:28px;
+  padding:0 9px;
+  font-size:12px;
+}
+.btn-primary,.run{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:34px;
+  padding:0 14px;
+  border:1px solid var(--dbg);
+  background:var(--dbg);
+  color:#ffffff;
+  font-size:12.5px;
+  font-weight:600;
+}
+.btn-primary:hover:not(:disabled),.run:hover:not(:disabled){
+  background:var(--dbg-strong);
+  border-color:var(--dbg-strong);
+}
+.run{width:100%;height:36px}
+.run:disabled{cursor:progress}
+
+.ghost-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:26px;
+  padding:0 8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--mute);
+  font-size:11.5px;
+  font-weight:500;
+}
+.ghost-btn:hover{
+  border-color:var(--line-strong);
+  color:var(--ink);
+  background:var(--panel-hover);
+}
+.ghost-btn svg{width:13px;height:13px}
+
+select,textarea,input[type=number]{
+  width:100%;
+  font-size:12.5px;
+  padding:6px 9px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  margin-top:4px;
+}
+select:hover,textarea:hover,input[type=number]:hover{border-color:var(--mute)}
+select:focus,textarea:focus,input[type=number]:focus{
+  border-color:var(--dbg);
+  box-shadow:0 0 0 2px var(--dbg-ring);
+  outline:none;
+}
+textarea{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  min-height:88px;
+  max-height:170px;
+  resize:vertical;
+}
+input[type=range]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:4px;
+  border-radius:999px;
+  margin:9px 0 4px;
+  background:linear-gradient(90deg,var(--dbg) var(--pct,50%),var(--line) var(--pct,50%));
+  cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:13px;
+  height:13px;
+  border-radius:999px;
+  background:var(--surface);
+  border:2px solid var(--dbg);
+  box-shadow:var(--shadow-xs);
+}
+input[type=range]::-moz-range-thumb{
+  width:13px;
+  height:13px;
+  border-radius:999px;
+  background:var(--surface);
+  border:2px solid var(--dbg);
+}
+
+.f{margin:12px 0}
+.f:first-child{margin-top:0}
+.f label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+}
+.f output{
+  font-variant-numeric:tabular-nums;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:1px 6px;
+  white-space:nowrap;
+}
+.f small{
+  display:block;
+  color:var(--mute);
+  font-size:11.5px;
+  line-height:1.45;
+  margin-top:3px;
+}
+
+.chk{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--ink);
+  margin:10px 0;
+  padding:9px 10px;
+  border-radius:var(--radius);
+  background:var(--surface);
+  border:1px solid var(--line);
+  cursor:pointer;
+}
+.chk:hover{border-color:var(--line-strong)}
+.chk input{
+  -webkit-appearance:none;
+  appearance:none;
+  position:relative;
+  width:28px;
+  height:16px;
+  border-radius:999px;
+  margin:2px 0 0;
+  background:var(--line-strong);
+  flex:none;
+  cursor:pointer;
+}
+.chk input::after{
+  content:"";
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:12px;
+  height:12px;
+  border-radius:999px;
+  background:#fff;
+  transition:transform .14s ease;
+}
+.chk input:checked{background:var(--dbg)}
+.chk input:checked::after{transform:translateX(12px)}
+.chk small{display:block;margin-top:2px;font-size:11px;font-weight:400;line-height:1.4}

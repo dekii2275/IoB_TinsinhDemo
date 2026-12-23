@@ -1,0 +1,366 @@
+KỊCH BẢN THUYẾT TRÌNH VIDEO VÀ DEMO WEB LẮP RÁP BỘ GEN
+
+Video: D:\IoB_TinsinhDemo\output\polished\From_Fragments_to_Genome_1080p.mp4
+Web trong dự án: D:\IoB_TinsinhDemo\frontend (mở bằng start_web.cmd)
+Địa chỉ web được cấu hình trong dự án: https://iob-tinsinh-demo.vercel.app/
+
+Kịch bản dành cho một người nói, xưng “em/nhóm em”, hướng đến người nghe mới học tin sinh học. Phần lời nói đặt trong dấu ngoặc kép; phần THAO TÁC là chỉ dẫn cho người trình bày.
+
+Thời lượng dự kiến: khoảng 12–15 phút, gồm mở đầu 30 giây, video 5 phút, chuyển cảnh và demo web 6–9 phút. Nếu dùng toàn bộ phần giải thích mở rộng, cần thêm thời gian và chủ động dừng video. Các mốc 00:00–05:00 dưới đây là thời gian trong video, không tính thời gian dừng.
+
+Video có sẵn giọng đọc. Nếu tự nói theo phần A, tắt tiếng video và tập đọc theo từng cảnh; lời dẫn dưới đây là bản để tập, không phải phụ đề đã căn từng câu. Nếu giữ giọng đọc có sẵn, chỉ nói mở đầu, chuyển sang web và giải thích ở các điểm dừng; không đọc đè lên giọng trong video.
+
+ĐIỀU CẦN HIỂU TRƯỚC: “VÒNG TRÒN DNA” LÀ GÌ?
+
+Hình tròn lớn ở cảnh mở đầu và cảnh kết quả là hình minh họa bộ gen ADN mạch đơn dạng vòng của thực khuẩn thể φX174, đọc là “phi ích một bảy bốn”. Một sợi ADN liên tục khép kín mang trình tự dài 5.386 nucleotide. “Dạng vòng” nói về cách sợi ADN nối kín; “mạch đơn” nói về số mạch. Hai đặc điểm này độc lập với nhau.
+
+Đọc hình từ trong ra ngoài:
+• Đường khép kín có các nét màu hướng vào trong: minh họa sợi ADN và các base A, C, G, T. Hình chỉ lấy mẫu khoảng 120 vị trí để dễ nhìn, không vẽ đủ 5.386 base.
+• Các cung màu ghi A, B, C, D, E, F, G, H, J, K: bản đồ vị trí các gen trên cùng bộ gen. Chữ A ở nhãn gen là tên gen A; chữ A trong chuỗi A/C/G/T là một loại base. Cần phân biệt hai cách dùng này.
+• Một số cung ở lớp ngoài khác: cách tách các gen có tọa độ chồng lấp để người xem đọc được. Chúng vẫn nằm trên cùng một phân tử ADN.
+• Số 100% ở tâm cảnh kết quả: kết quả đối chiếu lắp ráp với tham chiếu trong thí nghiệm này; không phải thành phần của phân tử ADN.
+
+Vòng tròn đều là cách vẽ bản đồ. Trong hạt virus, ADN được đóng gói và uốn cuộn trong vỏ; nó không nằm phẳng thành một chiếc vòng đẹp như hình. Đây là bộ gen của virus, vì vậy không gọi hình này là plasmid chỉ vì nó tròn.
+
+Họa tiết hai sợi xoắn ở mép phải video là biểu tượng ADN trang trí. Khi giải thích bộ gen φX174 trong hạt virus, hãy chỉ vào hình vòng mạch đơn ở giữa.
+
+Trên web, hình vòng còn là biểu đồ tọa độ: vòng ngoài cho vị trí gen nếu có, dải nhấp nhô cho độ sâu đọc, các dải bên trong cho vị trí contig của De Bruijn và chồng lấp. Đặc biệt, web cũng dùng bố cục tròn cho mẫu ADN thẳng. Hình trình bày tròn trên web không tự chứng minh mẫu có bộ gen dạng vòng.
+
+Câu có thể nói ngay khi được hỏi:
+“Đây là bản đồ bộ gen ADN mạch đơn dạng vòng của virus φX174, dài 5.386 nucleotide. Đường khép kín minh họa một sợi ADN; các cung màu bên ngoài đánh dấu vị trí gen trên sợi đó. Một số gen chồng lên nhau nên được tách thành nhiều lớp để dễ nhìn. Còn vòng trên web dùng thêm các dải để biểu diễn độ sâu đọc và kết quả lắp ráp.”
+
+
+A. LỜI THUYẾT TRÌNH THEO VIDEO
+
+MỞ ĐẦU — trước khi phát video, khoảng 30 giây
+
+THAO TÁC: Mở video ở 00:00. Chuẩn bị sẵn trang web ở tab khác.
+
+“Em xin trình bày bài toán lắp ráp bộ gen: từ rất nhiều đoạn ADN ngắn, làm thế nào khôi phục lại trình tự ban đầu? Nhóm em dùng bộ gen thật của virus φX174 để mô phỏng dữ liệu đọc, rồi so sánh hai cách lắp ráp bằng đồ thị. Sau video, em sẽ thay đổi tham số trực tiếp trên web để kiểm tra vì sao có lúc ghép được cả bộ gen, có lúc kết quả lại bị chia nhỏ.”
+
+1. 00:00–00:39 — φX174 và bài toán ban đầu
+
+THAO TÁC: Theo dõi chuỗi phóng to từ phòng thí nghiệm, vi khuẩn, virus đến bộ gen; cuối cảnh chỉ vào hình vòng ADN.
+
+“Bài toán bắt đầu với 1.616 đoạn ADN ngắn đã bị xáo trộn. Thuật toán phải tìm cách nối chúng khi chưa biết vị trí ban đầu. Mẫu được chọn là φX174, một virus lây nhiễm vi khuẩn E. coli. Vòng ở giữa là bộ gen ADN mạch đơn dài 5.386 nucleotide; các cung màu là vị trí gen. Nhóm Sanger công bố trình tự bộ gen ADN này vào năm 1977. Trong bài này, trình tự tham chiếu được dùng để sinh dữ liệu mô phỏng và kiểm tra kết quả.”
+
+GIẢI THÍCH THÊM NẾU DỪNG Ở 00:35:
+• Genome hay bộ gen là toàn bộ thông tin di truyền của đối tượng đang xét. Gene hay gen là một vùng trình tự có chức năng; trong sơ đồ này các nhãn chỉ các vùng mã hóa protein.
+• φX174 là virus; E. coli là vi khuẩn chủ mà virus lây nhiễm. Hai đối tượng trong cảnh phóng to có vai trò khác nhau.
+• Cảnh qua kính quang học chỉ minh họa quan sát vi khuẩn. Các hình phóng sâu vào cấu trúc tế bào, virus và ADN là sơ đồ giải thích.
+• Có thể nêu ví dụ gen F tạo protein vỏ, gen G tạo protein gai, gen E tham gia ly giải tế bào chủ. Không cần đọc hết tên gen.
+
+2. 00:39–01:21 — Từ ADN đến các đoạn đọc
+
+THAO TÁC: Chỉ lần lượt bước cắt nhỏ, flow cell, cụm sáng và các chuỗi chữ xuất hiện.
+
+“Cảnh này minh họa giải trình tự bằng tổng hợp. ADN được chuẩn bị thành các mảnh, gắn lên flow cell và nhân thành cụm. Qua mỗi chu kỳ, tín hiệu huỳnh quang giúp nhận ra base tiếp theo, tạo thành đoạn đọc, hay read. Trong mô phỏng, mỗi read dài 100 nucleotide, tổng cộng 1.616 read và độ phủ trung bình khoảng 30 lần. Các read lấy từ những bản sao của cùng bộ gen nên có vùng chồng lên nhau. Chính phần thông tin lặp lại này giúp ta tìm được cách nối các đoạn.”
+
+GIẢI THÍCH THÊM NẾU DỪNG Ở 01:18:
+• A, C, G, T là ký hiệu bốn loại base. Máy xuất ra chuỗi ký tự biểu diễn thứ tự base.
+• Flow cell là bề mặt có các phân tử ADN được cố định để thực hiện và ghi nhận phản ứng. Nhân thành cụm giúp tín hiệu đủ mạnh để đọc.
+• Coverage = số read × độ dài read / độ dài bộ gen. Ở đây: 1.616 × 100 / 5.386 ≈ 30. Đây là giá trị trung bình; từng vị trí có độ sâu đọc khác nhau.
+• 30x không có nghĩa đã đọc chính xác toàn bộ bộ gen 30 lượt liên tiếp.
+• Đây là mô hình đọc ngắn. Công nghệ đọc dài cũng tồn tại; tránh nói mọi máy giải trình tự đều chỉ đọc được những đoạn 100 nucleotide.
+• Cảnh flow cell mô tả nguyên lý hiện đại, không phải thiết bị Sanger đã dùng năm 1977. Với vật liệu ADN mạch đơn của φX174, quy trình thư viện kiểu này cần bước chuyển thành dạng phù hợp, được lược bớt trong hình.
+
+3. 01:21–01:51 — Đồ thị chồng lấp
+
+THAO TÁC: Chỉ các đoạn đọc và các cung nối giữa chúng.
+
+“Cách thứ nhất là đồ thị chồng lấp. Mỗi đỉnh đại diện cho một read khác nhau; một cạnh có hướng nối hai read khi đuôi đoạn trước khớp với đầu đoạn sau. Sau khi gộp read trùng, bộ dữ liệu trong video còn 1.415 đỉnh và 25.643 cạnh. Chương trình ưu tiên những chồng lấp dài nhất để ghép thành chuỗi dài hơn. Khó khăn là phải xét nhiều cặp và có nhiều lựa chọn nối tiếp.”
+
+GIẢI THÍCH THÊM NẾU DỪNG Ở 01:47:
+Ví dụ đọc thành lời: “ATGCA và GCATT trùng nhau ở GCA. Khi ghép, em giữ phần trùng một lần và thu được ATGCATT.”
+
+Với 1.415 read khác nhau, xét mọi cặp có thứ tự cần 1.415 × 1.414 = 2.000.810 lần thử. Chỉ những cặp có chồng lấp đạt ngưỡng mới tạo thành cạnh; vì vậy số cặp thử khác số cạnh. Ngưỡng trong video là 31 nucleotide.
+
+Đây là cách ghép tham lam trong chương trình học tập. Không trình bày nó như lời giải tối ưu cho mọi trường hợp. Hình chỉ hiển thị một phần đồ thị, còn bộ đếm là số của toàn đồ thị.
+
+4. 01:51–02:24 — Đồ thị De Bruijn
+
+THAO TÁC: Chỉ bước chia read thành k-mer, rồi đỉnh tiền tố và hậu tố.
+
+“Cách thứ hai là đồ thị De Bruijn. Ta trượt một cửa sổ dài k trên mỗi read để lấy các k-mer. Trong cách cài đặt này, mỗi k-mer khác nhau là một cạnh, nối tiền tố dài k trừ một với hậu tố cùng độ dài. Các lần gặp cùng k-mer được gộp và đếm làm trọng số. Với k bằng 31, 113.120 lượt quan sát k-mer thu về 5.386 cạnh khác nhau. Trên dữ liệu không lỗi này, đồ thị không rẽ nhánh nên có thể ghép thành một contig.”
+
+GIẢI THÍCH THÊM NẾU DỪNG Ở 02:20:
+Với ATGCA và k = 3, các k-mer là ATG, TGC, GCA:
+  AT → TG, TG → GC, GC → CA.
+Đọc theo đường đi, lấy AT đầu tiên rồi thêm từng chữ mới G, C, A, ta khôi phục ATGCA.
+
+Một read 100 nt với k = 31 tạo 100 − 31 + 1 = 70 k-mer. Vì vậy 1.616 read tạo 113.120 lượt quan sát. Số lần quan sát của cạnh dùng làm bằng chứng hỗ trợ, không có nghĩa phải đi qua cạnh đó nhiều lần để viết lặp bộ gen.
+
+Contig là một chuỗi liên tục do chương trình lắp ráp. Bản cài đặt này ghép các đường không phân nhánh và xử lý chu trình riêng; không cần tuyên bố giải một bài toán Euler tổng quát để giải thích thao tác thực tế của chương trình.
+
+5. 02:24–02:52 — So sánh thời gian và bộ nhớ
+
+THAO TÁC: Chỉ trục ngang độ phủ, trục dọc thời gian, rồi hai đường màu.
+
+“Biểu đồ so sánh hai thuật toán trên cùng dữ liệu. Ở độ phủ 30 lần, De Bruijn mất khoảng 74 mili giây, chồng lấp khoảng 1.045 mili giây, chênh khoảng 14 lần. Khi số read tăng, cách so mọi cặp tăng chi phí nhanh hơn. Tuy vậy, ở độ phủ thấp trong thí nghiệm này, chồng lấp nhanh hơn một chút. Đây là kết quả đo của bộ cài đặt và máy đã chạy video; khi chạy web, thời gian sẽ thay đổi.”
+
+GIẢI THÍCH THÊM:
+• Trên màn hình, “1.045 ms” theo cách viết tiếng Việt là một nghìn không trăm bốn mươi lăm ms, tức khoảng 1,045 giây.
+• Video dùng trung vị ba lần chạy, gồm dựng đồ thị và lắp ráp; không tính tải dữ liệu, hoạt ảnh hay đối chiếu tham chiếu.
+• Số bộ nhớ khoảng 12,5 MiB và 5,9 MiB là đỉnh cấp phát Python đo bằng tracemalloc, không phải toàn bộ RAM của hệ thống.
+
+6. 02:52–03:12 — Ảnh hưởng của k
+
+THAO TÁC: Chỉ ba trường hợp k = 5, 31, 81.
+
+“k quyết định mức độ đặc trưng của mỗi mảnh. k bằng 5 quá ngắn, nhiều vùng trùng nhau nên đồ thị rẽ nhánh mạnh. k bằng 31 cho một contig hoàn chỉnh trong ví dụ này. k bằng 81 làm số cửa sổ trên mỗi read ít đi; dữ liệu không nối đủ liên tục và kết quả bị chia thành năm contig.”
+
+GIẢI THÍCH THÊM NẾU DỪNG Ở 03:09:
+Read 100 nt tạo 96 cửa sổ khi k = 5, 70 khi k = 31, chỉ 20 khi k = 81. k nhỏ dễ nhập nhằng giữa những vùng giống nhau; k lớn đòi hỏi dữ liệu nối tiếp tốt hơn và nhạy với lỗi.
+
+Ở k = 5, “0 contig” trong thống kê nghĩa là không có contig đạt ngưỡng 100 nt. Chương trình vẫn tạo ra nhiều đoạn rất ngắn. Ở k = 81, video vẫn phủ 100% tham chiếu dù có năm contig: đầy đủ các vị trí và ghép liên tục thành một chuỗi là hai tiêu chí khác nhau.
+
+7. 03:12–03:40 — Ảnh hưởng của lỗi đọc
+
+THAO TÁC: Chỉ các đỉnh và nhánh tăng thêm ở các mức lỗi.
+
+“Nếu máy đọc sai một base, mọi cửa sổ k-mer chứa base đó đều có thể bị ảnh hưởng. Với k bằng 31, một lỗi có thể tạo tới 31 k-mer sai. Đồ thị vì vậy xuất hiện thêm nhiều nhánh. Trong video, lỗi 1% làm số đỉnh tăng lên khoảng 34.893; trước xử lý, các contig đạt ngưỡng chỉ phủ khoảng 9,3% bộ gen. Đây là lúc cần lọc lỗi.”
+
+GIẢI THÍCH THÊM:
+1% là xác suất lỗi thay thế tại từng base trong mô phỏng, không phải xác suất hỏng cả read. Một read 100 nt có trung bình một lỗi, nhưng có read không lỗi và có read nhiều lỗi. “Tới 31” là trường hợp base nằm đủ xa hai đầu read; ở gần đầu mút thì ít cửa sổ bị tác động hơn.
+
+9,3% là phần tham chiếu được các contig đủ điều kiện bao phủ. Không được diễn giải rằng 90,7% phân tử ADN đã biến mất hoặc rằng độ chính xác chỉ còn 9,3%.
+
+8. 03:40–04:10 — Lọc lỗi và làm sạch đồ thị
+
+THAO TÁC: Chỉ lần lượt chưa xử lý, chỉ cắt nhánh, và lọc kết hợp cắt nhánh.
+
+“Ta dùng số lần xuất hiện để phân biệt k-mer có hỗ trợ mạnh và k-mer hiếm. Trên dữ liệu này, nhiều k-mer lỗi chỉ gặp một hoặc hai lần. Video chọn ngưỡng năm ở chỗ trũng của phân bố, rồi xử lý nhánh cụt và bong bóng đủ điều kiện. Chỉ cắt nhánh giúp cải thiện ít; kết hợp lọc tần suất đưa mức phủ từ 9,3% lên 100%. Bộ gen tham chiếu chỉ được dùng để đánh giá, không dùng để chọn cạnh cần xóa.”
+
+GIẢI THÍCH THÊM NẾU DỪNG Ở 04:06:
+• Nhánh cụt là đường ngắn kết thúc ở ngõ cụt; nếu ít được read hỗ trợ, nó có thể do lỗi.
+• Bong bóng là hai đường tách ra rồi gặp lại, có thể do lỗi hoặc biến thể thật. Chương trình chỉ xử lý các dạng đơn giản đáp ứng tiêu chí độ dài, độ giống nhau và trọng số.
+• K-mer hiếm không luôn là lỗi: vùng có độ phủ thấp cũng có thể hiếm. Ngưỡng quá cao sẽ loại cả thông tin đúng.
+• Contig sau làm sạch trong video dài 5.396 nt vì còn phần chồng ở chỗ nối vòng. Không giải thích thành virus có thêm 10 base. Cảnh kết quả trên dữ liệu không lỗi báo chiều dài bộ gen là 5.386 nt.
+
+9. 04:10–04:42 — Kết quả và ý nghĩa vòng ADN
+
+THAO TÁC: Chỉ số ở tâm, hai ô thuật toán và các cung gen.
+
+“Trở lại dữ liệu không lỗi, cả hai thuật toán đều tạo một contig dài 5.386 nucleotide, phủ toàn bộ tham chiếu và khớp 100%. Vòng ở giữa biểu diễn bộ gen khép kín của φX174; các cung ngoài đánh dấu gen. Ta đánh giá cả mức độ liên tục, phần bộ gen được phủ và độ đồng nhất. Riêng thời gian, De Bruijn nhanh hơn trong cấu hình này. Kết quả 100% ở đây gắn với bộ dữ liệu mô phỏng đang xét.”
+
+GIẢI THÍCH THÊM:
+• Phủ bộ gen 100%: các contig đạt điều kiện căn chỉnh bao phủ mọi vị trí tham chiếu.
+• Độ đồng nhất 100%: các base đã được căn chỉnh đều khớp.
+• Một contig: kết quả liên tục thành một chuỗi theo cách ghép của chương trình.
+• Với genome vòng, điểm bắt đầu là quy ước. Hai chuỗi bắt đầu ở vị trí khác nhau vẫn có thể biểu diễn cùng một vòng. Công cụ đánh giá cho phép xoay điểm bắt đầu và xét cả hai chiều.
+• Bản đồ gen lấy tọa độ từ tham chiếu đã biết; chương trình lắp ráp không tự suy ra chức năng gen từ đầu.
+
+10. 04:42–05:00 — Chuyển sang web
+
+THAO TÁC: Khi video kết thúc, chuyển sang web đã mở sẵn.
+
+“Như vậy, từ các read ngắn, ta có thể dựng đồ thị và khôi phục một chuỗi dài. Nhưng kết quả phụ thuộc vào cách biểu diễn, độ dài k, độ phủ và lỗi đọc. Sau đây em sẽ kiểm tra trực tiếp ba tình huống trên web: dữ liệu tốt, k chưa phù hợp, và dữ liệu có lỗi trước rồi sau khi làm sạch.”
+
+
+B. KỊCH BẢN DEMO WEB THEO TỪNG THAO TÁC
+
+Chuỗi chính nên tập theo thứ tự B1 → B2 → B3 → B4 → B5 → B6. B7 và B8 là phần mở rộng nếu còn thời gian. Trước mỗi lần chạy, đọc lại tham số trên màn hình; web có lưu cấu hình cũ, tải lại trang chưa chắc đưa về mặc định.
+
+B1. Giới thiệu giao diện và chạy mốc chuẩn — khoảng 60–90 giây
+
+THAO TÁC:
+1. Trong “Cơ bản”, chọn “φX174 đầy đủ (5.386 nt)”.
+2. Độ dài đoạn đọc 100 nt; độ phủ 30x; tỷ lệ lỗi 0%; k = 31.
+3. Mở “Nâng cao”: chồng lấp tối thiểu 31 nt; seed 42.
+4. “Lọc k-mer hiếm”: Tắt. Bỏ chọn “Cắt nhánh cụt và gộp bong bóng”.
+5. Chọn “Chạy cả đồ thị chồng lấp”, bấm “Chạy mô phỏng”.
+6. Ở “Tổng quan”, đợi trạng thái “Xong.” rồi đọc kết quả.
+
+LỜI NÓI:
+“Bên trái là dữ liệu đầu vào và các tham số; bên phải là kết quả. Em dùng cùng cấu hình chính như video: read 100 nt, độ phủ 30x, k bằng 31 và chưa có lỗi. Seed 42 giúp lặp lại cùng dữ liệu trong bản web. Cả hai phương pháp tạo một contig, N50 bằng 5.386 nt, phủ 100% bộ gen và độ đồng nhất 100%. Em đọc thời gian vừa đo trên máy thay vì lấy số 74 mili giây từ video.”
+
+KẾT QUẢ TÍNH TOÁN ĐÃ KIỂM TRA Ở BẢN WEB CỤC BỘ:
+• 1.616 read, 1.388 read khác nhau.
+• De Bruijn: 5.386 đỉnh, 5.386 cạnh, 0 đỉnh rẽ nhánh.
+• Chồng lấp: 1.388 đỉnh, 24.477 cạnh.
+• Cả hai: 1 contig, N50 5.386 nt, phủ và đồng nhất 100%.
+
+Nếu được hỏi vì sao video có 1.415 read khác nhau: “Hai bản dùng bộ sinh số ngẫu nhiên khác nhau. Cùng nhãn seed 42 giúp tái lập trong từng bản, nhưng không đảm bảo sinh cùng tập read giữa Python và JavaScript.”
+
+B2. Giải thích hình vòng và bảng kết quả — khoảng 60 giây
+
+THAO TÁC: Ở “Tổng quan”, rê chuột lên dải contig nếu muốn xem chiều dài và vị trí; chỉ theo chú giải dưới vòng. Mở “Cách đọc số liệu” nếu cần.
+
+LỜI NÓI:
+“Hình vòng này đặt các vị trí của bộ gen quanh một đường tròn. Ngoài cùng là vị trí các gen. Dải nhấp nhô là độ sâu đọc: mỗi vùng được bao nhiêu read đi qua. Hai dải phía trong là các contig của hai thuật toán đã đối chiếu lên tham chiếu. Dải khép kín liên tục cho thấy trong lượt này có contig bao phủ cả vòng. Ở bảng bên cạnh, số contig cho biết kết quả chia thành bao nhiêu chuỗi; mức phủ cho biết đọc lại được bao nhiêu phần của tham chiếu; độ đồng nhất cho biết các base đã căn chỉnh khớp tới mức nào.”
+
+GIẢI THÍCH N50 NẾU CẦN:
+“Em xếp các contig từ dài đến ngắn rồi cộng dồn. Khi tổng chiều dài vừa đạt ít nhất một nửa tổng chiều dài lắp ráp, độ dài của contig tại đó là N50. Có một contig dài 5.386 thì N50 bằng 5.386. N50 đo mức độ liên tục; muốn biết đúng hay sai vẫn cần xem đối chiếu.”
+
+Ví dụ phụ: các contig dài 1.000, 600, 400 nt, tổng 2.000 nt; contig đầu đã đạt một nửa tổng nên N50 = 1.000 nt.
+
+B3. Cho thấy đường đi trên đồ thị — khoảng 45–60 giây
+
+THAO TÁC: Mở tab “Đồ thị”, chọn “De Bruijn”, bấm “Đi theo contig dài nhất”. Sau đó chọn “Chồng lấp” để so sánh.
+
+LỜI NÓI:
+“Đây là phần đồ thị dùng để quan sát contig dài nhất và các nhánh lân cận, tối đa 140 đỉnh. Chấm đỏ đánh dấu đỉnh rẽ nhánh. Nút này phát hoạt ảnh theo đường contig đã tính được, giúp thấy cách chuỗi được nối dần. Trên dữ liệu sạch, De Bruijn không rẽ nhánh; đồ thị chồng lấp có nhiều lựa chọn vì mỗi read có thể khớp với nhiều read khác. Số đếm toàn đồ thị nằm trong bảng Tổng quan.”
+
+LƯU Ý KHI GIẢI THÍCH: Vị trí các chấm trên màn hình do thuật toán bố trí hình quyết định. Độ dài đường vẽ không phải chiều dài phân tử ADN hay khoảng cách vật lý giữa các base. Hoạt ảnh là phát lại đường đi; thời gian của hoạt ảnh không phải thời gian chạy thuật toán.
+
+B4. Thử k quá nhỏ và quá lớn — khoảng 90 giây
+
+THAO TÁC:
+1. Trong “Nâng cao”, bỏ “Chạy cả đồ thị chồng lấp” để tập trung vào De Bruijn.
+2. Giữ read 100, độ phủ 30, lỗi 0, lọc tắt, làm sạch tắt.
+3. Đổi k thành 5, chạy; xem “Tổng quan” rồi “Đồ thị”.
+4. Đổi k thành 81, chạy; quay lại “Tổng quan”.
+5. Đặt k về 31 trước bước tiếp theo.
+
+LỜI NÓI KHI k = 5:
+“Khi k quá ngắn, những vùng khác nhau dễ có cùng chuỗi con. Chúng bị nhập chung thành đỉnh, tạo nhiều đường rẽ. Bản web có 255 đỉnh rẽ nhánh và không có contig nào dài từ 100 nt để được tính trong bảng. Hình đồ thị có thể nhỏ hơn về số đỉnh nhưng lại khó ghép hơn vì nhập nhằng.”
+
+LỜI NÓI KHI k = 81:
+“Tăng k giúp phân biệt các vùng giống nhau, nhưng mỗi read 100 nt giờ chỉ cung cấp 20 cửa sổ. Trên dữ liệu web này, kết quả tách thành hai contig, dù vẫn phủ 100% tham chiếu. Vì vậy em cần xem đồng thời số contig, N50 và mức phủ. k bằng 31 phù hợp với cấu hình này; nó không phải giá trị tốt nhất cho mọi bộ gen.”
+
+ĐÃ KIỂM TRA:
+• k = 5: 0 contig đạt ngưỡng, N50 = 0, phủ 0%, 255 đỉnh rẽ nhánh.
+• k = 81: 2 contig dài 5.110 và 428 nt; N50 5.110 nt; phủ 100%.
+• Video k = 81 có 5 contig; khi nói ở web dùng số 2 của bản web, không đọc theo video.
+
+B5. Tạo lỗi rồi quan sát hậu quả — khoảng 60 giây
+
+THAO TÁC:
+1. k về 31, read 100 nt, độ phủ 30x, seed 42.
+2. Đổi “Tỷ lệ lỗi đọc” thành 1%.
+3. Lọc k-mer hiếm vẫn “Tắt”, làm sạch vẫn bỏ chọn, chồng lấp bỏ chọn.
+4. Chạy mô phỏng. Xem “Tổng quan”, “Đồ thị”, rồi “K-mer”.
+
+LỜI NÓI:
+“Em chỉ thêm lỗi thay thế 1%, giữ các tham số còn lại. Số đỉnh tăng từ 5.386 lên 34.730, có 1.467 đỉnh rẽ nhánh. Các contig đủ dài giờ chỉ phủ khoảng 3,7% tham chiếu. Ở biểu đồ K-mer, trục ngang là số lần một k-mer được quan sát, trục dọc là có bao nhiêu k-mer khác nhau có số lần xuất hiện đó. Cụm rất lớn ở phía tần suất thấp là dấu hiệu có nhiều k-mer ít được hỗ trợ.”
+
+LƯU Ý KHI ĐỌC BIỂU ĐỒ: Trục tung dùng thang log để nhìn được cả cột lớn và nhỏ. Cột tại 1 nghĩa là số k-mer khác nhau gặp đúng một lần; không phải “base số 1” trên bộ gen. Đường đứt nét là ngưỡng gợi ý hoặc ngưỡng đang áp dụng; hãy nhìn cài đặt lọc để biết chương trình đã thực sự lọc hay chưa.
+
+B6. Lọc và làm sạch để cứu kết quả — khoảng 90 giây
+
+THAO TÁC:
+1. Giữ lỗi 1%, k 31, độ phủ 30x, read 100, seed 42.
+2. Mở “Nâng cao”. Chọn “Tự chọn ngưỡng (chỗ trũng)” ở “Lọc k-mer hiếm”.
+3. Chọn “Cắt nhánh cụt và gộp bong bóng”.
+4. Chạy mô phỏng. Ở “Tổng quan”, so hai cột De Bruijn thô và sau làm sạch.
+5. Mở “Đồ thị”, chuyển giữa “De Bruijn trước làm sạch” và “De Bruijn sau làm sạch”; có thể chạy lại hoạt ảnh contig.
+
+LỜI NÓI:
+“Lần này em dùng tần suất k-mer để lọc và kết hợp xử lý nhánh. Ngưỡng tự chọn của bản web là 3 lần: bỏ những k-mer gặp dưới ba lần. Bảng giữ cả kết quả thô và sau làm sạch để so sánh trên cùng dữ liệu. Sau xử lý, đồ thị còn 5.386 đỉnh, không rẽ nhánh; kết quả là một contig dài 5.386 nt, phủ 100% và đồng nhất 100%. Thuật toán chọn cạnh dựa trên thông tin trong các read; tham chiếu dùng ở bước kiểm tra cuối.”
+
+LỜI CHỐT:
+“Ba thử nghiệm cho thấy đọc được nhiều dữ liệu chưa đủ: cần chọn k phù hợp và xử lý lỗi dựa trên bằng chứng. Trong cấu hình đã kiểm tra, De Bruijn vừa lắp ráp đúng bộ gen vừa giảm chi phí so sánh. Khi đổi dữ liệu, em vẫn phải đánh giá lại cả độ liên tục, mức phủ và độ chính xác.”
+
+Nếu người nghe nhớ ngưỡng 5 trong video: “Ngưỡng được chọn từ phân bố thực tế của từng tập read. Video chọn 5, bản web đang chọn 3; nguyên tắc chọn ở chỗ trũng vẫn giống nhau.”
+
+B7. Mở rộng: giảm độ phủ — khoảng 45–60 giây
+
+THAO TÁC: Chọn lại φX174 đầy đủ, lỗi 0%, k 31, read 100, lọc tắt, làm sạch tắt, chồng lấp tắt; giảm độ phủ còn 2x và chạy.
+
+LỜI NÓI:
+“Em giảm lượng dữ liệu đầu vào để xem điều gì xảy ra khi thiếu thông tin. Độ phủ trung bình 2x chỉ tạo 108 read. Nhiều vùng chưa được nối đủ nên kết quả có 22 contig và chỉ phủ khoảng 89,9% tham chiếu. Một thuật toán không thể luôn suy ra chắc chắn những vùng mà dữ liệu không cung cấp đủ bằng chứng.”
+
+Đã kiểm tra: N50 334 nt, độ đồng nhất 100%, phủ khoảng 89,9183%. Có thể đạt độ đồng nhất rất cao trên phần ghép được nhưng vẫn bỏ sót một phần bộ gen.
+
+B8. Mở rộng: vùng lặp và quét tham số — khoảng 1–2 phút
+
+Thử vùng lặp:
+1. Chọn “Ngẫu nhiên 2.000 nt có đoạn lặp 60 nt”.
+2. Đặt read 100, độ phủ 30x, lỗi 0%, k 31, seed 42; lọc và làm sạch tắt, chồng lấp tắt.
+3. Chạy, rồi đổi k = 71 và chạy lại.
+
+LỜI NÓI:
+“Mẫu này có một đoạn 60 nt lặp ở ba vị trí. Với k bằng 31, thông tin bên trong vùng lặp bị dùng chung nên tạo đường rẽ; bản web cho ba contig đạt ngưỡng. Khi tăng k lên 71, k-mer có thể kéo dài qua vùng lặp sang ngữ cảnh riêng hai bên. Với độ phủ đang có, chương trình ráp được một contig 2.000 nt. Ví dụ này giải thích vì sao k lớn hơn đôi khi giúp, dù quá lớn cũng có thể gây đứt đoạn.”
+
+Đã kiểm tra: k = 31 có 3 contig, N50 600 nt, phủ 99,8%; k = 71 có 1 contig, N50 2.000 nt, phủ 100%.
+
+Quét tham số:
+1. Trở về φX174 đầy đủ, read 100, độ phủ 30, lỗi 0, lọc tắt, làm sạch tắt.
+2. Giữ chồng lấp tắt nếu muốn chạy nhanh.
+3. Mở “Quét tham số”, chọn k, bấm “Chạy quét”.
+
+LỜI NÓI:
+“Thay vì chọn vài điểm bằng tay, em cho chương trình thay đổi một tham số và giữ các giá trị còn lại. Bốn đồ thị lần lượt cho số contig, N50, phần bộ gen được phủ và thời gian. Một cấu hình tốt cần được xem qua nhiều chỉ số; N50 cao một mình chưa xác nhận lắp ráp chính xác.”
+
+Read đang dài 100 nt nên điểm k = 91 trong danh sách quét vẫn hợp lệ. Nếu đổi read ngắn hơn k, những điểm không hợp lệ sẽ bị bỏ qua. Khi quay sang quét lỗi hay độ phủ, nhớ kiểm tra lại trạng thái lọc để giải thích đúng phép thử.
+
+
+C. BẢNG NHỚ NHANH TRƯỚC BUỔI THUYẾT TRÌNH
+
+Tên trường hợp                Video                         Bộ máy web đã kiểm tra
+Mặc định: read khác nhau       1.415                         1.388
+Mặc định: cạnh chồng lấp       25.643                        24.477
+Mặc định: De Bruijn            1 contig, phủ 100%             1 contig, phủ 100%
+k = 5                         0 contig đạt ngưỡng            0 contig đạt ngưỡng
+k = 81                        5 contig, phủ 100%             2 contig, phủ 100%
+Lỗi 1%, chưa xử lý             phủ khoảng 9,3%                phủ khoảng 3,7%
+Ngưỡng lọc tự chọn ở lỗi 1%    5 lần                         3 lần
+Lỗi 1%, lọc và làm sạch        phủ 100%                      1 contig, phủ 100%
+
+Các giá trị web ở đây dùng φX174, read 100 nt, độ phủ 30x, seed 42, k 31 trừ khi hàng ghi k khác; chồng lấp tối thiểu 31. Đây là kết quả chạy trực tiếp bộ máy Worker JavaScript trong môi trường Node, không phải số đo thao tác giao diện. Công cụ truy cập trình duyệt không khả dụng trong phiên kiểm tra, nên trạng thái giao diện trực tiếp và bản đang công khai chưa được xác nhận. Trước buổi nói, hãy chạy lại B1 và B6 trên trình duyệt sẽ dùng.
+
+Thời gian chạy phụ thuộc máy và trình duyệt; đọc số vừa hiển thị. Web đo một lần mỗi thuật toán, còn video dùng trung vị ba lần chạy Python. Không so sánh hai con số này như phép đo cùng điều kiện.
+
+
+D. CÂU HỎI CÓ THỂ GẶP
+
+1. Có tham chiếu rồi thì lắp ráp để làm gì?
+“Đây là thí nghiệm có đáp án để kiểm tra thuật toán. Chương trình lấy tham chiếu sinh read rồi chỉ đưa các read vào phần lắp ráp. Sau đó mới đối chiếu kết quả với đáp án đã giữ riêng.”
+
+2. Vì sao đọc cùng một bộ gen lại có 1.616 read?
+“Các read lấy từ nhiều bản sao và nhiều vị trí trên bộ gen. Chúng chồng lên nhau để tạo độ phủ và bằng chứng nối; không phải cắt duy nhất một phân tử thành 1.616 mảnh rời không chồng.”
+
+3. Phủ 100% có đồng nghĩa lắp ráp hoàn hảo?
+“Cần xem thêm độ đồng nhất, số contig và cấu trúc lắp ráp. Có thể phủ hết tham chiếu bằng nhiều contig. Trong lượt chuẩn này, các chỉ số cùng tốt: một contig, đủ chiều dài, phủ và đồng nhất 100% theo cách đánh giá của chương trình.”
+
+4. Vì sao đồ thị nhiều cạnh mà không có contig trong bảng?
+“Bảng chỉ tính contig dài từ 100 nt. Với k quá nhỏ, chương trình tách tại nhiều điểm rẽ nên tạo nhiều đoạn ngắn dưới ngưỡng.”
+
+5. De Bruijn luôn nhanh hơn và chính xác hơn?
+“Kết quả phụ thuộc dữ liệu, cấu hình và cách cài đặt. Ngay video này, ở độ phủ thấp chồng lấp nhanh hơn một chút. Bài trình bày chứng minh sự khác nhau trên những cấu hình đã đo.”
+
+6. Vì sao một gen có thể nằm trên cùng vùng với gen khác?
+“Một đoạn trình tự có thể được đọc thành protein theo các khung đọc khác nhau; ở φX174 còn có A* khởi đầu bên trong gen A. Sơ đồ tách các cung ra để thấy được các tọa độ trùng nhau. A* không được vẽ thành cung riêng trong hình này.”
+
+7. Máy tính mất 74 ms có nghĩa giải trình tự mẫu thật chỉ mất 74 ms?
+“74 ms chỉ là thời gian dựng đồ thị và lắp ráp tập read mô phỏng đã có. Chuẩn bị mẫu, chạy máy giải trình tự, xử lý chất lượng và đánh giá là những công việc khác.”
+
+8. Web có áp dụng cho mẫu khác được không?
+“Web có các mẫu tham chiếu khác và mẫu tự nhập để khảo sát. Với mẫu ADN thẳng, thuật toán xét biên của mẫu theo cấu hình tương ứng; hình vòng vẫn chỉ là cách hiển thị tọa độ. Với hơn 4.000 read, bản web bỏ qua chồng lấp và hiện thông báo để tránh so quá nhiều cặp.”
+
+9. Giới hạn của demo là gì?
+“Đây là mô hình học tập với read một chiều và lỗi thay thế. Nó chưa mô phỏng đầy đủ indel, chất lượng base, paired-end và dữ liệu nhiều chiều như quy trình thực tế. Đối chiếu ở đây không dùng gap và chỉ nhận căn chỉnh đạt ít nhất 95% đồng nhất.”
+
+
+E. CHUẨN BỊ VÀ XỬ LÝ KHI DEMO
+
+• Tập lời theo video một lượt có đồng hồ. Cảnh k chỉ dài 20 giây: nếu cần ví dụ chi tiết, dừng ở 03:09 thay vì cố nói nhanh.
+• Chuẩn bị video ở đầu, âm lượng đúng cách trình bày đã chọn; mở web và đặt lại B1 bằng tay.
+• Chuỗi thao tác chính: chuẩn → xem đồ thị → k5 → k81 → k31/lỗi1 → tự lọc + làm sạch.
+• Sau khi thay thanh trượt, bấm “Chạy mô phỏng” và chờ “Xong.”; không đọc bảng cũ như kết quả của tham số mới.
+• Nếu mô phỏng lâu, xem có đang chạy cả chồng lấp không. Với các bước thử lỗi và k, có thể bỏ chọn chồng lấp theo đúng kịch bản.
+• Nếu trang báo k lớn hơn độ dài read, đặt lại read 100 và k 31. Nếu chồng lấp tối thiểu lớn hơn read, chỉnh lại ngưỡng trước khi chạy.
+• Nếu bản công khai không mở được, có thể chạy web trên máy cục bộ: nhấp đúp start_web.cmd ở thư mục dự án, hoặc chạy lệnh bên dưới; trình duyệt tự mở http://127.0.0.1:8765/.
+  .\.venv\Scripts\python.exe backend\scripts\serve_web.py
+• Bản cục bộ tránh phụ thuộc đường truyền cho phần mã và dữ liệu; phông chữ web tải qua mạng có thể được thay bằng phông dự phòng.
+• Giữ sẵn ảnh kết quả mốc chuẩn và sau làm sạch do chính trình duyệt trình bày tạo ra trước buổi nói, để vẫn giải thích được nếu có gián đoạn.
+
+
+F. NGUỒN VÀ TÀI LIỆU ĐỐI CHIẾU
+
+Nguồn trong dự án:
+• Video MP4 đã được kiểm tra thời lượng 300 giây và các chapter; khung hình được trích trực tiếp để đối chiếu hình và số.
+• output/polished/timeline.json: mốc 10 cảnh.
+• output/polished/narration.vi.txt: lời đọc hiện có.
+• output/ghi_chu_do_chinh_xac_khoa_hoc.md: cấu trúc hình minh họa và phương pháp.
+• results/metrics.csv: số liệu thí nghiệm Python của video.
+• frontend/js/ui và frontend/js/engine: giao diện, cách tính và cách đánh giá của web.
+• output/presentation/web_scenarios_verified.json: kết quả chín cấu hình được chạy cho kịch bản này.
+• output/presentation/run_presentation_scenarios.cjs: lệnh tái kiểm tra bằng node.
+
+Nguồn sinh học:
+• NCBI RefSeq NC_001422.1, tham chiếu dùng trong dự án: https://www.ncbi.nlm.nih.gov/nuccore/NC_001422.1
+• NEB, bản đồ φX174 và mô tả bộ gen ADN mạch đơn dạng vòng: https://www.neb.com/-/media/nebus/page-images/tools-and-resources/interactive-tools/dna-sequences-and-maps/phix174_map.pdf
+• Sanger và cộng sự, công bố năm 1977: https://pubmed.ncbi.nlm.nih.gov/870828/
+
+Ngày đối chiếu kịch bản: 09/12/2026.

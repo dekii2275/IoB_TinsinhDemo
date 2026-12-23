@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng lắp ráp bộ gen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screen-input.css">
+<link rel="stylesheet" href="css/screen-sequence.css">
+<link rel="stylesheet" href="css/screen-sequencing.css">
+<link rel="stylesheet" href="css/screen-assembly.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/learning.css">
+</head>
+<body>
+<p id="fileNotice" role="alert" hidden style="margin:0;padding:12px 20px;background:#e11d48;color:#fff">Trang này cần chạy qua máy chủ cục bộ. Hãy mở bằng file <strong>start_web.cmd</strong> ở thư mục gốc của dự án.</p>
+<script>if (location.protocol === "file:") document.getElementById("fileNotice").hidden = false;</script>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 15c6.667-6 13.333 0 20-6"/>
+          <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>
+          <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/>
+          <path d="m17 6-2.5-2.5"/>
+          <path d="m14 8-1-1"/>
+          <path d="m7 18 2.5 2.5"/>
+          <path d="m3.5 14.5.5.5"/>
+          <path d="m20 9 .5.5"/>
+          <path d="m6.5 12.5 1 1"/>
+          <path d="m16.5 10.5 1 1"/>
+          <path d="m10 16 1.5 1.5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>GenomeLab</h1>
+        <div class="brand-sub">De Bruijn &amp; Overlap Graph</div>
+      </div>
+    </div>
+    <nav class="pipeline-bar" id="pipelineSteps" role="tablist" aria-label="Các màn chức năng theo quy trình">
+      <button id="screen1Tab" type="button" role="tab" aria-selected="true" aria-controls="screen1Panel">
+        <span class="step-num mono">1</span>
+        <span class="step-title">Chọn dữ liệu</span>
+      </button>
+      <button id="screen2Tab" type="button" role="tab" aria-selected="false" aria-controls="screen2Panel" tabindex="-1">
+        <span class="step-num mono">2</span>
+        <span class="step-title">Xem trình tự</span>
+      </button>
+      <button id="screen3Tab" type="button" role="tab" aria-selected="false" aria-controls="screen3Panel" tabindex="-1">
+        <span class="step-num mono">3</span>
+        <span class="step-title">Giải trình tự</span>
+      </button>
+      <button id="screen4Tab" type="button" role="tab" aria-selected="false" aria-controls="screen4Panel" tabindex="-1">
+        <span class="step-num mono">4</span>
+        <span class="step-title">Lắp ráp gen</span>
+      </button>
+    </nav>
+    <div class="header-right">
+      <button class="lab-trigger" id="toyLabBtn" type="button" title="Mở bài tập tự lắp ráp De Bruijn và mô hình Toy 20 nt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+        <span>Thực hành lắp ráp</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span id="themeLabel">Chế độ tối</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="app-main">
+<form class="wrap pipeline-shell" id="ctl" autocomplete="off" aria-label="Quy trình mô phỏng lắp ráp bộ gen">
+  <!-- ==================== MÀN 1: ĐỌC FILE FASTA HOẶC CHỌN MẪU ==================== -->
+  <section class="screen" id="screen1Panel" role="tabpanel" aria-labelledby="screen1Tab">
+    <div class="screen-body s1-stage">
+      <div class="s1-wrap">
+        <div class="s1-top">
+          <div>
+            <h2>Nguồn dữ liệu trình tự</h2>
+            <p>Chọn bộ gen mẫu hoặc tải file FASTA cục bộ.</p>
+          </div>
+          <nav class="s1-tabs" id="s1SourceTabs" role="tablist" aria-label="Nguồn dữ liệu đầu vào">
+            <button id="s1SamplesTab" type="button" role="tab" aria-selected="true" aria-controls="s1SamplesPanel">Bộ gen mẫu</button>
+            <button id="s1UploadTab" type="button" role="tab" aria-selected="false" aria-controls="s1UploadPanel" tabindex="-1">FASTA / Nhập tay</button>
+          </nav>
+          <select id="genome" hidden aria-label="Bộ gen đã chọn"><option value="phix">φX174 đầy đủ (5.386 nt)</option><option value="phix1000">φX174, 1.000 nt đầu</option><option value="human_mt">Ty thể người đầy đủ (16.569 nt)</option><option value="lambda">Phage Lambda đầy đủ (48.502 nt)</option><option value="ecoli_50000">E. coli · đoạn 50.000 nt</option><option value="ecoli_100000">E. coli · đoạn 100.000 nt</option><option value="human_chr21_50000">Người · NST 21 · đoạn 50.000 nt</option><option value="human_chr21_100000">Người · NST 21 · đoạn 100.000 nt</option><option value="repeat">Ngẫu nhiên 2.000 nt có đoạn lặp 60 nt</option><option value="fasta">File FASTA tải lên</option><option value="custom">Tự nhập trình tự</option></select>
+        </div>
+
+        <div class="s1-panel" id="s1SamplesPanel" role="tabpanel" aria-labelledby="s1SamplesTab">
+          <div class="sample-list" id="sampleGrid" role="group" aria-label="Danh sách bộ gen mẫu"></div>
+          <small id="genomeNote"></small>
+        </div>
+
+        <div class="s1-panel" id="s1UploadPanel" role="tabpanel" aria-labelledby="s1UploadTab" hidden>
+          <div class="s1-upload-grid">
+            <div class="section-box">
+              <div class="section-box-head">
+                <h3>Đọc file FASTA từ máy</h3>
+                <span class="section-tag mono">.FASTA · .FA · .FNA</span>
+              </div>
+              <div class="dropzone" id="fastaDropzone">
+                <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.ffn,.txt" hidden>
+                <div class="drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                </div>
+                <strong>Kéo thả file FASTA vào đây</strong>
+                <p>200–150.000 nt (A, C, G, T, N).</p>
+                <div class="drop-actions">
+                  <button class="btn-primary btn-sm" id="browseFastaBtn" type="button">Chọn file</button>
+                  <button class="btn btn-sm" id="dlSampleFastaBtn" type="button">Tải φX174.fasta</button>
+                </div>
+                <div class="fasta-file-meta" id="fastaFileMeta" hidden>
+                  <span id="fastaFileName" class="mono"></span>
+                  <div class="pager-btns">
+                    <select id="fastaRecordSelect" aria-label="Chọn bản ghi FASTA" hidden></select>
+                    <select id="fastaTopo" aria-label="Cấu trúc ADN"><option value="circular">ADN vòng</option><option value="linear">ADN thẳng</option></select>
+                    <button class="btn btn-sm" id="clearFastaBtn" type="button">Xóa</button>
+                  </div>
+                </div>
+                <div class="small" id="fastaMsg" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="section-box-head">
+                <h3>Tự nhập trình tự ADN</h3>
+                <button class="btn btn-sm" id="useCustomBtn" type="button">Chọn nhập tay</button>
+              </div>
+              <div id="customBox" hidden>
+                <label class="small" for="custom" style="display:block;font-weight:600;color:var(--ink-soft)">Chuỗi A, C, G, T (200–20.000 nt)</label>
+                <textarea id="custom" spellcheck="false" placeholder="Dán trình tự A, C, G, T tại đây…"></textarea>
+              </div>
+              <p class="small" id="customHint">Bấm "Chọn nhập tay" để dán trực tiếp chuỗi A/C/G/T.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-banner" id="s1Error" role="alert"></div>
+      </div>
+    </div>
+    <div class="screen-footer">
+      <span class="small" id="s1Summary">Đang chọn: φX174 đầy đủ · 5.386 nt · ADN vòng</span>
+      <button class="btn-primary" id="toScreen2Btn" type="button">
+        <span>Xem trình tự</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN 2: XEM & PHÂN TÍCH TRÌNH TỰ ==================== -->
+  <section class="screen" id="screen2Panel" role="tabpanel" aria-labelledby="screen2Tab" hidden>
+    <div class="screen-body s2-body">
+      <div class="s2-stats">
+        <div class="s2-kpis" id="fastaKpis"></div>
+        <div class="s2-comp">
+          <div class="comp-bar" id="compBar" aria-label="Biểu đồ tỷ lệ thành phần nucleotide"></div>
+          <div class="comp-legend" id="compLegend"></div>
+        </div>
+      </div>
+
+      <div class="seq-card is-grow">
+        <div class="seq-toolbar">
+          <div class="pager-btns">
+            <nav class="s2-tabs" id="s2ViewTabs" role="tablist" aria-label="Chế độ xem trình tự">
+              <button id="s2TextTab" type="button" role="tab" aria-selected="true" aria-controls="s2TextPanel">Chuỗi FASTA</button>
+              <button id="s2HelixTab" type="button" role="tab" aria-selected="false" aria-controls="s2HelixPanel" tabindex="-1">Khám phá 3D &amp; Hồ sơ gen</button>
+            </nav>
+            <span class="seq-header-line mono" id="seqHeaderLine">&gt;NC_001422.1 φX174</span>
+          </div>
+          <div class="seq-tools">
+            <input class="mini-input mono" id="seqSearch" type="search" placeholder="Tìm motif (vd: ATG)…" aria-label="Tìm đoạn trình tự">
+            <button class="btn btn-sm mono" id="seqAtgBtn" type="button" title="Tìm nhanh codon mở đầu ATG">ATG</button>
+            <span class="small num" id="seqMatchInfo"></span>
+            <button class="btn btn-sm" id="seqPrevMatch" type="button" title="Vị trí khớp trước" hidden>↑</button>
+            <button class="btn btn-sm" id="seqNextMatch" type="button" title="Vị trí khớp sau" hidden>↓</button>
+            <button class="btn btn-sm" id="seqColorBtn" type="button" aria-pressed="true">Màu base</button>
+            <button class="btn btn-sm" id="dlCurrentFastaBtn" type="button">Tải .fasta</button>
+          </div>
+        </div>
+        <div class="feature-bar" id="seqFeatureBar" hidden></div>
+
+        <div class="s2-view" id="s2TextPanel" role="tabpanel" aria-labelledby="s2TextTab">
+          <div class="seq-body mono" id="seqViewer" tabindex="0" aria-label="Trình xem trình tự FASTA"></div>
+          <div class="seq-pager">
+            <span id="seqPageInfo" class="num"></span>
+            <div class="pager-btns">
+              <button class="btn btn-sm" id="seqPrevPage" type="button">← Trang trước</button>
+              <button class="btn btn-sm" id="seqNextPage" type="button">Trang sau →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="s2-view" id="s2HelixPanel" role="tabpanel" aria-labelledby="s2HelixTab" hidden>
+          <div class="helix-layout">
+            <div class="helix-main">
+              <div class="helix-stage" id="helixStage">
+                <canvas id="helixCanvas" role="img" aria-label="Mô hình xoắn kép ADN 3D tương tác của trình tự đang xem"></canvas>
+                <div class="helix-hint">Kéo xoay 3D · Cuộn thu phóng · Di chuột vào cặp base</div>
+                <div class="tip" id="helixTip"></div>
+              </div>
+              <div class="gc-map-bar">
+                <div class="gc-map-head">
+                  <span class="small">Dấu vân tay hàm lượng GC dọc bộ gen (bấm vào bất kỳ vị trí nào để nhảy tới)</span>
+                  <span class="small mono num" id="helixWindowGc">GC vùng xem: –</span>
+                </div>
+                <div class="gc-map-box" id="gcMapBox">
+                  <svg id="gcMapSvg" role="img" aria-label="Biểu đồ hàm lượng GC dọc theo trình tự"></svg>
+                </div>
+              </div>
+              <div class="codon-strip mono" id="helixCodonStrip"></div>
+            </div>
+            <aside class="genome-profile" id="genomeProfile" aria-label="Hồ sơ sinh học của bộ gen"></aside>
+          </div>
+          <div class="helix-controls">
+            <div class="helix-scrub">
+              <label class="small" for="helixPos">Vị trí:</label>
+              <input type="range" id="helixPos" min="0" max="100" value="0">
+              <span class="small mono num" id="helixPosLabel">1–32 nt</span>
+            </div>
+            <div class="pager-btns">
+              <button class="btn btn-sm" id="helixWalkBtn" type="button" aria-pressed="false">Chạy dọc gen</button>
+              <button class="btn btn-sm" id="helixSpinBtn" type="button" aria-pressed="true">Tự xoay</button>
+              <button class="btn btn-sm" id="helixResetBtn" type="button">Góc mặc định</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-footer">
+      <button class="btn" id="backToS1Btn" type="button">← Quay lại chọn dữ liệu</button>
+      <span class="small" id="step1Summary"></span>
+      <button class="btn-primary" id="goToSeqBtn" type="button">
+        <span>Tiếp tục · Màn 3: Giải trình tự</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN 3: GIẢI TRÌNH TỰ (SHOTGUN SEQUENCING) ==================== -->
+  <section class="screen" id="screen3Panel" role="tabpanel" aria-labelledby="screen3Tab" hidden>
+    <div class="split-workbench">
+      <aside class="side-deck" aria-label="Cấu hình giải trình tự">
+        <div class="deck-head">
+          <h2>Cấu hình giải trình tự</h2>
+        </div>
+        <div class="deck-context" id="seqContextBox"></div>
+        <div class="deck-scroll">
+          <div class="f"><label for="len">Độ dài đoạn đọc <output id="lenO"></output></label><input type="range" id="len" min="40" max="250" step="5"></div>
+          <div class="f"><label for="cov">Độ phủ <output id="covO"></output></label><input type="range" id="cov" min="1" max="60" step="1"><small id="readsNote"></small></div>
+          <div class="f"><label for="err">Tỷ lệ lỗi đọc <output id="errO"></output></label><input type="range" id="err" min="0" max="5" step="0.25"><small>Tỷ lệ thay thế ngẫu nhiên từng base trên đoạn đọc.</small></div>
+          <div class="f"><label for="seed">Seed ngẫu nhiên</label><input type="number" id="seed" min="0" max="999999" step="1"><small>Cùng seed sẽ sinh lại đúng tập đoạn đọc như nhau.</small></div>
+        </div>
+        <div class="deck-footer">
+          <button class="run" id="runSeqBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+            <span>Chạy giải trình tự</span>
+          </button>
+          <div class="small" id="seqRunFeedback" aria-live="polite" style="margin-top:6px"></div>
+          <div class="err-banner" id="seqError" role="alert"></div>
+        </div>
+      </aside>
+
+      <div class="screen-body s3-body">
+        <div class="kpi-grid" id="seqKpiGrid"></div>
+
+        <div class="s3-toolbar-row">
+          <nav class="s3-tabs" id="s3ViewTabs" role="tablist" aria-label="Chế độ xem giải trình tự">
+            <button id="s3CovTab" type="button" role="tab" aria-selected="true" aria-controls="s3CovPanel">Biểu đồ &amp; Chồng xếp</button>
+            <button id="s3ReadsTab" type="button" role="tab" aria-selected="false" aria-controls="s3ReadsPanel" tabindex="-1">Danh sách đoạn đọc</button>
+          </nav>
+          <div class="s3-telemetry mono" id="seqMetaStrip"></div>
+          <button class="btn btn-sm" id="replaySeqAnimBtn" type="button" title="Phát lại hiệu ứng cắt và xếp chồng đoạn đọc">Phát lại hiệu ứng</button>
+        </div>
+
+        <div class="s3-panel s3-visual-stack" id="s3CovPanel" role="tabpanel" aria-labelledby="s3CovTab">
+          <div class="cov-card">
+            <div class="cov-head">
+              <h3>Biểu đồ độ sâu phủ toàn bộ gen <span class="small" style="font-weight:400">(bấm để nhảy vùng soi)</span></h3>
+              <span class="small num" id="covTheoryNote">Lý thuyết Lander–Waterman: e⁻ᶜ</span>
+            </div>
+            <div class="cov-svg-box" id="covBox">
+              <svg id="covProfileSvg" role="img" aria-label="Biểu đồ độ sâu phủ dọc toàn bộ gen"></svg>
+            </div>
+          </div>
+
+          <div class="tile-card is-grow">
+            <div class="tile-head">
+              <div>
+                <h3>Sơ đồ chồng xếp đoạn đọc trên trình tự tham chiếu</h3>
+                <span class="small">Xanh ngọc: đoạn đọc sạch · Tím: đoạn có lỗi · Vạch đỏ: vị trí base đọc sai.</span>
+              </div>
+              <div class="tile-controls">
+                <label for="tilePos">Vùng quan sát:</label>
+                <input type="range" id="tilePos" min="0" max="100" value="0">
+                <span class="mono num" id="tileWindowLabel">1–400 nt</span>
+              </div>
+            </div>
+            <div class="tile-box" id="tileBox">
+              <svg id="tileSvg" role="img" aria-label="Sơ đồ xếp chồng các đoạn đọc trên cửa sổ bộ gen"></svg>
+              <div class="tile-scan" id="tileScan" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-panel" id="s3ReadsPanel" role="tabpanel" aria-labelledby="s3ReadsTab" hidden>
+          <div class="seq-card is-grow">
+            <div class="seq-toolbar">
+              <div class="pager-btns">
+                <strong style="font-size:13px">Các đoạn đọc đã giải trình tự</strong>
+                <span class="small num" id="readsCountBadge"></span>
+              </div>
+              <div class="seq-tools">
+                <button class="btn btn-sm" id="readsAllBtn" type="button" aria-pressed="true">Tất cả</button>
+                <button class="btn btn-sm" id="readsErrBtn" type="button" aria-pressed="false">Chỉ đoạn có lỗi</button>
+                <input class="mini-input mono" id="readSearch" type="search" placeholder="Lọc theo chuỗi…" aria-label="Tìm trong đoạn đọc">
+                <button class="btn btn-sm" id="dlReadsBtn" type="button">Tải Reads (.fasta)</button>
+              </div>
+            </div>
+            <div class="reads-list mono" id="readsList"></div>
+            <div class="read-kmer-box" id="readKmerBox" hidden></div>
+            <div class="seq-pager">
+              <span id="readsPageInfo" class="num"></span>
+              <div class="pager-btns">
+                <button class="btn btn-sm" id="readsPrevPage" type="button">← Trước</button>
+                <button class="btn btn-sm" id="readsNextPage" type="button">Sau →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-footer">
+      <button class="btn" id="backToS2Btn" type="button">← Quay lại xem trình tự</button>
+      <span class="small" id="step2Summary"></span>
+      <button class="btn-primary" id="goToAsmBtn" type="button">
+        <span>Tiếp tục · Màn 4: Lắp ráp De Bruijn</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN 4: LẮP RÁP TRÌNH TỰ BẰNG DE BRUIJN ==================== -->
+  <section class="screen" id="screen4Panel" role="tabpanel" aria-labelledby="screen4Tab" hidden>
+    <div class="split-workbench">
+      <aside class="side-deck" aria-label="Cấu hình lắp ráp De Bruijn">
+        <div class="deck-head">
+          <h2>Tham số lắp ráp</h2>
+          <button class="ghost-btn" id="resetBtn" type="button" title="Đặt lại toàn bộ tham số mặc định">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Mặc định
+          </button>
+        </div>
+        <div class="deck-context" id="asmContextBox"></div>
+        <div class="settings-tabs" id="parameterTabs" role="tablist" aria-label="Nhóm tham số lắp ráp">
+          <button id="basicTab" type="button" role="tab" aria-selected="true" aria-controls="basicParameters">De Bruijn</button>
+          <button id="advancedTab" type="button" role="tab" aria-selected="false" aria-controls="advancedParameters" tabindex="-1">Chồng lấp</button>
+        </div>
+        <div class="deck-scroll">
+          <div id="basicParameters" role="tabpanel" aria-labelledby="basicTab">
+            <div class="f"><label for="k">Kích thước k (De Bruijn) <output id="kO"></output></label><input type="range" id="k" min="3" max="121" step="2"><div class="ck-note" id="ckNote">Độ phủ k-mer hiệu dụng: –</div><small>k lớn vượt qua đoạn lặp tốt hơn nhưng nhạy hơn với lỗi đọc và thiếu phủ.</small></div>
+            <div class="f"><label for="filter">Lọc k-mer hiếm</label><select id="filter"><option value="off">Tắt</option><option value="auto">Tự chọn ngưỡng (chỗ trũng)</option><option value="2">Bỏ k-mer gặp dưới 2 lần</option><option value="3">Bỏ k-mer gặp dưới 3 lần</option><option value="5">Bỏ k-mer gặp dưới 5 lần</option><option value="8">Bỏ k-mer gặp dưới 8 lần</option></select></div>
+            <label class="chk"><input type="checkbox" id="clean"><span>Cắt nhánh cụt và gộp bong bóng<small class="mute">Làm sạch cấu trúc nhiễu do lỗi đọc trên đồ thị De Bruijn.</small></span></label>
+          </div>
+          <div id="advancedParameters" role="tabpanel" aria-labelledby="advancedTab" hidden>
+            <label class="chk"><input type="checkbox" id="overlap"><span>Chạy so sánh đồ thị chồng lấp<small class="mute">So mọi cặp đoạn đọc; chậm hơn nhiều ở độ phủ cao.</small></span></label>
+            <div class="f"><label for="minOv">Chồng lấp tối thiểu <output id="minOvO"></output></label><input type="range" id="minOv" min="10" max="120" step="1"></div>
+          </div>
+        </div>
+        <div class="deck-footer">
+          <button class="run" id="run" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+            <span>Chạy lắp ráp De Bruijn</span>
+          </button>
+          <div class="stale-hint" id="staleHint" hidden>Tham số đã thay đổi — bấm chạy để cập nhật kết quả.</div>
+          <div class="prog"><i id="bar"></i></div>
+          <div id="status" aria-live="polite"></div>
+          <div id="formError" role="alert"></div>
+        </div>
+      </aside>
+
+      <div class="asm-main" id="workspace">
+        <div class="asm-flow" id="asmFlowBar" aria-label="Chuỗi liên kết dữ liệu lắp ráp"></div>
+        <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Kết quả lắp ráp">
+          <button id="overviewTab" type="button" role="tab" aria-selected="true" aria-controls="overviewPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Tổng quan</span></button>
+          <button id="graphTab" type="button" role="tab" aria-selected="false" aria-controls="graphPanel" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15.2"/><path d="M15.5 7.5 13 15.2"/><path d="M9 6h6"/></svg><span>Đồ thị</span></button>
+          <button id="kmersTab" type="button" role="tab" aria-selected="false" aria-controls="kmersPanel" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg><span>K-mer</span></button>
+          <button id="sweepTab" type="button" role="tab" aria-selected="false" aria-controls="sweepPanel" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Quét tham số</span></button>
+        </nav>
+        <section class="view-panel top" id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" tabindex="0">
+          <div class="genome-visual">
+            <div class="ringbox" id="ringbox"><svg id="ring" role="img" aria-label="Vòng bộ gen với độ sâu đọc và contig của hai thuật toán"></svg><div class="tip" id="ringTip"></div></div>
+            <div class="keys" id="keys"></div>
+          </div>
+          <div class="assembly-summary">
+            <div class="find-banner">
+              <div class="find-kicker">Kết quả lắp ráp</div>
+              <div class="find" id="find">Đang chờ chạy lắp ráp…</div>
+            </div>
+            <div class="insight-box" id="insightBox" hidden>
+              <div class="insight-head">
+                <span class="insight-title" id="insightTitle">Chẩn đoán &amp; Gợi ý học tập</span>
+              </div>
+              <div class="insight-text" id="insightText"></div>
+              <div class="insight-actions" id="insightActions"></div>
+            </div>
+            <div class="kpi-grid" id="kpiGrid" aria-label="Chỉ số nổi bật"></div>
+            <div class="scroll"><table id="tbl" aria-label="So sánh kết quả lắp ráp"></table></div>
+            <div class="small" id="readInfo"></div>
+            <details class="contigs-box" id="contigsBox">
+              <summary>
+                <span id="contigsSummary">Contigs lắp ráp (FASTA)</span>
+                <button class="btn btn-sm" id="dlContigsBtn" type="button">Tải Contigs (.fasta)</button>
+              </summary>
+              <div class="contigs-list" id="contigsList"></div>
+            </details>
+            <details class="method-note"><summary>Cách đọc số liệu</summary><p>Thời gian đo trên máy của bạn, mỗi thuật toán chạy một lần, gồm dựng đồ thị và lắp ráp. Bộ sinh số ngẫu nhiên khác bản Python nên số liệu có thể lệch nhẹ so với video. Contig ngắn hơn <span id="minLenStat">100</span> nt không được tính; contig được căn chỉnh không gap theo dạng vòng hoặc thẳng của mẫu, cần khớp ít nhất 95%. Mẫu trích chỉ được đánh giá trong đoạn đã chọn. Không sinh đoạn đọc đi qua base chưa xác định N. Sơ đồ vòng là cách trình bày tọa độ, không có nghĩa mọi mẫu đều là ADN vòng.</p></details>
+          </div>
+        </section>
+        <section class="view-panel card" id="graphPanel" role="tabpanel" aria-labelledby="graphTab" tabindex="0" hidden>
+          <div class="graph-bar">
+            <div class="tabs" id="gtabs" role="group" aria-label="Thuật toán đồ thị"></div>
+            <div class="stage-legend" aria-hidden="true">
+              <span class="stage-chip"><i class="dot" style="background:var(--dbg)"></i>Đỉnh tuyến tính</span>
+              <span class="stage-chip"><i class="dot" style="background:var(--bad)"></i>Đỉnh rẽ nhánh</span>
+              <span class="stage-chip"><i class="dot" style="background:var(--ink)"></i>Đường contig</span>
+            </div>
+            <button class="btn btn-sm" id="openToyFromGraphBtn" type="button">Mở mô hình Toy 20 nt</button>
+          </div>
+          <div class="graph-split">
+            <div class="fig" id="gfig">
+              <canvas id="gcv" role="img" aria-label="Đồ thị lắp ráp và đường đi của contig dài nhất"></canvas>
+              <div class="tip" id="gtip"></div>
+            </div>
+            <aside class="graph-inspector" id="graphInspector" aria-label="Giải thích đỉnh và cạnh đồ thị"></aside>
+          </div>
+          <div class="walk-spell mono" id="walkSpell" hidden></div>
+          <div class="row walk-row">
+            <button class="btn-primary btn-sm" id="walkBtn" type="button" disabled>Đi theo contig dài nhất</button>
+            <button class="btn btn-sm" id="walkStepBtn" type="button" disabled>Đi từng bước (+1 cạnh)</button>
+            <span id="gnote" aria-live="polite"></span>
+          </div>
+        </section>
+        <section class="view-panel card" id="kmersPanel" role="tabpanel" aria-labelledby="kmersTab" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 id="hh">Mỗi k-mer xuất hiện bao nhiêu lần?</h2>
+              <p>K-mer hiếm thường do lỗi đọc. Đường đứt nét đánh dấu ngưỡng lọc tự chọn; trục tung dùng thang log.</p>
+            </div>
+            <div class="legend-bar" aria-hidden="true">
+              <span><i class="dot" style="background:var(--dbg)"></i>K-mer giữ lại</span>
+              <span><i class="dot" style="background:var(--bad)"></i>K-mer bị lọc</span>
+            </div>
+          </div>
+          <div class="fig" id="hfig"><svg id="hsv" role="img" aria-label="Biểu đồ tần suất k-mer theo số lần xuất hiện"></svg><div class="tip" id="htip"></div></div>
+        </section>
+        <section class="view-panel card" id="sweepPanel" role="tabpanel" aria-labelledby="sweepTab" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 id="sh">Quét một tham số</h2>
+              <p>Thay đổi một tham số, giữ nguyên các giá trị khác và so sánh kết quả giữa hai thuật toán.</p>
+            </div>
+            <div class="legend-bar">
+              <span><i class="dot" style="background:var(--dbg)"></i>De Bruijn</span>
+              <span><i class="dot" style="background:var(--ov)"></i>Chồng lấp</span>
+            </div>
+          </div>
+          <div class="row sweep-controls">
+            <label for="sweepP">Tham số quét</label>
+            <select id="sweepP"><option value="k">k (kích thước k-mer)</option><option value="cov">Độ phủ</option><option value="err">Tỷ lệ lỗi</option><option value="len">Độ dài đoạn đọc</option></select>
+            <button class="btn" id="sweepBtn" type="button">Chạy quét</button>
+            <span id="sweepStatus" aria-live="polite"></span>
+          </div>
+          <div class="small" id="sweepDesc"></div>
+          <div id="multi"></div>
+        </section>
+      </div>
+    </div>
+    <div class="screen-footer">
+      <button class="btn" id="backToS3Btn" type="button">← Quay lại giải trình tự</button>
+      <span class="small" id="step4Summary">Hoàn tất lắp ráp trình tự bằng đồ thị De Bruijn.</span>
+      <button class="btn" id="restartBtn" type="button">Chọn dữ liệu khác (Màn 1)</button>
+    </div>
+  </section>
+</form>
+</main>
+
+<!-- ==================== PHÒNG THỰC HÀNH DE BRUIJN (TỰ LẮP RÁP & GÂY LỖI) ==================== -->
+<div class="toy-backdrop" id="toyModal" hidden role="dialog" aria-modal="true" aria-labelledby="toyModalTitle">
+  <div class="toy-modal">
+    <div class="toy-head">
+      <div class="pager-btns" style="gap:12px;flex-wrap:wrap">
+        <h2 id="toyModalTitle">Thực hành De Bruijn</h2>
+        <nav class="s2-tabs" id="toyLabTabs" role="tablist" aria-label="Chế độ thực hành De Bruijn">
+          <button id="toyPuzzleTab" type="button" role="tab" aria-selected="true" aria-controls="toyPuzzlePanel">Tự lắp ráp k-mer</button>
+          <button id="toyMutTab" type="button" role="tab" aria-selected="false" aria-controls="toyMutPanel" tabindex="-1">Gây lỗi (Bong bóng / Nhánh cụt)</button>
+        </nav>
+      </div>
+      <button class="btn btn-sm" id="toyCloseBtn" type="button">Đóng ✕</button>
+    </div>
+
+    <!-- TAB 1: TỰ LẮP RÁP K-MER -->
+    <div class="toy-tab-panel" id="toyPuzzlePanel" role="tabpanel" aria-labelledby="toyPuzzleTab">
+      <div class="pz-bar">
+        <div class="toy-controls">
+          <label class="small" for="pzK" style="font-weight:600">k =</label>
+          <select id="pzK" style="width:auto;margin:0;padding:4px 8px">
+            <option value="3" selected>3 (3-mer)</option>
+            <option value="4">4 (4-mer)</option>
+            <option value="5">5 (5-mer)</option>
+          </select>
+          <label class="small" for="pzCount" style="font-weight:600">Số k-mer:</label>
+          <select id="pzCount" style="width:auto;margin:0;padding:4px 8px">
+            <option value="6">6</option>
+            <option value="9" selected>9</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+          </select>
+          <button class="btn btn-sm" id="pzNewBtn" type="button">Tạo đề mới</button>
+          <button class="btn btn-sm" id="pzCustomToggleBtn" type="button" aria-expanded="false">Tự nhập đề</button>
+        </div>
+        <div class="toy-controls">
+          <button class="btn btn-sm" id="pzHintBtn" type="button">Gợi ý bước tiếp</button>
+          <button class="btn btn-sm" id="pzToggleGraphBtn" type="button" aria-pressed="true">Hiện đồ thị</button>
+        </div>
+      </div>
+
+      <div class="pz-custom" id="pzCustomBox" hidden>
+        <input class="mini-input mono" id="pzCustomInput" style="flex:1;min-width:240px" type="text" placeholder="Nhập chuỗi ADN (vd: ATGCGCTAGCA) hoặc danh sách k-mer/đoạn đọc cách nhau dấu phẩy (vd: ATG, TGC, GCG, CGT)…">
+        <button class="btn-primary btn-sm" id="pzCustomApplyBtn" type="button">Tạo bài tập</button>
+      </div>
+
+      <div class="toy-body pz-body">
+        <div class="toy-left">
+          <div class="small" style="font-weight:600;color:var(--ink-soft)">
+            1. Chọn lần lượt các <span id="pzKLabel">3-mer</span> sao cho <span id="pzOvLabel">2</span> base đầu khớp với <span id="pzOvLabel2">2</span> base cuối của mảnh trước (<span id="pzProgress" class="mono">0/9</span>):
+          </div>
+          <div class="pz-pool" id="pzPool"></div>
+
+          <div class="small" style="font-weight:600;color:var(--ink-soft);margin-top:4px">2. Chuỗi bạn đang lắp ráp:</div>
+          <div class="pz-chain" id="pzChain"></div>
+          <div class="pz-seq mono" id="pzAssembled"></div>
+
+          <div class="toy-controls">
+            <button class="btn-primary btn-sm" id="pzCheckBtn" type="button">Kiểm tra kết quả</button>
+            <button class="btn btn-sm" id="pzUndoBtn" type="button">Hoàn tác</button>
+            <button class="btn btn-sm" id="pzClearBtn" type="button">Xóa lắp lại</button>
+            <button class="btn btn-sm" id="pzSolveBtn" type="button">Xem đáp án</button>
+          </div>
+          <div class="toy-explain" id="pzFeedback">Hãy bấm chọn một k-mer bất kỳ để bắt đầu lắp ráp.</div>
+        </div>
+
+        <div class="toy-right" id="pzGraphPane">
+          <div class="stage-legend" aria-hidden="true">
+            <span class="stage-chip"><i class="dot" style="background:var(--line-strong)"></i>Cạnh chưa đi</span>
+            <span class="stage-chip"><i class="dot" style="background:var(--dbg)"></i>Cạnh bạn đã nối</span>
+          </div>
+          <div class="toy-graph-box">
+            <svg id="pzGraphSvg" role="img" aria-label="Đồ thị De Bruijn của bài tập tự lắp ráp"></svg>
+          </div>
+          <div class="small" id="pzGraphNote">Mỗi mũi tên là 1 k-mer; lắp ráp đúng chính là tìm đường đi Euler qua hết tất cả các mũi tên.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: GÂY LỖI 20 NT -->
+    <div class="toy-tab-panel" id="toyMutPanel" role="tabpanel" aria-labelledby="toyMutTab" hidden>
+      <div class="toy-body">
+        <div class="toy-left">
+          <div class="toy-controls">
+            <label class="small" for="toyK" style="font-weight:700;color:var(--ink-soft)">k =</label>
+            <select id="toyK" style="width:auto;margin:0;padding:4px 8px"><option value="4" selected>4 (đỉnh 3-mer)</option><option value="5">5 (đỉnh 4-mer)</option></select>
+            <button class="btn btn-sm" id="toyBubbleBtn" type="button">Gây lỗi giữa (Bong bóng)</button>
+            <button class="btn btn-sm" id="toyTipBtn" type="button">Gây lỗi đầu (Nhánh cụt)</button>
+          </div>
+          <div class="toy-controls">
+            <button class="btn-primary btn-sm" id="toyCleanBtn" type="button" aria-pressed="false">Bật làm sạch đồ thị</button>
+            <button class="btn btn-sm" id="toyResetBtn" type="button">Khôi phục gốc</button>
+          </div>
+          <div class="small" style="font-weight:700;color:var(--ink-soft)">Các đoạn đọc (click vào từng base để đổi A → C → G → T):</div>
+          <div class="toy-reads mono" id="toyReadsBox"></div>
+          <div class="toy-explain" id="toyExplain"></div>
+        </div>
+        <div class="toy-right">
+          <div class="stage-legend" aria-hidden="true">
+            <span class="stage-chip"><i class="dot" style="background:var(--dbg)"></i>Đường đúng (tần suất cao)</span>
+            <span class="stage-chip"><i class="dot" style="background:var(--bad)"></i>Nhánh lỗi (tần suất 1)</span>
+            <span class="stage-chip"><i class="dot" style="background:var(--ov)"></i>Đỉnh rẽ nhánh</span>
+          </div>
+          <div class="toy-graph-box">
+            <svg id="toyGraphSvg" role="img" aria-label="Đồ thị De Bruijn thu nhỏ tương tác"></svg>
+          </div>
+          <div class="small mono" id="toyContigOut"></div>
+        </div>
+      </div>
+      <div class="toy-footer">
+        <span>Trình tự gốc 20 nt: <strong class="mono" id="toyRefSeq"></strong></span>
+        <span>Mũi tên đi từ tiền tố (k−1)-mer → hậu tố (k−1)-mer; nhãn trên cạnh là k-mer và số lần xuất hiện.</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -228,7 +228,6 @@
   ],
   "checks": [
     "Same seed reproduces the same reads, graphs and assembly metrics; baseline reconstructs all 5,386 nt.",
-    "Worker skips impossible read lengths and returns structured errors for invalid k.",
-    "Input parsing, invalid DNA/k/seed/overlap, run submission and sweep validation pass."
+    "Worker skips impossible read lengths and returns structured errors for invalid k."
   ]
 }

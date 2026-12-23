@@ -1,0 +1,710 @@
+{
+  "checkedAt": "2026-12-22T13:25:58.414Z",
+  "method": "Node importing the exact engine module used by the web Worker (frontend/js/engine/pipeline.js); UI not exercised",
+  "cases": [
+    {
+      "name": "baseline",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 0,
+        "k": 31,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": true
+      },
+      "reads": 1616,
+      "unique": 1388,
+      "uncovered": 0,
+      "observations": 113120,
+      "distinct": 5386,
+      "raw": {
+        "nodes": 5386,
+        "edges": 5386,
+        "branching": 0,
+        "components": 1,
+        "contigs": 1,
+        "raw": 1,
+        "n50": 5386,
+        "total": 5386,
+        "unaligned": 0,
+        "fraction": 100,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 859,
+            "length": 5386,
+            "identity": 100,
+            "circular": true
+          }
+        ],
+        "lengths": [
+          5386
+        ]
+      },
+      "overlap": {
+        "nodes": 1388,
+        "edges": 24477,
+        "branching": 1388,
+        "components": 1,
+        "contigs": 1,
+        "raw": 1,
+        "n50": 5386,
+        "total": 5386,
+        "unaligned": 0,
+        "fraction": 100,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 3492,
+            "length": 5386,
+            "identity": 100,
+            "circular": true
+          }
+        ],
+        "lengths": [
+          5386
+        ]
+      }
+    },
+    {
+      "name": "k5",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 0,
+        "k": 5,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": false
+      },
+      "reads": 1616,
+      "unique": 1388,
+      "uncovered": 0,
+      "observations": 155136,
+      "distinct": 967,
+      "raw": {
+        "nodes": 255,
+        "edges": 967,
+        "branching": 255,
+        "components": 1,
+        "contigs": 0,
+        "raw": 967,
+        "n50": 0,
+        "total": 0,
+        "unaligned": 0,
+        "fraction": 0,
+        "identity": null,
+        "arcs": [],
+        "lengths": []
+      }
+    },
+    {
+      "name": "k81",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 0,
+        "k": 81,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": false
+      },
+      "reads": 1616,
+      "unique": 1388,
+      "uncovered": 0,
+      "observations": 32320,
+      "distinct": 5378,
+      "raw": {
+        "nodes": 5380,
+        "edges": 5378,
+        "branching": 0,
+        "components": 2,
+        "contigs": 2,
+        "raw": 2,
+        "n50": 5110,
+        "total": 5538,
+        "unaligned": 0,
+        "fraction": 100,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 2289,
+            "length": 5110,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 1940,
+            "length": 428,
+            "identity": 100,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          5110,
+          428
+        ]
+      }
+    },
+    {
+      "name": "coverage2",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 2,
+        "err": 0,
+        "k": 31,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": false
+      },
+      "reads": 108,
+      "unique": 108,
+      "uncovered": 10.081693278871148,
+      "observations": 7560,
+      "distinct": 4406,
+      "raw": {
+        "nodes": 4428,
+        "edges": 4406,
+        "branching": 0,
+        "components": 22,
+        "contigs": 22,
+        "raw": 22,
+        "n50": 334,
+        "total": 5066,
+        "unaligned": 0,
+        "fraction": 89.91830672112886,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 275,
+            "length": 564,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 3554,
+            "length": 562,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 2,
+            "start": 4750,
+            "length": 432,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 3,
+            "start": 2535,
+            "length": 421,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 4,
+            "start": 1437,
+            "length": 402,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 5,
+            "start": 5353,
+            "length": 334,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 6,
+            "start": 931,
+            "length": 297,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 7,
+            "start": 3190,
+            "length": 274,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 8,
+            "start": 4509,
+            "length": 252,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 9,
+            "start": 2936,
+            "length": 195,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 10,
+            "start": 4357,
+            "length": 170,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 11,
+            "start": 1320,
+            "length": 126,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 12,
+            "start": 2322,
+            "length": 115,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 13,
+            "start": 4220,
+            "length": 113,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 14,
+            "start": 2414,
+            "length": 109,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 15,
+            "start": 2223,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 16,
+            "start": 1814,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 17,
+            "start": 3477,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 18,
+            "start": 5239,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 19,
+            "start": 3115,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 20,
+            "start": 1941,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 21,
+            "start": 1202,
+            "length": 100,
+            "identity": 100,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          564,
+          562,
+          432,
+          421,
+          402,
+          334,
+          297,
+          274,
+          252,
+          195,
+          170,
+          126,
+          115,
+          113,
+          109,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "name": "error1_raw",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 1,
+        "k": 31,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": false
+      },
+      "reads": 1616,
+      "unique": 1580,
+      "uncovered": 0,
+      "observations": 113120,
+      "distinct": 35153,
+      "raw": {
+        "nodes": 34730,
+        "edges": 35153,
+        "branching": 1467,
+        "components": 3,
+        "contigs": 2,
+        "raw": 2702,
+        "n50": 100,
+        "total": 200,
+        "unaligned": 0,
+        "fraction": 3.713330857779428,
+        "identity": 95.5,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 4268,
+            "length": 100,
+            "identity": 96,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 186,
+            "length": 100,
+            "identity": 95,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "name": "error1_clean_only",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 1,
+        "k": 31,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": true,
+        "overlap": false
+      },
+      "reads": 1616,
+      "unique": 1580,
+      "uncovered": 0,
+      "observations": 113120,
+      "distinct": 35153,
+      "raw": {
+        "nodes": 34730,
+        "edges": 35153,
+        "branching": 1467,
+        "components": 3,
+        "contigs": 2,
+        "raw": 2702,
+        "n50": 100,
+        "total": 200,
+        "unaligned": 0,
+        "fraction": 3.713330857779428,
+        "identity": 95.5,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 4268,
+            "length": 100,
+            "identity": 96,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 186,
+            "length": 100,
+            "identity": 95,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          100,
+          100
+        ]
+      },
+      "clean": {
+        "nodes": 19280,
+        "edges": 19700,
+        "branching": 797,
+        "components": 3,
+        "contigs": 2,
+        "raw": 1225,
+        "n50": 100,
+        "total": 200,
+        "unaligned": 0,
+        "fraction": 3.713330857779428,
+        "identity": 95.5,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 4268,
+            "length": 100,
+            "identity": 96,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 186,
+            "length": 100,
+            "identity": 95,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "name": "error1_filtered_clean",
+      "params": {
+        "genome": "phix",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 1,
+        "k": 31,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "auto",
+        "clean": true,
+        "overlap": false
+      },
+      "reads": 1616,
+      "unique": 1580,
+      "uncovered": 0,
+      "observations": 113120,
+      "distinct": 35153,
+      "threshold": 3,
+      "raw": {
+        "nodes": 34730,
+        "edges": 35153,
+        "branching": 1467,
+        "components": 3,
+        "contigs": 2,
+        "raw": 2702,
+        "n50": 100,
+        "total": 200,
+        "unaligned": 0,
+        "fraction": 3.713330857779428,
+        "identity": 95.5,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 4268,
+            "length": 100,
+            "identity": 96,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 186,
+            "length": 100,
+            "identity": 95,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          100,
+          100
+        ]
+      },
+      "clean": {
+        "nodes": 5386,
+        "edges": 5386,
+        "branching": 0,
+        "components": 1,
+        "contigs": 1,
+        "raw": 1,
+        "n50": 5386,
+        "total": 5386,
+        "unaligned": 0,
+        "fraction": 100,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 859,
+            "length": 5386,
+            "identity": 100,
+            "circular": true
+          }
+        ],
+        "lengths": [
+          5386
+        ]
+      }
+    },
+    {
+      "name": "repeat_k31",
+      "params": {
+        "genome": "repeat",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 0,
+        "k": 31,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": false
+      },
+      "reads": 600,
+      "unique": 524,
+      "uncovered": 0,
+      "observations": 42000,
+      "distinct": 1938,
+      "raw": {
+        "nodes": 1936,
+        "edges": 1938,
+        "branching": 4,
+        "components": 1,
+        "contigs": 3,
+        "raw": 6,
+        "n50": 600,
+        "total": 1996,
+        "unaligned": 0,
+        "fraction": 99.8,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 1531,
+            "length": 798,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 1,
+            "start": 330,
+            "length": 600,
+            "identity": 100,
+            "circular": false
+          },
+          {
+            "rank": 2,
+            "start": 931,
+            "length": 598,
+            "identity": 100,
+            "circular": false
+          }
+        ],
+        "lengths": [
+          798,
+          600,
+          598
+        ]
+      }
+    },
+    {
+      "name": "repeat_k71",
+      "params": {
+        "genome": "repeat",
+        "custom": "",
+        "len": 100,
+        "cov": 30,
+        "err": 0,
+        "k": 71,
+        "minOv": 31,
+        "seed": 42,
+        "filter": "off",
+        "clean": false,
+        "overlap": false
+      },
+      "reads": 600,
+      "unique": 524,
+      "uncovered": 0,
+      "observations": 18000,
+      "distinct": 2000,
+      "raw": {
+        "nodes": 2000,
+        "edges": 2000,
+        "branching": 0,
+        "components": 1,
+        "contigs": 1,
+        "raw": 1,
+        "n50": 2000,
+        "total": 2000,
+        "unaligned": 0,
+        "fraction": 100,
+        "identity": 100,
+        "arcs": [
+          {
+            "rank": 0,
+            "start": 407,
+            "length": 2000,
+            "identity": 100,
+            "circular": true
+          }
+        ],
+        "lengths": [
+          2000
+        ]
+      }
+    }
+  ]
+}

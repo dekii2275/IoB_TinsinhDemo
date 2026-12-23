@@ -1,36 +1,65 @@
 # From Fragments to Genome
 
+Dự án mô phỏng lắp ráp bộ gen, gồm hai phần chạy độc lập:
+
+- **Frontend** (`frontend/`): trang web mô phỏng tương tác, tính toán ngay trong trình duyệt. Bản công khai: https://iob-tinsinh-demo.vercel.app/
+- **Backend** (`backend/`): gói Python tải dữ liệu, chạy thực nghiệm và dựng video. Đây là bộ công cụ chạy trên máy, không phải máy chủ API; trang web không gọi tới nó.
+
+## Mở trang web
+
+Nhấp đúp `start_web.cmd`, hoặc chạy `.\run.ps1 -Task Web`, rồi xem tại http://127.0.0.1:8765/. Trang dùng ES module nên không mở được bằng cách nhấp đúp `frontend/index.html`.
+
+## Cấu trúc thư mục
+
+```text
+backend/
+  genome_demo/          thuật toán lắp ráp, đánh giá, đọc FASTA, đường dẫn (paths.py)
+  genome_demo/video/    cảnh Manim, hình minh họa, lời đọc
+  scripts/              các lệnh chạy: tải dữ liệu, thực nghiệm, audio, video, máy chủ web cục bộ
+  tests/                kiểm thử Python
+frontend/
+  index.html, css/      khung trang và giao diện
+  js/data/              bộ gen mẫu và kịch bản học tập
+  js/engine/            thuật toán, chạy trong Web Worker, không đụng tới giao diện
+  js/ui/                các màn, biểu đồ, biểu mẫu
+  tests/                kiểm thử JavaScript
+docs/report/            báo cáo LaTeX
+docs/archive/           các file gốc được giữ lại
+data/ results/ assets/ output/   dữ liệu, số liệu, hình ảnh và sản phẩm đầu ra
+```
+
+## Kiểm thử
+
+```powershell
+.\run.ps1 -Task Test
+```
+
+Lệnh này chạy cả kiểm thử Python và JavaScript (cần Node.js).
+
+## Triển khai lên Vercel
+
+Thư mục gốc của dự án Vercel (Root Directory) phải là `frontend`.
+
+## Video
+
 Video animation khoa học **5 phút**, so sánh **Overlap Graph** và **De Bruijn Graph** trên genome thật **PhiX174 / NC_001422.1**. Gồm 10 cảnh Manim, lời đọc tiếng Việt, phụ đề và chữ trên màn hình bằng tiếng Việt, hiệu ứng zoom chuyển cảnh, hiệu ứng âm thanh và nhạc nền tự tổng hợp.
 
 Mở video hoàn chỉnh tại **`output/From_Fragments_to_Genome_1080p.mp4`**. Video dùng H.264, 1920×1080, 30 fps, âm thanh AAC; phụ đề được hiển thị trực tiếp trong hình. File SRT riêng được cung cấp để biên tập. MP4 không nhúng thêm track chữ để tránh phụ đề hiển thị hai lần.
 
-## Bản tinh chỉnh hình ảnh
+### Bản tinh chỉnh hình ảnh
 
 Bản mới ở **`output/polished/From_Fragments_to_Genome_1080p.mp4`**, tách riêng khỏi video cũ. Thiết kế dùng nền xanh đen, chữ sáng, đồ thị xanh ngọc/tím, mở đầu bằng số lớn và cảnh kết quả với bộ gen vòng phóng lớn. Họa tiết ADN bên phải giữ nguyên hình dáng, kích thước và vị trí; màu được điều chỉnh cho nền tối. Nội dung thuyết minh, số liệu và thời lượng 5 phút được giữ lại. Phụ đề chia cân bằng hơn để tránh các từ đơn nhấp nháy quá nhanh.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\render_video.py --quality full --edition polished
-.\.venv\Scripts\python.exe scripts\build_audio.py --edition polished
-.\.venv\Scripts\python.exe scripts\render_video.py --skip-render --edition polished
-.\.venv\Scripts\python.exe scripts\verify_video.py --edition polished
+.\.venv\Scripts\python.exe backend\scripts\render_video.py --quality full --edition polished
+.\.venv\Scripts\python.exe backend\scripts\build_audio.py --edition polished
+.\.venv\Scripts\python.exe backend\scripts\render_video.py --skip-render --edition polished
+.\.venv\Scripts\python.exe backend\scripts\verify_video.py --edition polished
 ```
 
-Màu và nền mới nằm trong `genome_demo/visual_theme.py`; bố cục và chuyển động nằm trong `genome_demo/scenes.py`. Thư mục render riêng là `media/polished/`; âm thanh, phụ đề, storyboard và kết quả kiểm tra nằm trong `output/polished/`.
+Màu và nền mới nằm trong `backend/genome_demo/video/visual_theme.py`; bố cục và chuyển động nằm trong `backend/genome_demo/video/scenes.py`. Thư mục render riêng là `media/polished/`; âm thanh, phụ đề, storyboard và kết quả kiểm tra nằm trong `output/polished/`.
 
-## Bản tinh chỉnh hình ảnh
-
-Bản mới ở **`output/polished/From_Fragments_to_Genome_1080p.mp4`**, tách riêng khỏi video cũ. Thiết kế dùng nền xanh đen, chữ sáng, đồ thị xanh ngọc/tím, mở đầu bằng số lớn và cảnh kết quả với bộ gen vòng phóng lớn. Họa tiết ADN bên phải giữ nguyên hình dáng, kích thước và vị trí; màu được điều chỉnh cho nền tối. Nội dung thuyết minh, số liệu và thời lượng 5 phút được giữ lại. Phụ đề chia cân bằng hơn để tránh các từ đơn nhấp nháy quá nhanh.
-
-```powershell
-.\.venv\Scripts\python.exe scripts\render_video.py --quality full --edition polished
-.\.venv\Scripts\python.exe scripts\build_audio.py --edition polished
-.\.venv\Scripts\python.exe scripts\render_video.py --skip-render --edition polished
-.\.venv\Scripts\python.exe scripts\verify_video.py --edition polished
-```
-
-Màu và nền mới nằm trong `genome_demo/visual_theme.py`; bố cục và chuyển động nằm trong `genome_demo/scenes.py`. Thư mục render riêng là `media/polished/`; âm thanh, phụ đề, storyboard và kết quả kiểm tra nằm trong `output/polished/`.
-
-## Chạy trên Windows / PowerShell
+## Dựng dữ liệu và video trên Windows / PowerShell
 
 Môi trường đã được tạo ở `.venv`. Không cần activate để chạy:
 
@@ -42,22 +71,22 @@ Môi trường đã được tạo ở `.venv`. Không cần activate để ch�
 .\run.ps1 -Task Render
 
 # Kiểm thử thuật toán
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s backend\tests -v
 ```
 
 Nếu PowerShell chặn file `.ps1`, có thể chạy các lệnh Python trực tiếp bên dưới. Không cần thay đổi execution policy của hệ thống.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts\fetch_reference.py
-.\.venv\Scripts\python.exe scripts\run_experiments.py
-.\.venv\Scripts\python.exe scripts\build_audio.py
-.\.venv\Scripts\python.exe scripts\render_video.py --quality full
-.\.venv\Scripts\python.exe scripts\verify_video.py
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+.\.venv\Scripts\python.exe backend\scripts\fetch_reference.py
+.\.venv\Scripts\python.exe backend\scripts\run_experiments.py
+.\.venv\Scripts\python.exe backend\scripts\build_audio.py
+.\.venv\Scripts\python.exe backend\scripts\render_video.py --quality full
+.\.venv\Scripts\python.exe backend\scripts\verify_video.py
 ```
 
-Lần tải thư viện, tải genome và tạo giọng đọc cần Internet. Sau khi có `data/`, `results/` và audio, render video chạy offline. FFmpeg được lấy từ package `imageio-ffmpeg`, không cần cài vào hệ thống; animation không cần LaTeX. Python được sử dụng khi dựng bản này: **3.14**. Các phụ thuộc trực tiếp ở `requirements.txt`; toàn bộ phiên bản của môi trường ở `requirements.lock.txt`.
+Lần tải thư viện, tải genome và tạo giọng đọc cần Internet. Sau khi có `data/`, `results/` và audio, render video chạy offline. FFmpeg được lấy từ package `imageio-ffmpeg`, không cần cài vào hệ thống; animation không cần LaTeX. Python được sử dụng khi dựng bản này: **3.14**. Các phụ thuộc trực tiếp ở `backend/requirements.txt`; toàn bộ phiên bản của môi trường ở `backend/requirements.lock.txt`.
 
 ## Đầu ra và cách chỉnh sửa
 
@@ -78,18 +107,18 @@ Lần tải thư viện, tải genome và tạo giọng đọc cần Internet. S
 | `assets/original_brief.txt` | Kịch bản gốc bạn cung cấp |
 | `output/ghi_chu_do_chinh_xac_khoa_hoc.md` | Giải thích độ chính xác khoa học của các hình minh họa |
 
-Sửa lời đọc trong `genome_demo/story.py`; đổi giọng bằng `build_audio.py --voice vi-VN-NamMinhNeural --force` (mặc định Hoài My). Sửa hình và animation trong `genome_demo/scenes.py`. Bố cục phòng thí nghiệm chân thực ở `genome_demo/laboratory.py`, dùng ảnh dựng AI `assets/laboratory_realistic_v2.png`; prompt tạo ảnh nằm trong file `.prompt.txt` cùng tên. Chú thích tiếng Việt và các điểm zoom là các lớp Manim riêng, có thể chỉnh sửa. Các cảnh được render riêng, có thể chạy lại một cảnh:
+Sửa lời đọc trong `backend/genome_demo/video/story.py`; đổi giọng bằng `build_audio.py --voice vi-VN-NamMinhNeural --force` (mặc định Hoài My). Sửa hình và animation trong `backend/genome_demo/video/scenes.py`. Bố cục phòng thí nghiệm chân thực ở `backend/genome_demo/video/laboratory.py`, dùng ảnh dựng AI `assets/laboratory_realistic_v2.png`; prompt tạo ảnh nằm trong file `.prompt.txt` cùng tên. Chú thích tiếng Việt và các điểm zoom là các lớp Manim riêng, có thể chỉnh sửa. Các cảnh được render riêng, có thể chạy lại một cảnh:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\render_video.py --scenes 4 --force
-.\.venv\Scripts\python.exe scripts\render_video.py --skip-render
+.\.venv\Scripts\python.exe backend\scripts\render_video.py --scenes 4 --force
+.\.venv\Scripts\python.exe backend\scripts\render_video.py --skip-render
 ```
 
 Render nháp nhanh bằng `--quality preview` (960×540, 15 fps). Các file cảnh riêng ở `media/videos/scenes/1080p30/`; có thể đưa vào CapCut hoặc phần mềm dựng khác. Nếu sửa dữ liệu thí nghiệm, hãy render lại tất cả cảnh có số liệu liên quan. Nếu sửa lời đọc, dùng `--force` khi tạo audio để tránh sử dụng bản ghi đã lưu.
 
 ## Thực nghiệm và phương pháp đo
 
-Hình vi khuẩn ở `genome_demo/microscopy.py`: trường sáng nhuộm Gram được tính từ một mô hình quang học đơn giản (hấp thụ thuốc nhuộm, lệch tiêu cự, ánh sáng nền, vụn thuốc nhuộm) và lưu ở `assets/ecoli_brightfield_s3.png`; xóa file này để dựng lại. Cảnh zoom sâu là sơ đồ cắt lớp có màng kép, thành peptidoglycan, lông, roi, vùng nhân và ribosome. Vỏ φX174 trong `genome_demo/illustrations.py` gồm 60 tiểu phần F và 12 gai G. Các chú thích phương pháp không còn hiện trên video được ghi trong `output/ghi_chu_do_chinh_xac_khoa_hoc.md`. Dựng nhanh ba ảnh kiểm tra bằng `python -m manim render -s -r 1920,1080 scripts/preview_microscopy.py OpticalPreview ResolutionPreview CellCutawayPreview`.
+Hình vi khuẩn ở `backend/genome_demo/video/microscopy.py`: trường sáng nhuộm Gram được tính từ một mô hình quang học đơn giản (hấp thụ thuốc nhuộm, lệch tiêu cự, ánh sáng nền, vụn thuốc nhuộm) và lưu ở `assets/ecoli_brightfield_s3.png`; xóa file này để dựng lại. Cảnh zoom sâu là sơ đồ cắt lớp có màng kép, thành peptidoglycan, lông, roi, vùng nhân và ribosome. Vỏ φX174 trong `backend/genome_demo/video/illustrations.py` gồm 60 tiểu phần F và 12 gai G. Các chú thích phương pháp không còn hiện trên video được ghi trong `output/ghi_chu_do_chinh_xac_khoa_hoc.md`. Dựng nhanh ba ảnh kiểm tra bằng `python -m manim render -s -r 1920,1080 backend/scripts/preview_microscopy.py OpticalPreview ResolutionPreview CellCutawayPreview`.
 
 Cấu hình chuẩn: genome vòng 5.386 nt, read length 100 bp, coverage 30x, 1.616 reads, k=31, seed=42, không có lỗi. Chương trình chạy năm nhóm thí nghiệm trong kịch bản: coverage 5/10/20/30x để benchmark; k=5/11/21/31/51/81; coverage 2/5/10/30/50x; lỗi thay thế 0/0,5/1/2/3%; làm sạch đồ thị ở lỗi 1%.
 

@@ -1,0 +1,8 @@
+{
+  "name": "genome-assembly-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
